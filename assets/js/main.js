@@ -1,120 +1,4 @@
-/* ============================================================
-   LEAGUE DATA ENGINE — নির্ধারিত (seeded) র‍্যান্ডম দিয়ে সিজন ৪
-   তৈরি করা হয়, যাতে সাইট প্রতিবার একই ডেটা দেখায়।
-   ============================================================ */
-var DATA = (function(){
-  function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-  var rnd = mulberry32(20260414);
-  function poisson(lam){ var L=Math.exp(-lam), k=0, p=1.0; do { p*=rnd(); k++; } while(p>L); return k-1; }
-  function pick(arr){ return arr[Math.floor(rnd()*arr.length)]; }
 
-  var TEAMS = [
-    {name:"Green Park United", code:"GPU", short:"Green Park", c1:"#12A150", c2:"#083C1E", strength:7.45, est:"গ্রীন পার্ক"},
-    {name:"Lake View Rangers",  code:"LVR", short:"Lake View",  c1:"#00A3B4", c2:"#08323F", strength:7.05, est:"লেক ভিউ"},
-    {name:"Star Sporting Club", code:"SSC", short:"Star Sporting",c1:"#F2A516", c2:"#7A4A00", strength:7.70, est:"স্টার স্পোর্টিং"},
-    {name:"Sunrise Athletic",   code:"SUN", short:"Sunrise",    c1:"#F2681F", c2:"#6B2103", strength:6.85, est:"সানরাইজ"},
-    {name:"Model Town Warriors",code:"MTW",short:"Model Town",  c1:"#8E1B3A", c2:"#3B0715", strength:6.55, est:"মডেল টাউন"},
-    {name:"City XI",           code:"C11", short:"City XI",    c1:"#2563EB", c2:"#111E4C", strength:6.95, est:"সিটি এক্সআই"},
-    {name:"Blue Diamond FC",   code:"BDF", short:"Blue Diamond",c1:"#0EA5E9", c2:"#08324A", strength:6.35, est:"ব্লু ডায়মন্ড"},
-    {name:"Young Star SC",     code:"YSC", short:"Young Star",  c1:"#7C3AED", c2:"#2E1065", strength:6.65, est:"ইয়াং স্টার"}
-  ];
-
-  var FIRST = ["সাইফুল","তানভীর","রাকিব","মেহেদী","জামাল","ফারহান","নাসিম","ইমরান","শাহরিয়ার","সাব্বির",
-               "তারেক","আরিফুল","খালেকুর","রেশাদ","সুবহান","অমিত","রুবেল","উমার","বিপলী","সায়েদ",
-               "কামাল","জুবায়ের","আশরাফ","নাজিমুল","মোস্তাফা","এনামুল","রাহাত","সোহেল","শফিকুর","আলাউদ্দিন"];
-  var LAST  = ["ইসলাম","আহমেদ","হাসান","খান","মিয়া","আক্তার","রহমান","কবির","উজ্জ্বল","সরকার",
-               "আলম","উদ্দিন","হোসেন","কামাল","চৌধুরী","হক","শর্মা","উল্লাহ","রায়হান","মিনার",
-               "আলী","মোহাম্মদ","জামান","শাহ","ভাট্টা","দাস","পাল","ঘটক","মন্ত্র","বসু"];
-  var POS_PLAN = ["GK","DF","DF","DF","DF","MF","MF","MF","MF","FW","FW","FW","DF","MF","FW","MF"];
-  var POS_W = {GK:0.22, DF:0.95, MF:3.4, FW:9.2};
-  var usedNames = {};
-
-  /* --- squads --- */
-  var squads = {};
-  var idx = 0;
-  TEAMS.forEach(function(t,ti){
-    var pl = [];
-    for(var i=0;i<16;i++){
-      var name, tries=0;
-      do{
-        name = FIRST[(idx*7+ti*3) % FIRST.length] + " " + LAST[(idx*11+ti*5+tries) % LAST.length];
-        tries++;
-      } while(usedNames[name] && tries<40);
-      usedNames[name]=1;
-      pl.push({id:t.code+i, name:name, pos:POS_PLAN[i], num:(i*3+7)%27+1, g:0, w:POS_W[POS_PLAN[i]]*(0.55+rnd())});
-      idx++;
-    }
-    squads[t.code]=pl;
-  });
-
-  /* --- round robin (circle method) --- */
-  function circle(order){
-    var arr=order.slice(), rounds=[];
-    for(var r=0;r<order.length-1;r++){
-      var pairs=[];
-      for(var i=0;i<order.length/2;i++){
-        var a=arr[i], b=arr[order.length-1-i];
-        if((r+i)%2===0) pairs.push([a,b]); else pairs.push([b,a]);
-      }
-      rounds.push(pairs);
-      arr=[arr[0]].concat([arr[arr.length-1]], arr.slice(1,arr.length-1));
-    }
-    return rounds;
-  }
-  var codes = TEAMS.map(function(t){ return t.code; });
-  var firstHalf = circle(codes);
-  var rounds = firstHalf.slice();
-  firstHalf.forEach(function(r){ rounds.push(r.map(function(p){ return [p[1],p[0]]; })); });
-
-  var STR = {}; TEAMS.forEach(function(t){ STR[t.code]=t.strength; });
-  var PLAYED = 7;
-  var results=[], motm=[], scorerLog=[];
-
-  function assignGoals(code, goals){
-    var pl=squads[code], out=[];
-    for(var g=0; g<goals; g++){
-      var tot=pl.reduce(function(s,p){ return s+p.w; },0);
-      var x=rnd()*tot, acc=0, chosen=0;
-      for(var i=0;i<pl.length;i++){ acc+=pl[i].w; if(x<=acc){ chosen=i; break; } }
-      out.push(pl[chosen].id);
-      pl[chosen].g += 1;
-    }
-    return out;
-  }
-
-  rounds.forEach(function(rd,ri){
-    var out=[];
-    rd.forEach(function(pr,mi){
-      var h=pr[0], a=pr[1];
-      var sh=STR[h]+0.30, sa=STR[a];
-      var lamH=1.20+Math.max(-1.6,sh-sa)*0.62;
-      var lamA=1.18+Math.max(-1.6,sa-sh)*0.62;
-      var gh=Math.min(poisson(lamH),7), ga=Math.min(poisson(lamA),7);
-      var m={h:h,a:a,hg:null,ag:null,played:ri<PLAYED};
-      if(m.played){
-        m.hg=gh; m.ag=ga;
-        var hs=assignGoals(h,gh), as_=assignGoals(a,ga);
-        scorerLog.push({round:ri+1,home:h,away:a,hg:gh,ag:ga,hs:hs,as:as_});
-        var cand=[];
-        hs.forEach(function(id){ var p=squads[h].filter(function(q){return q.id===id;})[0]; if(p&&p.g>0) cand.push({p:p,t:h}); });
-        as_.forEach(function(id){ var p=squads[a].filter(function(q){return q.id===id;})[0]; if(p&&p.g>0) cand.push({p:p,t:a}); });
-        if(!cand.length){ cand=[{p:squads[h][9],t:h}]; }
-        var best = cand[Math.floor(rnd()*cand.length)];
-        motm.push({round:ri+1,home:h,away:a,hg:gh,ag:ga,player:best.p.id,team:best.t});
-      }
-      out.push(m);
-    });
-    results.push(out);
-  });
-
-  /* --- top scorers --- */
-  var flat=[];
-  TEAMS.forEach(function(t){ squads[t.code].forEach(function(p){ if(p.g>0) flat.push({name:p.name,team:t.code,goals:p.g,pos:p.pos,num:p.num,id:p.id}); }); });
-  flat.sort(function(x,y){ return (y.goals-x.goals) || x.name.localeCompare(y.name); });
-
-  return {teams:TEAMS, squads:squads, rounds:results, motm:motm, played:PLAYED,
-          scorers:flat.slice(0,12), scorerLog:scorerLog};
-})();
 
 /* ================= main ================= */
 (function(){
@@ -164,6 +48,18 @@ h2h:"Head-to-Head", squadList:"Squad List", totalGoals:"Total Goals", win:"Win",
 tickerSeason:"<b>Season 4</b> · 8 teams · 56 matches · Society Cup"
 }
 };
+/* ---------------- site text from data.js (admin panel-e edit kora jay) ---------------- */
+if (typeof SITE !== "undefined") {
+  [["brandName","brandNameBn","brandNameEn"],["heroBadge","heroBadgeBn","heroBadgeEn"],
+   ["heroTitle","heroTitleBn","heroTitleEn"],["heroText","heroTextBn","heroTextEn"],
+   ["heroGround","heroGroundBn","heroGroundEn"],["heroStart","heroStartBn","heroStartEn"],
+   ["heroTrophy","heroTrophyBn","heroTrophyEn"],["footerAbout","footerAboutBn","footerAboutEn"],
+   ["footerVenue","footerVenueBn","footerVenueEn"],["copyright","copyrightBn","copyrightEn"],
+   ["tickerSeason","tickerSeasonBn","tickerSeasonEn"]].forEach(function(m){
+    if (SITE[m[1]]) I18N.bn[m[0]] = SITE[m[1]];
+    if (SITE[m[2]]) I18N.en[m[0]] = SITE[m[2]];
+  });
+}
 function i18n(k){ var d=I18N[LANG]||I18N.bn; return (d[k]!==undefined ? d[k] : (I18N.bn[k]!==undefined ? I18N.bn[k] : k)); }
 function applyStaticLang(){
   document.documentElement.lang = LANG==='en' ? 'en' : 'bn';
@@ -188,20 +84,21 @@ function crest(code, cls){
 function teamName(code){ return (T[code]&&T[code].name) || code; }
 function shortName(code){ return (T[code]&&T[code].short) || code; }
 
-var ROUND_META = [
-  {d:"১৪ মার্চ", e:"14 Mar"},{d:"২১ মার্চ", e:"21 Mar"},{d:"২৮ মার্চ", e:"28 Mar"},
-  {d:"০৪ এপ্রিল", e:"04 Apr"},{d:"১১ এপ্রিল", e:"11 Apr"},{d:"১৮ এপ্রিল", e:"18 Apr"},
-  {d:"২৫ এপ্রিল", e:"25 Apr"},{d:"০২ মে", e:"02 May"},{d:"০৯ মে", e:"09 May"},
-  {d:"১৬ মে", e:"16 May"},{d:"২৩ মে", e:"23 May"},{d:"৩০ মে", e:"30 May"},
-  {d:"০৬ জুন", e:"06 Jun"},{d:"১৩ জুন", e:"13 Jun"}
-];
-var TIMES = ["৪:৩০ অপরাহ্ন","৫:০০ অপরাহ্ন","৪:৩০ অপরাহ্ন","৫:৩০ অপরাহ্ন","৪:০০ অপরাহ্ন","৬:০০ অপরাহ্ন"];
-var TIMES_EN = ["4:30 PM","5:00 PM","4:30 PM","5:30 PM","4:00 PM","6:00 PM"];
+
+
+
 function matchTime(ri,mi){ return (LANG==='en'?TIMES_EN:TIMES)[(ri*2+mi) % TIMES.length]; }
 function fmtDate(meta){ if(!meta) return ""; return LANG==='en' ? (meta.e||meta.d||"") : (meta.d||meta.e||""); }
 
 /* ---------------- derived league data ---------------- */
-var PLAYED = DATA.played || 7;
+var PLAYED = (function(){
+  var n = 0, ok = true;
+  (DATA.rounds||[]).forEach(function(rd){
+    if (!ok) return;
+    if (rd.length && rd.every(function(m){ return m.played; })) n++; else ok = false;
+  });
+  return n;
+})();
 var table = (function(){
   var T2 = {};
   ORDER.forEach(function(c){ T2[c]={code:c,p:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0}; });
@@ -222,6 +119,17 @@ var table = (function(){
   return arr;
 })();
 var TAB = {}; table.forEach(function(r){ TAB[r.code]=r; });
+/* top scorers — squad-er goal theke hisab, admin-e goal bodle auto update hobe */
+DATA.scorers = (function(){
+  var flat = [];
+  (DATA.teams||[]).forEach(function(tm){
+    (DATA.squads[tm.code]||[]).forEach(function(pl){
+      if ((pl.g||0) > 0) flat.push({name:pl.name, team:tm.code, goals:pl.g, pos:pl.pos, num:pl.num, id:pl.id});
+    });
+  });
+  flat.sort(function(x,y){ return (y.goals-x.goals) || x.name.localeCompare(y.name); });
+  return flat.slice(0,12);
+})();
 
 function formOf(code, n){
   n = n||5; var out=[];
@@ -251,6 +159,8 @@ function teamTopScorer(code){
 /* ---------------- ticker ---------------- */
 function renderTicker(){
   var items=[];
+  var __ann = (typeof SITE !== "undefined") ? (LANG==='en' ? SITE.announcementEn : SITE.announcementBn) : "";
+  if (__ann) items.push('<span class="ticker__item"><span class="chip-live">LIVE</span> '+esc(__ann)+'</span>');
   var lastRound = (DATA.rounds||[]).slice(0,PLAYED).pop()||[];
   lastRound.forEach(function(m){
     items.push('<span class="ticker__item">'+crest(m.h)+'<b>'+esc(shortName(m.h))+'</b> <span class="num" style="font-weight:900;color:#fff">'+bn(m.hg)+'–'+bn(m.ag)+'</span> <b>'+esc(shortName(m.a))+'</b></span>');
@@ -269,8 +179,8 @@ function renderHero(){
   var playedMatches=0, goals=0;
   (DATA.rounds||[]).forEach(function(rd){ rd.forEach(function(m){ if(m.played){playedMatches++; goals+=m.hg+m.ag;} }); });
   document.getElementById("kpis").innerHTML =
-    '<div class="kpi"><b>'+bn(8)+'</b><span>'+i18n('teams')+'</span></div>'+
-    '<div class="kpi"><b>'+bn(14)+'</b><span>'+i18n('rounds')+'</span></div>'+
+    '<div class="kpi"><b>'+bn((DATA.teams||[]).length)+'</b><span>'+i18n('teams')+'</span></div>'+
+    '<div class="kpi"><b>'+bn((DATA.rounds||[]).length)+'</b><span>'+i18n('rounds')+'</span></div>'+
     '<div class="kpi"><b>'+bn(playedMatches)+'</b><span>'+i18n('matchesPlayed')+'</span></div>'+
     '<div class="kpi"><b>'+bn(goals)+'</b><span>'+i18n('goals')+'</span></div>';
 
@@ -353,7 +263,7 @@ var curTab="upcoming", curRound=PLAYED;
 function renderChips(){
   var box=document.getElementById("roundChips");
   var list=[];
-  for(var i=1;i<=14;i++){
+  for(var i=1;i<=(DATA.rounds||[]).length;i++){
     var rd=(DATA.rounds||[])[i-1]||[];
     var played=rd.length&&rd[0].played;
     if(curTab==="upcoming" && played) continue;
@@ -489,38 +399,7 @@ window.closeModal=function(){
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") window.closeModal(); });
 
 /* ---------------- news ---------------- */
-var NEWS=[
-  {cat:"ম্যাচ রিপোর্ট", d:"২৫ এপ্রিল ২০২৬", g:"linear-gradient(135deg,#e4003b,#ff7a00)",
-   t:"রাউন্ড ৭ শেষে শীর্ষে উঠল স্টার স্পোর্টিং — শেষ রাউন্ডে লড়াই ফুরিয়ে উঠবে",
-   cat_en:"Match Report", d_en:"25 Apr 2026", t_en:"Star Sporting go top after Round 7 — title race set for a tight finish", p_en:"Star Sporting Club beat Green Park United 3-1 at Society Field yesterday to move top of the table after Round 7. Only four teams can still stay in the title race over the final seven rounds.", au_en:"Reporter · Society Desk",
-   p:"গতকাল সোসাইটি ফিল্ডে অনুষ্ঠিত ৭ম রাউন্ডের ম্যাচে স্টার স্পোর্টিং ক্লাব ৩-১ গ্রীন পার্ক ইউনাইটেডকে হারিয়ে টেবিলের শীর্মাখানে উঠে এসেছে। শেষ ৭ রাউন্ডে শুধু চারটি দলই টাইটল রেসে টিকে থাকার সুযোগ পাবে।",
-   au:"প্রতিবেদক · সোসাইটি ডেস্ক"},
-  {cat:"ঘোষণা", d:"২৩ এপ্রিল ২০২৬", g:"linear-gradient(135deg,#0a0a23,#2563eb)",
-   t:"ফাইনালের দিন ঠিক হয়ে গেছে — ১৩ জুন, সন্ধ্যা ৬টায় সোসাইটি ফিল্ড",
-   cat_en:"Announcement", d_en:"23 Apr 2026", t_en:"Final date confirmed — 13 June, 6pm at Society Field", p_en:"This year's final will be played on Friday 13 June at 6pm. The winners will lift the Society Cup, receive Tk 50,000 in cash and go straight into next season's title race. Entry for spectators is free.", au_en:"Committee",
-   p:"এবারের ফাইনাল ১৩ জুন শুক্রবার সন্ধ্যা ৬টায় অনুষ্ঠিত হবে। বিজয়ী দল পাবে সোসাইটি কাপ, ৫০ হাজার টাকা নগদ পুরস্কার এবং পরের সিজনে সরাসরি টাইটল রেসের সুবিধা। দর্শক টিকিট ফ্রি।",
-   au:"কমিটি"},
-  {cat:"টপ স্কোরার", d:"২২ এপ্রিল ২০২৬", g:"linear-gradient(135deg,#7c3aed,#00a9e0)",
-   t:"স্কোরিং লিগের শীর্ষে জামাল নূর — সাত ম্যাচে সাত গোল",
-   cat_en:"Top Scorer", d_en:"22 Apr 2026", t_en:"Top scorer Jamal Noor leads the charts — seven goals in seven matches", p_en:"Green Park United forward Jamal Noor has kept his lead at the top of the scoring charts with seven goals in the first seven rounds. He averages 0.87 goals per match and his team has scored in every game.", au_en:"Stats Desk",
-   p:"গ্রীন পার্ক ইউনাইটেডের ফরোয়ার্ড জামাল নূর প্রথম সাত রাউন্ডে সাত গোল করে টপ স্কোরারের লিড ধরে রেখেছেন। তিনি প্রতি ম্যাচে গড়ে ০.৮৭ গোল করেছেন এবং তাঁর দল প্রতিটি ম্যাচে অন্তত একটি গোল করেছে।",
-   au:"স্ট্যাটস ডেস্ক"},
-  {cat:"ফিচার্স", d:"১৯ এপ্রিল ২০২৬", g:"linear-gradient(135deg,#12a150,#00a3b4)",
-   t:"এবার থেকে ম্যাচে ভিডিও রিপ্লে — বড় পর্দায় সরাসরি প্রেক্ষা",
-   cat_en:"Features", d_en:"19 Apr 2026", t_en:"Video replays come to matches — live on the big screen", p_en:"A new LED screen has been installed beside the main football ground at Society Complex, where matches will be shown live every Friday to Sunday. Spectators can watch the whole match on screen and see replays to discuss the big moments.", au_en:"Society Management",
-   p:"সোসাইটি কমপ্লেক্সের মূল ফুটবল মাঠের পাশে বসানো হয়েছে নতুন LED স্ক্রিন, যেখানে প্রতি শুক্রবার–রবিবার সরাসরি ম্যাচ দেখা যাবে। এতে দর্শকরা সারা ম্যাচ স্ক্রিনে দেখতে পারবেন এবং রিপ্লে দেখে যুক্তি ও আলোচনা করতে পারবেন।",
-   au:"সোসাইটি ম্যানেজমেন্ট"},
-  {cat:"টিম", d:"১৫ এপ্রিল ২০২৬", g:"linear-gradient(135deg,#ff7a00,#ffc400)",
-   t:"মডেল টাউন ওয়ারিয়রর্সের নতুন কোচ — বিদেশি খেলোয়াড়দের নিয়ে নতুন শুরু",
-   cat_en:"Team", d_en:"15 Apr 2026", t_en:"Model Town Warriors appoint a new coach — a fresh start with overseas players", p_en:"Model Town Warriors have brought in a new coach. Almost the whole squad has changed, so the team looks sharper in attack in the second half of the season. The coach said, 'We start afresh from the next match.'", au_en:"Sports",
-   p:"মডেল টাউন ওয়ারিয়রর্স এনেছেন নতুন কোচ। দলের প্রায় সব খেলোয়াড় বদলে গেছে, ফলে দ্বিতীয় অর্ধে দলটি আক্রমণে আরও ঝালাই করে উঠেছে। কোচ বলেছেন, 'পরের ম্যাচ থেকেই আমরা নতুন শুরু করছি।'",
-   au:"স্পোর্টস"},
-  {cat:"ফ্যান জোন", d:"১১ এপ্রিল ২০২৬", g:"linear-gradient(135deg,#e4003b,#7c3aed)",
-   t:"সাপোর্টার্স ক্লাব চালু — স্লোগান ও টি-শার্টের ডিজাইন প্রকাশ",
-   cat_en:"Fan Zone", d_en:"11 Apr 2026", t_en:"Supporters' club launched — slogans and T-shirt designs revealed", p_en:"Ahead of the tournament, the teams' supporters' clubs have unveiled their own slogans and T-shirt designs. Before matches at the ground there will also be a chanting contest between the two sets of supporters. The loudest team wins a cup.", au_en:"Fan Zone",
-   p:"টুর্নামেন্টের আগে দলগুলোর সাপোর্টার্স ক্লাব নিজস্ব স্লোগান ও টি-শার্টের ডিজাইন নিয়ে এসেছে। মাঠে ম্যাচের আগে দুই দলের সাপোর্টার্সদের মধ্যে কোরো তালির প্রতিযোগিতাও হবে। সেরা চিৎকারের দল পাবে এক বেল্লের কাপ।",
-   au:"ফ্যান জোন"}
-];
+
 function renderNews(){
   document.getElementById("newsGrid").innerHTML = NEWS.map(function(n,i){
     var t=table[i%table.length];
@@ -534,16 +413,8 @@ function renderNews(){
 }
 /* ---------------- gallery ---------------- */
 function renderGallery(){
-  var items=[
-    {g:"linear-gradient(135deg,#e4003b,#7a0b2e)", c:"ফাইনালের সময় সোসাইটি ফিল্ড — সিজন ৩", c_en:"Society Field at the final — Season 3", s:"Season 3 Final"},
-    {g:"linear-gradient(135deg,#00a9e0,#0a0a23)", c:"টপ স্কোরার জামাল নূর", c_en:"Top scorer Jamal Noor", s:"Golden Boot"},
-    {g:"linear-gradient(135deg,#ffc400,#ff7a00)", c:"ট্রফি উত্তোলন মুহূর্ত", c_en:"The trophy-lifting moment", s:"Champions"},
-    {g:"linear-gradient(135deg,#12a150,#083344)", c:"গ্রীন পার্ক ইউনাইটেড চ্যাম্পিয়ন দল", c_en:"Green Park United, champions", s:"Season 3 Winners"},
-    {g:"linear-gradient(135deg,#7c3aed,#2e1065)", c:"ফ্যান জোনের গলা ও স্লোগান", c_en:"Fan zone chants and slogans", s:"Supporters"},
-    {g:"linear-gradient(135deg,#2563eb,#111e4c)", c:"নাইট ফুটবল — লাইট ফ্যাক্স", c_en:"Night football under the lights", s:"Night Match"},
-    {g:"linear-gradient(135deg,#ff7a00,#e4003b)", c:"পেনাল্টি শুটে বিজয়", c_en:"Victory in the penalty shoot-out", s:"Shoot-out"},
-    {g:"linear-gradient(135deg,#f2a516,#7a4a00)", c:"সেরা খেলোয়াড়ের পুরস্কার", c_en:"Best player award", s:"Man of the Match"}
-  ];
+  var items = GALLERY;
+
   document.getElementById("galleryGrid").innerHTML = items.map(function(it){
     return '<div class="gal__item" style="background:'+it.g+'">'+
       '<svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid slice">'+
@@ -556,9 +427,8 @@ function renderGallery(){
 }
 /* ---------------- previous champions ---------------- */
 function renderChamps(){
-  var ch=[
-    {s:1, code:"GPU"},{s:2, code:"SSC"},{s:3, code:"SUN"}
-  ];
+  var ch = CHAMPS;
+
   document.getElementById("champsList").innerHTML = ch.map(function(c){
     return '<div class="champs__row"><i>'+bn(c.s)+'</i><b>'+esc(teamName(c.code))+'</b><span>'+i18n('season')+' '+bn(c.s)+'</span></div>';
   }).join("");

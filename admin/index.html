@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Admin Panel — Mollapara Premier League Season 4</title>
+<link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__in">
+    <div>
+      <div class="top__title">MPL Admin Panel</div>
+      <div class="top__sub">মোল্লাপাড়া প্রিমিয়ার লিগ — সিজন ৪ · সাইটের সব ডেটা এখান থেকে বদলান</div>
+    </div>
+    <a class="top__link" href="../">সাইট দেখুন ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice">
+    <b>কীভাবে কাজ করে:</b> নিচে বদলে <b>“সংরক্ষণ করুন”</b> চাপলে এই ব্রাউজারে সঙ্গে সঙ্গে সাইটে দেখা যাবে (প্রিভিউ)।
+    সবার জন্য লাইভ করতে <b>“data.js ডাউনলোড”</b> করে ফাইলটা আমাকে দিন / রিপোতে বদলে push করুন।
+    স্কোর বদলালে লিগ টেবিল, ফিক্সচার ও টিকার নিজে থেকেই বদলে যাবে; খেলোয়াড়ের গোল বদলালে টপ স্কোরার বদলে যাবে।
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="general" class="on">সাধারণ</button>
+    <button data-tab="teams">টিম</button>
+    <button data-tab="matches">ম্যাচ ও স্কোর</button>
+    <button data-tab="players">খেলোয়াড়</button>
+    <button data-tab="news">নিউজ</button>
+    <button data-tab="gallery">গ্যালারি</button>
+    <button data-tab="champs">চ্যাম্পিয়ন</button>
+  </nav>
+
+  <section id="tabBody"></section>
+</main>
+
+<footer class="bar">
+  <div class="wrap bar__in">
+    <span id="status" class="status"></span>
+    <div class="bar__btns">
+      <button id="btnReset" class="btn ghost">রিসেট</button>
+      <button id="btnDownload" class="btn">data.js ডাউনলোড</button>
+      <button id="btnSave" class="btn primary">সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
