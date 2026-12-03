@@ -337,7 +337,7 @@ table.lg td.gd.neg{color:var(--red)}
 
 /* ============ TEAMS ============ */
 .team-card{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-s);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-s);
   transition:.2s; cursor:pointer; position:relative; overflow:hidden;
 }
 .team-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-m);border-color:transparent}
@@ -375,7 +375,7 @@ table.lg td.gd.neg{color:var(--red)}
 
 /* ============ NEWS ============ */
 .news-card{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-s);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-s);
   transition:.2s; display:flex;flex-direction:column;
 }
 .news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-m)}
