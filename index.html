@@ -111,8 +111,12 @@ button{font-family:inherit}
 .ticker{
   background:var(--navy); color:#fff; font-size:12.5px; letter-spacing:.02em;
   border-bottom:1px solid rgba(255,255,255,.08); overflow:hidden; position:relative;
+  /* Live bar always stays pinned to the very top while scrolling. */
+  position:sticky; top:0; z-index:70;
 }
 .ticker__row{display:flex; align-items:center; gap:18px; height:34px; white-space:nowrap}
+.ticker__viewport{flex:1; min-width:0; overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 40px),transparent)}
 .ticker__label{
   background:var(--red); color:#fff; font-weight:800; font-size:10.5px; letter-spacing:.14em;
   text-transform:uppercase; padding:4px 10px; border-radius:999px; flex:none;
@@ -120,14 +124,18 @@ button{font-family:inherit}
 }
 .pulse{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
-.ticker__track{display:flex; gap:34px; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 40px),transparent)}
-.ticker__item{display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,.82); flex:none}
+.ticker__track{display:flex; align-items:center; width:max-content; flex:none; will-change:transform;
+  animation:ticker-scroll 36s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+@keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker__track{animation:none}}
+.ticker__item{display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,.82); flex:none; margin-right:34px}
 .ticker__item b{color:#fff; font-weight:700}
-.ticker__sep{width:1px;height:14px;background:rgba(255,255,255,.18);flex:none}
+.ticker__sep{width:1px;height:14px;background:rgba(255,255,255,.18);flex:none; margin-right:34px}
 .chip-live{background:rgba(228,0,59,.18); color:#ff6f95; border:1px solid rgba(228,0,59,.45); padding:1px 7px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.06em}
 
 /* ============ HEADER ============ */
-.header{position:sticky; top:0; z-index:60; background:rgba(255,255,255,.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+.header{position:sticky; top:34px; z-index:60; background:rgba(255,255,255,.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
 .header__inner{display:flex; align-items:center; gap:22px; height:70px}
 .brand{display:flex; align-items:center; gap:11px; flex:none}
 .brand__mark{
@@ -431,13 +439,40 @@ table.lg td.gd.neg{color:var(--red)}
   .hero__inner{grid-template-columns:1fr;gap:30px}
 }
 @media (max-width:860px){
-  .header__inner{flex-wrap:wrap; height:auto; padding:10px 0; gap:10px}
-  .header__actions{margin-left:auto}
-  .btn-live{margin-left:0}
-  .nav{display:flex; order:3; width:100%; overflow-x:auto; margin-left:0; padding-bottom:2px; -webkit-overflow-scrolling:touch}
+  .wrap{padding:0 14px}
+  /* Mobile header: row 1 = brand + theme/language, row 2 = nav + Live button.
+     Nothing overlaps or gets squeezed off-screen on a 360px phone. */
+  .header__inner{display:grid; grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand actions" "nav live";
+    align-items:center; height:auto; padding:10px 0; gap:8px 10px}
+  .brand{grid-area:brand; min-width:0; gap:9px}
+  .brand__logo{width:38px;height:38px}
+  .brand__name{font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .header__actions{grid-area:actions; margin-left:0; gap:8px}
+  .lang-switch button{padding:6px 9px; font-size:12px}
+  .theme-btn{width:34px;height:34px}
+  .nav{grid-area:nav; display:flex; margin-left:0; min-width:0; overflow-x:auto; padding-bottom:2px;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
-  .nav a{font-size:13px; padding:8px 11px}
-  .btn-live{margin-left:auto}
+  .nav a{font-size:13px; padding:8px 11px; flex:none}
+  .nav a.on{flex:none}
+  .btn-live{grid-area:live; margin-left:0; padding:8px 13px; font-size:12.5px; white-space:nowrap}
+}
+@media (max-width:480px){
+  .brand__sub{display:none}
+  .brand__logo{width:34px;height:34px}
+  .brand__name{font-size:13.5px}
+  .header__inner{gap:7px 8px; padding:9px 0}
+  .lang-switch button{padding:5px 8px; font-size:11.5px}
+  .theme-btn{width:32px;height:32px}
+  .btn-live{padding:7px 11px; font-size:12px}
+  .btn-live .dot{width:7px;height:7px}
+  .nav a{font-size:12.5px; padding:7px 9px}
+  .ticker{font-size:12px}
+  .ticker__row{height:32px; gap:12px}
+  .ticker__track{animation-duration:26s}
+  .header{top:32px}
+  html{scroll-padding-top:150px}
 }
 @media (max-width:760px){
   .g-3,.g-2,.gal{grid-template-columns:1fr}
@@ -457,7 +492,7 @@ table.lg td.gd.neg{color:var(--red)}
   <div class="wrap">
     <div class="ticker__row">
       <span class="ticker__label"><span class="pulse"></span> Live</span>
-      <div class="ticker__track" id="ticker"></div>
+      <div class="ticker__viewport"><div class="ticker__track" id="ticker"></div></div>
     </div>
   </div>
 </div>
@@ -969,7 +1004,9 @@ function renderTicker(){
     items.push('<span class="ticker__item"><span class="chip-live">NEXT</span> '+esc(shortName(m.h))+' <span style="opacity:.6">vs</span> '+esc(shortName(m.a))+' <span style="color:rgba(255,255,255,.6)">· '+esc(fmtDate(ROUND_META[PLAYED]))+'</span></span>');
   });
   items.push('<span class="ticker__item">'+i18n('tickerSeason')+'</span>');
-  document.getElementById("ticker").innerHTML = items.join('<span class="ticker__sep"></span>');
+  /* Duplicate the whole set once so the -50% scroll loops seamlessly. */
+  var half = items.join('<span class="ticker__sep"></span>') + '<span class="ticker__sep"></span>';
+  document.getElementById("ticker").innerHTML = half + half;
 }
 /* ---------------- kpis + next match ---------------- */
 function renderHero(){
