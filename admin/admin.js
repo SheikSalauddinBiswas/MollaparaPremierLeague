@@ -178,6 +178,7 @@ var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) ||
   "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=";
 var sheetStatus = "bundled";
 var sheetWarnings = [];
+var sheetPainted = {}; /* kon tab Sheet-load-er por ekbar re-render hoyeche — na hole resolved promise-er .then nijeke bar bar dake ar page freeze kore */
 var sheetPromise = null;
 var sheetMotmNames = {};
 function parseCSVAdmin(text){
@@ -406,7 +407,9 @@ function renderMatches() {
     curRound = parseInt(e.target.value, 10);
     renderMatches();
   });
-  ensureSheet().then(function(){ if (curTab === "matches") renderMatches(); });
+  ensureSheet().then(function(){
+    if (curTab === "matches" && !sheetPainted.matches){ sheetPainted.matches = true; renderMatches(); }
+  });
 }
 
 function renderPlayers() {
@@ -425,7 +428,9 @@ function renderPlayers() {
     curTeam = e.target.value;
     renderPlayers();
   });
-  ensureSheet().then(function(){ if (curTab === "players") renderPlayers(); });
+  ensureSheet().then(function(){
+    if (curTab === "players" && !sheetPainted.players){ sheetPainted.players = true; renderPlayers(); }
+  });
 }
 
 function renderNews() {
@@ -613,6 +618,8 @@ document.getElementById("btnDownload").addEventListener("click", function () {
 
 RENDER.general();
 ensureSheet().then(function(){
-  if (curTab === "general" || curTab === "teams" || curTab === "matches" || curTab === "players") RENDER[curTab]();
+  if (curTab === "general" || curTab === "teams" || curTab === "matches" || curTab === "players"){
+    if (!sheetPainted[curTab]){ sheetPainted[curTab] = true; RENDER[curTab](); }
+  }
 });
 })();
