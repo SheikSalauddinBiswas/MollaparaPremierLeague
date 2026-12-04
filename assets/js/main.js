@@ -9,7 +9,7 @@ var LANG = (function(){ try{ var l=localStorage.getItem('mpl-lang'); return (l==
 var I18N = {
 bn: {
 brandName:"মোল্লাপাড়া প্রিমিয়ার লিগ", brandSub:"সিজন ৪ · ২০২৬", navStandings:"স্ট্যান্ডিংস", navFixtures:"ফিক্সচার", navResults:"ফলাফল", navTeams:"টিমস", navNews:"নিউজ", navGallery:"গ্যালারি", navStats:"পরিসংখ্যান", navArchive:"আর্কাইভ",
-liveScore:"লাইভ স্কোর", heroBadge:"● সিজন ৪ &nbsp;·&nbsp; ২০২৬", heroTitle:'মোল্লাপাড়া<br><span class="grad">প্রিমিয়ার লিগ</span>',
+liveScore:"লাইভ স্কোর", heroBadge:"● সিজন ৪ · ২০২৬", heroTitle:'মোল্লাপাড়া প্রিমিয়ার লিগ',
 heroText:"প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ৮টি দল, ১৪ রাউন্ড, ৫৬টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।",
 heroGround:"মাঠঃ সোসাইটি ফিল্ড, বটমোক", heroStart:"শুরুঃ ১৪ মার্চ ২০২৬", heroTrophy:"ট্রফিঃ সোসাইটি কাপ",
 standingsTitle:'স্ট্যান্ডিংস<small>সিজন ৪ · ৭ রাউন্ড সম্পন্ন · ৮টি দল</small>', seeAllResults:"সব ফলাফল দেখুন →", leagueTable:"লিগ টেবিল", club:"ক্লাব", form:"ফর্ম",
@@ -20,16 +20,16 @@ newsTitle:'টুর্নামেন্ট নিউজ<small>ম্যাচ 
 galleryTitle:'গ্যালারি<small>ম্যাচের মুহূর্ত, ট্রফি ও বিজয়ী দলের ছবি</small>', galleryNote:"Season 3 · ফাইনাল উইকেন্ড",
 statsTitle:'পরিসংখ্যান<small>সিজন ৪-এর লাইভ ডেটা থেকে তৈরি</small>', goalsPerRound:"প্রতি রাউন্ডে গোল", wdl:"জয়-ড্র-হার", ptsProgression:"পয়েন্ট প্রগ্রেশন",
 footerAbout:"আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্টের অফিসিয়াল ওয়েবসাইট। ম্যাচ, ফলাফল, স্ট্যান্ডিংস ও সব আপডেট এক জায়গায়।",
-footerTournament:"টুর্নামেন্ট", footerSite:"সাইট", footerChamps:"আগের চ্যাম্পিয়ন", copyright:"© ২০২৬ মোল্লাপাড়া প্রিমিয়ার লিগ — সব অধিকার সংরক্ষিত।", footerVenue:"সাইট: সোসাইটি কমপ্লেক্স, বটমোক &nbsp;·&nbsp; ম্যাচ ডে: শুক্রবার–রবিবার",
+footerTournament:"টুর্নামেন্ট", footerSite:"সাইট", footerChamps:"আগের চ্যাম্পিয়ন", copyright:"© ২০২৬ মোল্লাপাড়া প্রিমিয়ার লিগ — সব অধিকার সংরক্ষিত।", footerVenue:"সাইট: সোসাইটি কমপ্লেক্স, বটমোক · ম্যাচ ডে: শুক্রবার–রবিবার",
 teams:"টিম", rounds:"রাউন্ড", matchesPlayed:"ম্যাচ খেলা", goals:"গোল", nextMatch:"পরবর্তী ম্যাচ", round:"রাউন্ড", date:"তারিখ", time:"সময়", ground:"মাঠ", societyField:"সোসাইটি ফিল্ড", season:"সিজন", season4:"সিজন ৪",
 homeGround:"হোম: সোসাইটি ফিল্ড", motm:"ম্যান অব দ ম্যাচ", rating:"রেটিং", shots:"শট", passes:"পাস", passPct:"পাস %", played:"খেলা হয়েছে", upcoming:"আসন্ন", matches:"ম্যাচ", venueFull:"সোসাইটি ফিল্ড, বটমোক",
 position:"অবস্থান", points:"পয়েন্ট", winLoss:"জয়-হার", topScorerLabel:"টপ স্কোরার:", playedLabel:"খেলা", won:"জয়", drawn:"ড্র", lost:"হার", goalsFor:"গোল করেছে", goalsAgainst:"গোল খেয়েছে",
 h2h:"হেড-টু-হেড", squadList:"খেলোয়াড় তালিকা", totalGoals:"মোট গোল", win:"জয়", draw:"ড্র", loss:"হার",
-tickerSeason:"<b>সিজন ৪</b> · ৮ দল · ৫৬ ম্যাচ · সোসাইটি কাপ"
+tickerSeason:"সিজন ৪ · ৮ দল · ৫৬ ম্যাচ · সোসাইটি কাপ"
 },
 en: {
 brandName:"Mollapara Premier League", brandSub:"Season 4 · 2026", navStandings:"Standings", navFixtures:"Fixtures", navResults:"Results", navTeams:"Teams", navNews:"News", navGallery:"Gallery", navStats:"Statistics", navArchive:"Archive",
-liveScore:"Live Score", heroBadge:"● Season 4 · 2026", heroTitle:'Mollapara<br><span class="grad">Premier League</span>',
+liveScore:"Live Score", heroBadge:"● Season 4 · 2026", heroTitle:'Mollapara Premier League',
 heroText:"Our society's annual football tournament — now in Season 4. 8 teams, 14 rounds, 56 matches. Come and watch, follow the live scores, and cheer for the champions.",
 heroGround:"Ground: Society Field, Botmok", heroStart:"Starts: 14 March 2026", heroTrophy:"Trophy: Society Cup",
 standingsTitle:'Standings<small>Season 4 · 7 rounds played · 8 teams</small>', seeAllResults:"See all results →", leagueTable:"League Table", club:"Club", form:"Form",
@@ -40,12 +40,12 @@ newsTitle:'Tournament News<small>Match reports, announcements and society news</
 galleryTitle:'Gallery<small>Match moments, the trophy and the winning teams</small>', galleryNote:"Season 3 · Final Weekend",
 statsTitle:'Statistics<small>Built from Season 4 live data</small>', goalsPerRound:"Goals per Round", wdl:"Win–Draw–Loss", ptsProgression:"Points Progression",
 footerAbout:"The official website of our society's annual football tournament. Matches, results, standings and every update in one place.",
-footerTournament:"Tournament", footerSite:"Site", footerChamps:"Previous Champions", copyright:"© 2026 Mollapara Premier League — All rights reserved.", footerVenue:"Venue: Society Complex, Botmok &nbsp;·&nbsp; Match days: Friday–Sunday",
+footerTournament:"Tournament", footerSite:"Site", footerChamps:"Previous Champions", copyright:"© 2026 Mollapara Premier League — All rights reserved.", footerVenue:"Venue: Society Complex, Botmok · Match days: Friday–Sunday",
 teams:"Teams", rounds:"Rounds", matchesPlayed:"Matches played", goals:"Goals", nextMatch:"Next Match", round:"Round", date:"Date", time:"Time", ground:"Ground", societyField:"Society Field", season:"Season", season4:"Season 4",
 homeGround:"Home: Society Field", motm:"Man of the Match", rating:"Rating", shots:"Shots", passes:"Passes", passPct:"Pass %", played:"Played", upcoming:"Upcoming", matches:"matches", venueFull:"Society Field, Botmok",
 position:"Position", points:"Points", winLoss:"W-L", topScorerLabel:"Top scorer:", playedLabel:"Played", won:"Won", drawn:"Drawn", lost:"Lost", goalsFor:"Goals for", goalsAgainst:"Goals against",
 h2h:"Head-to-Head", squadList:"Squad List", totalGoals:"Total Goals", win:"Win", draw:"Draw", loss:"Loss",
-tickerSeason:"<b>Season 4</b> · 8 teams · 56 matches · Society Cup"
+tickerSeason:"Season 4 · 8 teams · 56 matches · Society Cup"
 }
 };
 /* ---------------- site text from data.js (admin panel-e edit kora jay) ---------------- */
@@ -60,6 +60,28 @@ if (typeof SITE !== "undefined") {
     if (SITE[m[2]]) I18N.en[m[0]] = SITE[m[2]];
   });
 }
+/* ---------------- raw data -> site formatting (backend) ---------------- */
+/* Data field-e sudhu raw text thake (kono HTML/CSS na); line-break, gradient
+   ar bold ekhane code-e banano hoy. Browser-e purono save kora HTML thakleo clean hoye jabe. */
+function stripHtml(s){ return String(s==null?"":s).replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").replace(/^\s+|\s+$/g,""); }
+function fmtTitle(txt){
+  var t = stripHtml(txt);
+  var i = t.indexOf(" ");
+  if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + "<br><span class=\"grad\">" + esc(t.slice(i + 1)) + "</span>";
+}
+function fmtTicker(txt){
+  var t = stripHtml(txt);
+  var p = t.split(" · ");
+  if (p.length < 2) return esc(t);
+  return "<b>" + esc(p[0]) + "</b> · " + esc(p.slice(1).join(" · "));
+}
+["bn","en"].forEach(function(L){
+  I18N[L].heroTitle = fmtTitle(I18N[L].heroTitle);
+  I18N[L].tickerSeason = fmtTicker(I18N[L].tickerSeason);
+  I18N[L].heroBadge = stripHtml(I18N[L].heroBadge);
+  I18N[L].footerVenue = stripHtml(I18N[L].footerVenue);
+});
 function i18n(k){ var d=I18N[LANG]||I18N.bn; return (d[k]!==undefined ? d[k] : (I18N.bn[k]!==undefined ? I18N.bn[k] : k)); }
 function applyStaticLang(){
   document.documentElement.lang = LANG==='en' ? 'en' : 'bn';

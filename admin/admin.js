@@ -126,16 +126,29 @@ function section(title, inner) {
 /* ---------------- tabs ---------------- */
 /* ---------------- general tab: visual site map + live previews ---------------- */
 var zoneObserver = null;
+function stripHtmlAdmin(s){ return String(s==null?"":s).replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").replace(/^\s+|\s+$/g,""); }
+function fmtTitleAdmin(txt){
+  var t = stripHtmlAdmin(txt);
+  var i = t.indexOf(" ");
+  if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + "<br><span class=\"grad\">" + esc(t.slice(i + 1)) + "</span>";
+}
+function fmtTickerAdmin(txt){
+  var t = stripHtmlAdmin(txt);
+  var p = t.split(" · ");
+  if (p.length < 2) return esc(t);
+  return "<b>" + esc(p[0]) + "</b> · " + esc(p.slice(1).join(" · "));
+}
 function paintOne(fgEl) {
   var kind = fgEl.getAttribute("data-pv");
   var pvBody = fgEl.querySelector(".pv__body");
   if (!kind || !pvBody) return;
   var bn = fgEl.querySelectorAll('[data-p$="Bn"]');
   function val(i) { return bn[i] ? bn[i].value : ""; }
-  if (kind === "badge") pvBody.innerHTML = "<span>" + (val(0) || "—") + "</span>";
-  else if (kind === "title") pvBody.innerHTML = val(0) || "—";
+  if (kind === "badge") pvBody.innerHTML = "<span>" + esc(stripHtmlAdmin(val(0)) || "—") + "</span>";
+  else if (kind === "title") pvBody.innerHTML = val(0) ? fmtTitleAdmin(val(0)) : "—";
   else if (kind === "ticker") pvBody.innerHTML = val(0)
-    ? '<span class="live">Live</span>' + val(0)
+    ? '<span class="live">Live</span>' + fmtTickerAdmin(val(0))
     : '<span style="opacity:.55">খালি আছে — টিকারে দেখাবে না</span>';
   else if (kind === "chips") pvBody.innerHTML = [val(0), val(1), val(2)].filter(Boolean)
     .map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") || "—";
