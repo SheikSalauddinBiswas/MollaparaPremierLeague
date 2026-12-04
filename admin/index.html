@@ -23,7 +23,7 @@
 
 <main class="wrap">
   <div class="notice">
-    <b>কীভাবে কাজ করে:</b> নিচে বদলে <b>“সংরক্ষণ করুন”</b> চাপলে এই ব্রাউজারে সঙ্গে সঙ্গে সাইটে দেখা যাবে (প্রিভিউ)।
+    <b>কীভাবে কাজ করে:</b> বদলে ডানদিকে নিচে ভাসমান <b>“সংরক্ষণ করুন”</b> চাপলে এই ব্রাউজারে সঙ্গে সঙ্গে সাইটে দেখা যাবে (প্রিভিউ)।
     সবার জন্য লাইভ করতে <b>“data.js ডাউনলোড”</b> করে ফাইলটা আমাকে দিন / রিপোতে বদলে push করুন।
     স্কোর বদলালে লিগ টেবিল, ফিক্সচার ও টিকার নিজে থেকেই বদলে যাবে; খেলোয়াড়ের গোল বদলালে টপ স্কোরার বদলে যাবে।
   </div>
@@ -41,18 +41,12 @@
   <section id="tabBody"></section>
 </main>
 
-<footer class="bar">
-  <div class="wrap bar__in">
-    <span id="status" class="status"></span>
-    <div class="bar__btns">
-      <button id="btnReset" class="btn ghost">রিসেট</button>
-      <button id="btnDownload" class="btn">data.js ডাউনলোড</button>
-      <button id="btnSave" class="btn primary">সংরক্ষণ করুন</button>
-    </div>
-  </div>
-</footer>
-
-<button id="btnSaveFloat" class="fab" type="button" title="সংরক্ষণ করুন (Ctrl+S)">সংরক্ষণ করুন<span class="fab__dot" id="fabDot" hidden></span></button>
+<div class="fab-group" id="fabGroup">
+  <button id="btnReset" class="btn ghost fab-mini" type="button">রিসেট</button>
+  <button id="btnDownload" class="btn fab-mini" type="button">data.js ডাউনলোড</button>
+  <button id="btnSave" class="btn primary fab-save" type="button" title="সংরক্ষণ করুন (Ctrl+S)">সংরক্ষণ করুন<span class="fab__dot" id="fabDot" hidden></span></button>
+</div>
+<div id="status" class="status status--toast" role="status"></div>
 
 <script src="../assets/js/data.js"></script>
 <script src="admin.js"></script>

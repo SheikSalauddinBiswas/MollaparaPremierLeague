@@ -80,9 +80,13 @@ function playedRounds() {
   });
   return n;
 }
+var statusTimer = null;
 function setStatus(msg, err) {
   statusEl.textContent = msg;
-  statusEl.className = "status" + (err ? " err" : "");
+  statusEl.className = "status status--toast" + (err ? " err" : "");
+  statusEl.classList.add("show");
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(function () { statusEl.classList.remove("show"); }, 4500);
 }
 
 /* ---------------- form helpers ---------------- */
@@ -416,7 +420,7 @@ body.addEventListener("click", function (e) {
 });
 
 /* floating save button: same save, always visible; amber dot = unsaved changes */
-var fab = document.getElementById("btnSaveFloat");
+var fab = document.getElementById("btnSave");
 var fabDot = document.getElementById("fabDot");
 var fabTimer = null;
 function markDirty() { if (fabDot) fabDot.hidden = false; }
@@ -440,7 +444,6 @@ function doSave() {
   }
 }
 document.getElementById("btnSave").addEventListener("click", doSave);
-if (fab) fab.addEventListener("click", doSave);
 document.addEventListener("keydown", function (e) {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); doSave(); }
 });
