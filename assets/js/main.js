@@ -179,10 +179,10 @@ function renderHero(){
   var playedMatches=0, goals=0;
   (DATA.rounds||[]).forEach(function(rd){ rd.forEach(function(m){ if(m.played){playedMatches++; goals+=m.hg+m.ag;} }); });
   document.getElementById("kpis").innerHTML =
-    '<div class="kpi"><b>'+bn((DATA.teams||[]).length)+'</b><span>'+i18n('teams')+'</span></div>'+
-    '<div class="kpi"><b>'+bn((DATA.rounds||[]).length)+'</b><span>'+i18n('rounds')+'</span></div>'+
-    '<div class="kpi"><b>'+bn(playedMatches)+'</b><span>'+i18n('matchesPlayed')+'</span></div>'+
-    '<div class="kpi"><b>'+bn(goals)+'</b><span>'+i18n('goals')+'</span></div>';
+    '<div class="kpi"><b data-count="'+((DATA.teams||[]).length)+'">'+bn((DATA.teams||[]).length)+'</b><span>'+i18n('teams')+'</span></div>'+
+    '<div class="kpi"><b data-count="'+((DATA.rounds||[]).length)+'">'+bn((DATA.rounds||[]).length)+'</b><span>'+i18n('rounds')+'</span></div>'+
+    '<div class="kpi"><b data-count="'+playedMatches+'">'+bn(playedMatches)+'</b><span>'+i18n('matchesPlayed')+'</span></div>'+
+    '<div class="kpi"><b data-count="'+goals+'">'+bn(goals)+'</b><span>'+i18n('goals')+'</span></div>';
 
   var nx=(DATA.rounds||[])[PLAYED];
   var el=document.getElementById("nextcard");
@@ -512,6 +512,7 @@ function renderAll(){
   renderTeams(); renderNews(); renderGallery(); renderChamps();
   renderChips(); renderFixtures();
   if(typeof Chart!=="undefined") initCharts();
+  initReveal(); initCountUp();
 }
 function setLang(lang){
   if(lang!== 'bn' && lang!=='en') return;
@@ -527,6 +528,63 @@ if(themeBtn) themeBtn.addEventListener('click', function(){
 document.querySelectorAll('.lang-switch button').forEach(function(b){
   b.addEventListener('click', function(){ if(LANG!==b.getAttribute('data-lang')) setLang(b.getAttribute('data-lang')); });
 });
+
+
+/* ---------------- halka effects: reveal + count-up + scroll progress ---------------- */
+var __reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function initReveal(){
+  var els = document.querySelectorAll(".sec__head, .card, .team-card, .news-card, .gal__item, .kpi, .footer__grid > div");
+  if (__reduceMotion || !("IntersectionObserver" in window)) {
+    els.forEach(function(el){ el.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      io.unobserve(en.target);
+      setTimeout(function(){ en.target.style.transitionDelay = ""; }, 700);
+    });
+  }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+  els.forEach(function(el){
+    if (el.classList.contains("in")) return;
+    el.classList.add("reveal");
+    var sibs = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function(c){
+      return c.classList.contains("reveal") || c.classList.contains("in");
+    }) : [];
+    var idx = sibs.indexOf(el);
+    if (idx > 0) el.style.transitionDelay = Math.min(idx, 5) * 60 + "ms";
+    io.observe(el);
+  });
+}
+function initCountUp(){
+  var bars = document.querySelectorAll(".kpi b[data-count]");
+  if (__reduceMotion || !("IntersectionObserver" in window) || !window.requestAnimationFrame) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      var el = en.target, target = parseInt(el.getAttribute("data-count"), 10) || 0, start = null;
+      (function step(ts){
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / 900), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = bn(Math.round(target * eased));
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }, {threshold:.4});
+  bars.forEach(function(b){ io.observe(b); });
+}
+(function(){
+  var sp = document.getElementById("scrollProgress");
+  if (!sp) return;
+  function onScroll(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    sp.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", function(){ requestAnimationFrame(onScroll); }, {passive:true});
+  onScroll();
+})();
 
 /* ---------------- init ---------------- */
 applyStaticLang();

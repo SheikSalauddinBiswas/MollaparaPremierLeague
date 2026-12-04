@@ -491,3 +491,54 @@ table.lg td.gd.neg{color:var(--red)}
   .fx__side b{font-size:12.5px}
   .h2h{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* ============ EFFECTS — halka, professional ============ */
+/* Scroll progress bar (upore chikon line) */
+.scroll-progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:120;
+  background:linear-gradient(90deg,var(--red),var(--orange),var(--amber))}
+/* Keyboard focus — poriskar dekha jay */
+:focus-visible{outline:2px solid var(--red); outline-offset:2px}
+/* Card hover — halka govir shadow */
+.card{transition:box-shadow .25s ease, border-color .25s ease}
+.card:hover{box-shadow:var(--shadow-m); border-color:#dfe3f0}
+[data-theme="dark"] .card:hover{border-color:#3a4066}
+/* KPI hover */
+.kpi{transition:background .25s ease, transform .25s ease}
+.kpi:hover{background:rgba(255,255,255,.12); transform:translateY(-2px)}
+/* Nav underline slide */
+.nav a{position:relative}
+.nav a::after{content:""; position:absolute; left:13px; right:13px; bottom:5px; height:2px; border-radius:2px;
+  background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .25s ease}
+.nav a:hover::after{transform:scaleX(1)}
+.nav a.on::after{display:none}
+/* "aro dekhun" link — teer chinno halka egiye jay */
+.link-more{transition:gap .2s ease}
+.link-more:hover{gap:10px}
+/* Footer link — halka sore jay */
+.footer a{transition:color .2s ease, transform .2s ease}
+.footer a:hover{transform:translateX(3px)}
+/* Gallery chobi — hover-e halka zoom */
+.gal__item svg{transition:transform .35s ease}
+.gal__item:hover svg{transform:scale(1.06)}
+/* Motion — jara kom motion chay tader jonno sob animation bondho */
+@media (prefers-reduced-motion: no-preference){
+  /* Hero blob — aste aste vashe */
+  .hero__blob1{animation:float-slow 14s ease-in-out infinite alternate}
+  .hero__blob2{animation:float-slow 18s ease-in-out infinite alternate-reverse}
+  @keyframes float-slow{from{transform:translate(0,0)}to{transform:translate(-24px,20px)}}
+  /* Hero title gradient — halka shine */
+  .hero h1 .grad{background-size:200% auto; animation:grad-shine 7s ease-in-out infinite alternate}
+  @keyframes grad-shine{from{background-position:0% 50%}to{background-position:100% 50%}}
+  /* Hero load-in */
+  .hero__inner>*{animation:hero-in .7s cubic-bezier(.2,.7,.3,1) both}
+  .hero__inner>*:nth-child(2){animation-delay:.12s}
+  @keyframes hero-in{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
+  /* Scroll reveal — section/card aste aste uthbe */
+  .reveal{opacity:0; transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1; transform:translateY(0); transition:opacity .6s ease, transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+  /* Reveal-er poreo hover effect kaj korbe */
+  .team-card.reveal.in:hover,.news-card.reveal.in:hover{transform:translateY(-4px)}
+  .gal__item.reveal.in:hover{transform:scale(1.02)}
+  .kpi.reveal.in:hover{transform:translateY(-2px)}
+}
