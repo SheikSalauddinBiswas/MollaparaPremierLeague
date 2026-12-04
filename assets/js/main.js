@@ -94,7 +94,8 @@ function applyStaticLang(){
 
 /* ---------------- helpers ---------------- */
 var T = {}, ORDER = [];
-(DATA.teams||[]).forEach(function(t){ T[t.code]=t; ORDER.push(t.code); });
+function buildTeamIndex(){ T = {}; ORDER = []; (DATA.teams||[]).forEach(function(t){ T[t.code]=t; ORDER.push(t.code); }); }
+buildTeamIndex();
 
 function bn(n){ if(LANG==='en') return String(n); return String(n).replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯"[d]; }); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -113,7 +114,9 @@ function matchTime(ri,mi){ return (LANG==='en'?TIMES_EN:TIMES)[(ri*2+mi) % TIMES
 function fmtDate(meta){ if(!meta) return ""; return LANG==='en' ? (meta.e||meta.d||"") : (meta.d||meta.e||""); }
 
 /* ---------------- derived league data ---------------- */
-var PLAYED = (function(){
+var PLAYED = 0, table = [], TAB = {};
+function computeDerived(){
+  PLAYED = (function(){
   var n = 0, ok = true;
   (DATA.rounds||[]).forEach(function(rd){
     if (!ok) return;
@@ -121,7 +124,7 @@ var PLAYED = (function(){
   });
   return n;
 })();
-var table = (function(){
+  table = (function(){
   var T2 = {};
   ORDER.forEach(function(c){ T2[c]={code:c,p:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0}; });
   (DATA.rounds||[]).forEach(function(rd){
@@ -140,9 +143,9 @@ var table = (function(){
   arr.forEach(function(x,i){ x.pos=i+1; x.zone = i===0?"champ" : (i<4?"euro" : (i>=6?"danger":"")); });
   return arr;
 })();
-var TAB = {}; table.forEach(function(r){ TAB[r.code]=r; });
+  TAB = {}; table.forEach(function(r){ TAB[r.code]=r; });
 /* top scorers — squad-er goal theke hisab, admin-e goal bodle auto update hobe */
-DATA.scorers = (function(){
+  DATA.scorers = (function(){
   var flat = [];
   (DATA.teams||[]).forEach(function(tm){
     (DATA.squads[tm.code]||[]).forEach(function(pl){
@@ -151,7 +154,9 @@ DATA.scorers = (function(){
   });
   flat.sort(function(x,y){ return (y.goals-x.goals) || x.name.localeCompare(y.name); });
   return flat.slice(0,12);
-})();
+  })();
+}
+computeDerived();
 
 function formOf(code, n){
   n = n||5; var out=[];
@@ -608,7 +613,133 @@ function initCountUp(){
   onScroll();
 })();
 
+/* ---------------- Google Sheet live data ---------------- */
+/* Teams / Matches / Players ekhon Google Sheet theke ase. Sheet-e bodlale site-e
+   bodle jabe — kono push lagbe na. Sheet na pele bundled data.js-eri data dekhabe. */
+var SHEET_ID = (typeof window !== "undefined" && window.__MPL_SHEET_ID) || "18Lig7KXuxcvoX_mlNqK1M7Jbt3wHfK3mNHumdzaUYUI";
+var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) ||
+  "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=";
+var SHEET_STATE = { status: "bundled", teams: 0, matches: 0, players: 0, updatedAt: null };
+function parseCSV(text){
+  var rows = [], row = [], cur = "", q = false;
+  for (var i = 0; i < text.length; i++){
+    var ch = text[i];
+    if (q){
+      if (ch === '"'){ if (text[i + 1] === '"'){ cur += '"'; i++; } else q = false; }
+      else cur += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ","){ row.push(cur); cur = ""; }
+    else if (ch === "\n" || ch === "\r"){
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(cur); cur = ""; rows.push(row); row = [];
+    } else cur += ch;
+  }
+  if (cur !== "" || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return r.length > 1 || (r[0] !== undefined && String(r[0]).trim() !== ""); });
+}
+function csvObjects(text){
+  var rows = parseCSV(String(text).replace(/^\uFEFF/, ""));
+  if (!rows.length) return [];
+  var head = rows[0].map(function(h){ return String(h).trim().toLowerCase(); });
+  return rows.slice(1).map(function(r){
+    var o = {};
+    head.forEach(function(h, i){ o[h] = (r[i] === undefined ? "" : String(r[i]).trim()); });
+    return o;
+  });
+}
+function sheetNum(v, dflt){ var n = parseInt(v, 10); return isNaN(n) ? dflt : n; }
+function sheetBool(v){ v = String(v).trim().toLowerCase(); return v === "true" || v === "1" || v === "yes"; }
+function buildSheetTeams(rows){
+  var out = [];
+  rows.forEach(function(r){
+    if (!r.code || !r.name) return;
+    out.push({ name: r.name, code: r.code, short: r.short || r.name, c1: r.color1 || "#888888", c2: r.color2 || "#555555", est: r.name_bn || r.name });
+  });
+  return out;
+}
+function buildSheetPlayers(rows){
+  var squads = {};
+  rows.forEach(function(r){
+    if (!r.team_code || !r.name) return;
+    var arr = squads[r.team_code] || (squads[r.team_code] = []);
+    arr.push({ id: r.team_code + arr.length, name: r.name, pos: (r.position || "MF").toUpperCase(), num: sheetNum(r.number, 0), g: sheetNum(r.goals, 0) });
+  });
+  return squads;
+}
+function findSheetPlayer(squads, codes, name){
+  if (!name) return null;
+  for (var i = 0; i < codes.length; i++){
+    var arr = squads[codes[i]] || [];
+    for (var j = 0; j < arr.length; j++) if (arr[j].name === name) return { p: arr[j], team: codes[i] };
+  }
+  return null;
+}
+function buildSheetMatches(rows, squads){
+  var rounds = [], meta = [], motm = [];
+  rows.forEach(function(r){
+    var ri = sheetNum(r.round, 0) - 1;
+    if (ri < 0 || !r.home || !r.away) return;
+    while (rounds.length <= ri){ rounds.push([]); meta.push({ d: "", e: "" }); }
+    if (r.date_bn) meta[ri].d = r.date_bn;
+    if (r.date_en) meta[ri].e = r.date_en;
+    var played = sheetBool(r.played);
+    var m = { h: r.home, a: r.away, hg: played ? sheetNum(r.home_goals, 0) : null, ag: played ? sheetNum(r.away_goals, 0) : null, played: played };
+    rounds[ri].push(m);
+    if (played && r.motm){
+      var f = findSheetPlayer(squads, [r.home, r.away], r.motm);
+      if (f) motm.push({ round: ri + 1, home: r.home, away: r.away, hg: m.hg, ag: m.ag, player: f.p.id, team: f.team });
+    }
+  });
+  return { rounds: rounds, meta: meta, motm: motm };
+}
+function fetchSheetCSV(tab){
+  var url = SHEET_BASE + encodeURIComponent(tab) + "&_=" + Date.now();
+  return fetch(url).then(function(res){ if (!res.ok) throw new Error("sheet http " + res.status); return res.text(); });
+}
+function withTimeout(p, ms){
+  return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("sheet timeout")); }, ms); })]);
+}
+function loadSheetData(){
+  if (typeof fetch === "undefined") return Promise.resolve(false);
+  return withTimeout(Promise.all([
+    fetchSheetCSV("Teams").then(csvObjects).catch(function(){ return null; }),
+    fetchSheetCSV("Matches").then(csvObjects).catch(function(){ return null; }),
+    fetchSheetCSV("Players").then(csvObjects).catch(function(){ return null; })
+  ]), 6000).then(function(parts){
+    var teams = parts[0] ? buildSheetTeams(parts[0]) : [];
+    var squads = parts[2] ? buildSheetPlayers(parts[2]) : {};
+    var mm = parts[1] ? buildSheetMatches(parts[1], squads) : { rounds: [], meta: [], motm: [] };
+    var n = 0;
+    if (teams.length){ DATA.teams = teams; n++; }
+    if (Object.keys(squads).length){ DATA.squads = squads; n++; }
+    if (mm.rounds.length){ DATA.rounds = mm.rounds; DATA.motm = mm.motm; if (mm.meta.length) ROUND_META = mm.meta; n++; }
+    if (n){
+      buildTeamIndex();
+      computeDerived();
+      if (typeof curRound === "number" && curRound > DATA.rounds.length) curRound = Math.max(1, DATA.rounds.length);
+    }
+    SHEET_STATE.status = n === 3 ? "live" : (n > 0 ? "partial" : "bundled");
+    SHEET_STATE.teams = DATA.teams.length;
+    SHEET_STATE.matches = DATA.rounds.reduce(function(s, r){ return s + r.length; }, 0);
+    SHEET_STATE.players = Object.keys(DATA.squads).reduce(function(s, c){ return s + DATA.squads[c].length; }, 0);
+    SHEET_STATE.updatedAt = new Date();
+    if (typeof window !== "undefined") window.__mplSheet = SHEET_STATE;
+    return n > 0;
+  }).catch(function(){ return false; });
+}
+function sheetHash(){
+  try { return JSON.stringify([DATA.teams, DATA.rounds, DATA.squads]).length + ":" + JSON.stringify(DATA.rounds).length; } catch (e){ return ""; }
+}
+
 /* ---------------- init ---------------- */
 applyStaticLang();
 renderAll();
+var __sheetHash = sheetHash();
+function __refreshSheet(){
+  loadSheetData().then(function(ok){
+    if (ok && sheetHash() !== __sheetHash){ __sheetHash = sheetHash(); renderAll(); }
+  });
+}
+__refreshSheet();
+setInterval(__refreshSheet, 60000);
 })();

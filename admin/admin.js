@@ -171,6 +171,122 @@ function watchGeneralZones() {
   }, { rootMargin: "-30% 0px -55% 0px" });
   body.querySelectorAll(".fg[data-zone]").forEach(function (el) { zoneObserver.observe(el); });
 }
+/* ---------------- Google Sheet (Teams / Matches / Players source) ---------------- */
+var SHEET_ID = "18Lig7KXuxcvoX_mlNqK1M7Jbt3wHfK3mNHumdzaUYUI";
+var SHEET_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit?usp=sharing";
+var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) ||
+  "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=";
+var sheetStatus = "bundled";
+var sheetPromise = null;
+var sheetMotmNames = {};
+function parseCSVAdmin(text){
+  var rows = [], row = [], cur = "", q = false;
+  for (var i = 0; i < text.length; i++){
+    var ch = text[i];
+    if (q){
+      if (ch === '"'){ if (text[i + 1] === '"'){ cur += '"'; i++; } else q = false; }
+      else cur += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ","){ row.push(cur); cur = ""; }
+    else if (ch === "\n" || ch === "\r"){
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(cur); cur = ""; rows.push(row); row = [];
+    } else cur += ch;
+  }
+  if (cur !== "" || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return r.length > 1 || (r[0] !== undefined && String(r[0]).trim() !== ""); });
+}
+function csvObjectsAdmin(text){
+  var rows = parseCSVAdmin(String(text).replace(/^\uFEFF/, ""));
+  if (!rows.length) return [];
+  var head = rows[0].map(function(h){ return String(h).trim().toLowerCase(); });
+  return rows.slice(1).map(function(r){
+    var o = {};
+    head.forEach(function(h, i){ o[h] = (r[i] === undefined ? "" : String(r[i]).trim()); });
+    return o;
+  });
+}
+function sheetNumAdmin(v, dflt){ var n = parseInt(v, 10); return isNaN(n) ? dflt : n; }
+function sheetBoolAdmin(v){ v = String(v).trim().toLowerCase(); return v === "true" || v === "1" || v === "yes"; }
+function buildSheetTeamsAdmin(rows){
+  var out = [];
+  rows.forEach(function(r){
+    if (!r.code || !r.name) return;
+    out.push({ name: r.name, code: r.code, short: r.short || r.name, c1: r.color1 || "#888888", c2: r.color2 || "#555555", est: r.name_bn || r.name });
+  });
+  return out;
+}
+function buildSheetPlayersAdmin(rows){
+  var squads = {};
+  rows.forEach(function(r){
+    if (!r.team_code || !r.name) return;
+    var arr = squads[r.team_code] || (squads[r.team_code] = []);
+    arr.push({ id: r.team_code + arr.length, name: r.name, pos: (r.position || "MF").toUpperCase(), num: sheetNumAdmin(r.number, 0), g: sheetNumAdmin(r.goals, 0) });
+  });
+  return squads;
+}
+function findSheetPlayerAdmin(squads, codes, name){
+  if (!name) return null;
+  for (var i = 0; i < codes.length; i++){
+    var arr = squads[codes[i]] || [];
+    for (var j = 0; j < arr.length; j++) if (arr[j].name === name) return { p: arr[j], team: codes[i] };
+  }
+  return null;
+}
+function buildSheetMatchesAdmin(rows, squads){
+  var rounds = [], meta = [], motm = [];
+  sheetMotmNames = {};
+  rows.forEach(function(r){
+    var ri = sheetNumAdmin(r.round, 0) - 1;
+    if (ri < 0 || !r.home || !r.away) return;
+    while (rounds.length <= ri){ rounds.push([]); meta.push({ d: "", e: "" }); }
+    if (r.date_bn) meta[ri].d = r.date_bn;
+    if (r.date_en) meta[ri].e = r.date_en;
+    var played = sheetBoolAdmin(r.played);
+    var m = { h: r.home, a: r.away, hg: played ? sheetNumAdmin(r.home_goals, 0) : null, ag: played ? sheetNumAdmin(r.away_goals, 0) : null, played: played };
+    rounds[ri].push(m);
+    if (played && r.motm){
+      var f = findSheetPlayerAdmin(squads, [r.home, r.away], r.motm);
+      if (f){ motm.push({ round: ri + 1, home: r.home, away: r.away, hg: m.hg, ag: m.ag, player: f.p.id, team: f.team }); sheetMotmNames[(ri + 1) + "-" + r.home + "-" + r.away] = r.motm; }
+    }
+  });
+  return { rounds: rounds, meta: meta, motm: motm };
+}
+function ensureSheet(){
+  if (sheetPromise) return sheetPromise;
+  sheetPromise = Promise.all([
+    fetch(SHEET_BASE + "Teams&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(csvObjectsAdmin).catch(function(){ return null; }),
+    fetch(SHEET_BASE + "Matches&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(csvObjectsAdmin).catch(function(){ return null; }),
+    fetch(SHEET_BASE + "Players&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(csvObjectsAdmin).catch(function(){ return null; })
+  ]).then(function(parts){
+    var n = 0;
+    var teams = parts[0] ? buildSheetTeamsAdmin(parts[0]) : [];
+    var squads = parts[2] ? buildSheetPlayersAdmin(parts[2]) : {};
+    var mm = parts[1] ? buildSheetMatchesAdmin(parts[1], squads) : { rounds: [], meta: [], motm: [] };
+    if (teams.length){ state.DATA.teams = teams; n++; }
+    if (Object.keys(squads).length){ state.DATA.squads = squads; n++; }
+    if (mm.rounds.length){ state.DATA.rounds = mm.rounds; state.DATA.motm = mm.motm; if (mm.meta.length) state.ROUND_META = mm.meta; n++; }
+    sheetStatus = n === 3 ? "live" : (n > 0 ? "partial" : "bundled");
+    return sheetStatus;
+  }).catch(function(){ sheetStatus = "bundled"; return sheetStatus; });
+  return sheetPromise;
+}
+function sheetBanner(){
+  var ok = sheetStatus === "live";
+  return '<div class="notice" style="margin:0 0 16px">' +
+    (ok ? 'এই ডেটা <b>Google Sheet</b> থেকে লাইভ আসছে — এখানে এডিট করা যাবে না। Sheet-এ বদলালে সাইটে নিজে থেকেই বদলে যাবে।'
+        : 'এই ডেটা <b>Google Sheet</b> থেকে আসার কথা — কিন্তু Sheet-এ পৌঁছানো যাচ্ছে না, তাই নিচে আগের ডেটা দেখাচ্ছে।') +
+    '<br><a class="top__link" style="margin-top:10px;display:inline-flex" href="' + SHEET_URL + '" target="_blank" rel="noopener">Google Sheet খুলুন ↗</a></div>';
+}
+function playerNameById(id){
+  var codes = Object.keys(state.DATA.squads);
+  for (var i = 0; i < codes.length; i++){
+    var arr = state.DATA.squads[codes[i]];
+    for (var j = 0; j < arr.length; j++) if (arr[j].id === id) return arr[j].name;
+  }
+  return "";
+}
+
 function renderGeneral() {
   var S = state.SITE;
   function pair(bnLabel, enLabel, bnPath, enPath, textarea) {
@@ -223,20 +339,17 @@ function renderGeneral() {
 }
 
 function renderTeams() {
-  var html = '<div class="card"><h2>টিম</h2><p class="hint">টিমের নাম, রং ও বাংলা নাম বদলান। টিম কোড (GPU, SSC…) বদলানো যাবে না — এতে ম্যাচ ও খেলোয়াড়ের হিসাব ভেঙে যাবে।</p>';
-  state.DATA.teams.forEach(function (t, i) {
-    html += '<div class="match"><div class="match__head"><span class="team-tag"><span class="dot" style="background:' + esc(t.c1) + '"></span>' +
-      esc(t.name) + ' <span class="pill">' + t.code + '</span></span></div>' +
-      '<div class="grid3">' +
-      F("টিমের নাম", "DATA.teams." + i + ".name") +
-      F("ছোট নাম (ইংরেজি)", "DATA.teams." + i + ".short") +
-      F("বাংলা নাম", "DATA.teams." + i + ".est") +
-      F("টিম কোড", "DATA.teams." + i + ".code", { readonly: true }) +
-      F("মূল রং", "DATA.teams." + i + ".c1", { type: "color" }) +
-      F("দ্বিতীয় রং", "DATA.teams." + i + ".c2", { type: "color" }) +
-      '</div></div>';
+  body.innerHTML = '<div class="card"><h2>টিম</h2>' + sheetBanner() + '<div id="sheetTeams"><p class="hint">Sheet থেকে লোড হচ্ছে…</p></div></div>';
+  ensureSheet().then(function(){
+    if (curTab !== "teams") return;
+    var el = document.getElementById("sheetTeams");
+    if (!el) return;
+    el.innerHTML = state.DATA.teams.map(function(t){
+      return '<div class="match"><div class="match__head"><span class="team-tag"><span class="dot" style="background:' + esc(t.c1) + '"></span>' +
+        esc(t.name) + ' <span class="pill">' + t.code + '</span></span><span class="pill">' + esc(t.est) + '</span></div>' +
+        '<div style="font-size:13px;color:#5b5f77">ছোট নাম: ' + esc(t.short) + ' · রং: ' + esc(t.c1) + ' / ' + esc(t.c2) + '</div></div>';
+    }).join("");
   });
-  body.innerHTML = html + '</div>';
 }
 
 function motmEntryFor(ri, mi, m) {
@@ -258,37 +371,31 @@ function motmOptions(selId, home, away) {
   return html;
 }
 function renderMatches() {
-  var rd = state.DATA.rounds[curRound - 1] || [];
-  var meta = state.ROUND_META[curRound - 1] || { d: "", e: "" };
+  var rounds = state.DATA.rounds;
   var opts = "";
-  for (var r = 1; r <= state.DATA.rounds.length; r++)
+  for (var r = 1; r <= rounds.length; r++)
     opts += '<option value="' + r + '"' + (r === curRound ? " selected" : "") + '>রাউন্ড ' + r + '</option>';
-  var html = '<div class="card"><h2>ম্যাচ ও স্কোর</h2><p class="hint">এখন পর্যন্ত <b>' + playedRounds() + ' রাউন্ড</b> শেষ হয়েছে। রাউন্ডগুলো ক্রমানুসারে শেষ করুন — আগের রাউন্ড শেষ না হলে পরের রাউন্ডের ম্যাচ “আসন্ন” হিসেবেই দেখাবে। স্কোর বদলালে লিগ টেবিল, ফিক্সচার ও টিকার নিজে থেকেই বদলে যাবে।</p>' +
-    '<div class="grid2"><div class="field"><label>রাউন্ড</label><select id="roundSel" class="sel-lg">' + opts + '</select></div>' +
-    '<div class="grid2">' + F("তারিখ (বাংলা)", "ROUND_META." + (curRound - 1) + ".d") + F("Date (English)", "ROUND_META." + (curRound - 1) + ".e") + '</div></div>';
+  var rd = rounds[curRound - 1] || [];
+  var meta = state.ROUND_META[curRound - 1] || { d: "", e: "" };
+  var html = '<div class="card"><h2>ম্যাচ ও স্কোর</h2>' + sheetBanner() +
+    '<p class="hint">এখন পর্যন্ত <b>' + playedRounds() + ' রাউন্ড</b> শেষ হয়েছে। স্কোর বদলাতে Google Sheet-এর Matches tab-এ বদলান।</p>' +
+    '<div class="field" style="margin-bottom:14px"><label>রাউন্ড</label><select id="roundSel" class="sel-lg">' + opts + '</select></div>' +
+    '<p class="hint">তারিখ: <b>' + esc(meta.d || meta.e || "—") + '</b></p>';
   rd.forEach(function (m, mi) {
-    var key = (curRound - 1) + "-" + mi;
     var entry = motmEntryFor(curRound - 1, mi, m);
-    if (motmSel[key] === undefined)
-      motmSel[key] = entry ? entry.player : ((state.DATA.squads[m.h] || [])[0] || {}).id || "";
+    var motmName = sheetMotmNames[(curRound) + "-" + m.h + "-" + m.a] || (entry ? playerNameById(entry.player) : "");
     html += '<div class="match"><div class="match__head"><b>ম্যাচ ' + (mi + 1) + '</b>' +
-      '<label class="check"><input type="checkbox" data-p="DATA.rounds.' + (curRound - 1) + '.' + mi + '.played"' + (m.played ? " checked" : "") + '> খেলা হয়েছে</label></div>' +
-      '<div class="score">' +
-      '<div class="field"><label>হোম টিম</label><select data-p="DATA.rounds.' + (curRound - 1) + '.' + mi + '.h">' + teamOptions(m.h) + '</select></div>' +
-      '<div class="grid2"><div class="field"><label>হোম গোল</label><input type="number" data-p="DATA.rounds.' + (curRound - 1) + '.' + mi + '.hg" value="' + (m.hg == null ? "" : m.hg) + '" min="0" max="15"></div>' +
-      '<div class="field"><label>অ্যাওয়ে গোল</label><input type="number" data-p="DATA.rounds.' + (curRound - 1) + '.' + mi + '.ag" value="' + (m.ag == null ? "" : m.ag) + '" min="0" max="15"></div></div>' +
-      '<div class="field"><label>অ্যাওয়ে টিম</label><select data-p="DATA.rounds.' + (curRound - 1) + '.' + mi + '.a">' + teamOptions(m.a) + '</select></div>' +
-      '</div>' +
-      '<div class="field" style="margin-top:10px"><label>ম্যান অব দ ম্যাচ (এই ম্যাচের)</label>' +
-      '<select data-motm="' + key + '">' + motmOptions(motmSel[key], m.h, m.a) + '</select></div>' +
+      '<span class="pill' + (m.played ? " live" : "") + '">' + (m.played ? "খেলা হয়েছে" : "আসন্ন") + '</span></div>' +
+      '<div style="font-size:15px;font-weight:800">' + esc(teamByCode(m.h).name) + ' <span style="color:#e4003b">' + (m.played ? (m.hg + " – " + m.ag) : "vs") + '</span> ' + esc(teamByCode(m.a).name) + '</div>' +
+      (motmName ? '<div style="font-size:13px;color:#5b5f77;margin-top:6px">ম্যান অব দ ম্যাচ: <b>' + esc(motmName) + '</b></div>' : "") +
       '</div>';
   });
   body.innerHTML = html + '</div>';
   document.getElementById("roundSel").addEventListener("change", function (e) {
-    collectTab();
     curRound = parseInt(e.target.value, 10);
     renderMatches();
   });
+  ensureSheet().then(function(){ if (curTab === "matches") renderMatches(); });
 }
 
 function renderPlayers() {
@@ -296,23 +403,18 @@ function renderPlayers() {
     return '<option value="' + t.code + '"' + (t.code === curTeam ? " selected" : "") + '>' + esc(t.name) + '</option>';
   }).join("");
   var squad = state.DATA.squads[curTeam] || [];
-  var rows = squad.map(function (p, i) {
-    var base = "DATA.squads." + curTeam + "." + i;
-    return '<tr><td><input type="text" data-p="' + base + '.name" value="' + esc(p.name) + '"></td>' +
-      '<td><select data-p="' + base + '.pos">' + ["GK", "DF", "MF", "FW"].map(function (pos) {
-        return '<option' + (p.pos === pos ? " selected" : "") + '>' + pos + '</option>';
-      }).join("") + '</select></td>' +
-      '<td><input type="number" data-p="' + base + '.num" value="' + p.num + '" min="1" max="99"></td>' +
-      '<td><input type="number" data-p="' + base + '.g" value="' + (p.g || 0) + '" min="0" max="99"></td></tr>';
+  var rows = squad.map(function (p) {
+    return '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.pos) + '</td><td style="text-align:center">' + p.num + '</td><td style="text-align:center">' + (p.g || 0) + '</td></tr>';
   }).join("");
-  body.innerHTML = '<div class="card"><h2>খেলোয়াড়</h2><p class="hint">নাম, পজিশন, জার্সি নম্বর ও গোল বদলান। গোল বদলালে টপ স্কোরার ও টিমের সেরা স্কোরার নিজে থেকেই বদলে যাবে।</p>' +
+  body.innerHTML = '<div class="card"><h2>খেলোয়াড়</h2>' + sheetBanner() +
+    '<p class="hint">নাম, পজিশন, জার্সি নম্বর ও গোল — সব Google Sheet-এর Players tab থেকে আসে। গোল বদলালে টপ স্কোরার নিজে থেকেই বদলে যাবে।</p>' +
     '<div class="field" style="margin-bottom:14px"><label>টিম</label><select id="teamSel" class="sel-lg">' + opts + '</select></div>' +
     '<div style="overflow-x:auto"><table class="pl"><thead><tr><th>নাম</th><th>পজিশন</th><th>নম্বর</th><th>গোল</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
   document.getElementById("teamSel").addEventListener("change", function (e) {
-    collectTab();
     curTeam = e.target.value;
     renderPlayers();
   });
+  ensureSheet().then(function(){ if (curTab === "players") renderPlayers(); });
 }
 
 function renderNews() {
@@ -385,6 +487,7 @@ function collectTab() {
   });
 }
 function syncMotm() {
+  if (sheetStatus !== "bundled") return; /* MOTM ekhon Sheet theke ase */
   var list = [];
   state.DATA.rounds.forEach(function (rd, ri) {
     rd.forEach(function (m, mi) {
@@ -498,4 +601,7 @@ document.getElementById("btnDownload").addEventListener("click", function () {
 });
 
 RENDER.general();
+ensureSheet().then(function(){
+  if (curTab === "general" || curTab === "teams" || curTab === "matches" || curTab === "players") RENDER[curTab]();
+});
 })();
