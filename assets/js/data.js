@@ -6,7 +6,7 @@
 var SITE = {
  "brandNameBn": "মোল্লাপাড়া প্রিমিয়ার লিগ",
  "brandNameEn": "Mollapara Premier League",
- "heroBadgeBn": "● Season 4 &nbsp;·&nbsp; সিজন ৪ &nbsp;·&nbsp; ২০২৬",
+ "heroBadgeBn": "● সিজন ৪ &nbsp;·&nbsp; ২০২৬",
  "heroBadgeEn": "● Season 4 · 2026",
  "heroTitleBn": "মোল্লাপাড়া<br><span class=\"grad\">প্রিমিয়ার লিগ</span>",
  "heroTitleEn": "Mollapara<br><span class=\"grad\">Premier League</span>",

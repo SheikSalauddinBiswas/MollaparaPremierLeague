@@ -8,8 +8,8 @@
 var LANG = (function(){ try{ var l=localStorage.getItem('mpl-lang'); return (l==='en'||l==='bn') ? l : 'bn'; }catch(e){ return 'bn'; } })();
 var I18N = {
 bn: {
-brandName:"মোল্লাপাড়া প্রিমিয়ার লিগ", navStandings:"স্ট্যান্ডিংস", navFixtures:"ফিক্সচার", navResults:"ফলাফল", navTeams:"টিমস", navNews:"নিউজ", navGallery:"গ্যালারি", navStats:"পরিসংখ্যান", navArchive:"আর্কাইভ",
-liveScore:"লাইভ স্কোর", heroBadge:"● Season 4 &nbsp;·&nbsp; সিজন ৪ &nbsp;·&nbsp; ২০২৬", heroTitle:'মোল্লাপাড়া<br><span class="grad">প্রিমিয়ার লিগ</span>',
+brandName:"মোল্লাপাড়া প্রিমিয়ার লিগ", brandSub:"সিজন ৪ · ২০২৬", navStandings:"স্ট্যান্ডিংস", navFixtures:"ফিক্সচার", navResults:"ফলাফল", navTeams:"টিমস", navNews:"নিউজ", navGallery:"গ্যালারি", navStats:"পরিসংখ্যান", navArchive:"আর্কাইভ",
+liveScore:"লাইভ স্কোর", heroBadge:"● সিজন ৪ &nbsp;·&nbsp; ২০২৬", heroTitle:'মোল্লাপাড়া<br><span class="grad">প্রিমিয়ার লিগ</span>',
 heroText:"প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ৮টি দল, ১৪ রাউন্ড, ৫৬টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।",
 heroGround:"মাঠঃ সোসাইটি ফিল্ড, বটমোক", heroStart:"শুরুঃ ১৪ মার্চ ২০২৬", heroTrophy:"ট্রফিঃ সোসাইটি কাপ",
 standingsTitle:'স্ট্যান্ডিংস<small>সিজন ৪ · ৭ রাউন্ড সম্পন্ন · ৮টি দল</small>', seeAllResults:"সব ফলাফল দেখুন →", leagueTable:"লিগ টেবিল", club:"ক্লাব", form:"ফর্ম",
@@ -28,7 +28,7 @@ h2h:"হেড-টু-হেড", squadList:"খেলোয়াড় তা�
 tickerSeason:"<b>সিজন ৪</b> · ৮ দল · ৫৬ ম্যাচ · সোসাইটি কাপ"
 },
 en: {
-brandName:"Mollapara Premier League", navStandings:"Standings", navFixtures:"Fixtures", navResults:"Results", navTeams:"Teams", navNews:"News", navGallery:"Gallery", navStats:"Statistics", navArchive:"Archive",
+brandName:"Mollapara Premier League", brandSub:"Season 4 · 2026", navStandings:"Standings", navFixtures:"Fixtures", navResults:"Results", navTeams:"Teams", navNews:"News", navGallery:"Gallery", navStats:"Statistics", navArchive:"Archive",
 liveScore:"Live Score", heroBadge:"● Season 4 · 2026", heroTitle:'Mollapara<br><span class="grad">Premier League</span>',
 heroText:"Our society's annual football tournament — now in Season 4. 8 teams, 14 rounds, 56 matches. Come and watch, follow the live scores, and cheer for the champions.",
 heroGround:"Ground: Society Field, Botmok", heroStart:"Starts: 14 March 2026", heroTrophy:"Trophy: Society Cup",
