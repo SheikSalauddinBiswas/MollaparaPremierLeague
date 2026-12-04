@@ -120,31 +120,89 @@ function section(title, inner) {
 }
 
 /* ---------------- tabs ---------------- */
+/* ---------------- general tab: visual site map + live previews ---------------- */
+var zoneObserver = null;
+function paintOne(fgEl) {
+  var kind = fgEl.getAttribute("data-pv");
+  var pvBody = fgEl.querySelector(".pv__body");
+  if (!kind || !pvBody) return;
+  var bn = fgEl.querySelectorAll('[data-p$="Bn"]');
+  function val(i) { return bn[i] ? bn[i].value : ""; }
+  if (kind === "badge") pvBody.innerHTML = "<span>" + (val(0) || "—") + "</span>";
+  else if (kind === "title") pvBody.innerHTML = val(0) || "—";
+  else if (kind === "ticker") pvBody.innerHTML = val(0)
+    ? '<span class="live">Live</span>' + val(0)
+    : '<span style="opacity:.55">খালি আছে — টিকারে দেখাবে না</span>';
+  else if (kind === "chips") pvBody.innerHTML = [val(0), val(1), val(2)].filter(Boolean)
+    .map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") || "—";
+  else pvBody.textContent = val(0) || "—";
+}
+function paintPreviews() {
+  body.querySelectorAll(".fg[data-pv]").forEach(function (fgEl) { paintOne(fgEl); });
+}
+function watchGeneralZones() {
+  if (zoneObserver) zoneObserver.disconnect();
+  if (!("IntersectionObserver" in window)) return;
+  zoneObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var z = en.target.getAttribute("data-zone");
+      body.querySelectorAll(".sm__zone").forEach(function (b) {
+        b.classList.toggle("on", b.getAttribute("data-zone") === z);
+      });
+    });
+  }, { rootMargin: "-30% 0px -55% 0px" });
+  body.querySelectorAll(".fg[data-zone]").forEach(function (el) { zoneObserver.observe(el); });
+}
 function renderGeneral() {
   var S = state.SITE;
   function pair(bnLabel, enLabel, bnPath, enPath, textarea) {
     var t = textarea ? "textarea" : "text";
     return '<div class="grid2">' + F(bnLabel, bnPath, { type: t }) + F(enLabel, enPath, { type: t }) + '</div>';
   }
+  function fg(zone, where, inner, pv) {
+    return '<div class="fg" data-zone="' + zone + '"' + (pv ? ' data-pv="' + pv + '"' : "") + ">" +
+      '<span class="where"><i></i>' + where + "</span>" + inner +
+      (pv ? '<div class="pv pv--' + pv + '"><div class="pv__tag">সাইটে যেমন দেখাবে (বাংলা)</div><div class="pv__body"></div></div>' : "") +
+      "</div>";
+  }
   body.innerHTML =
-    '<div class="card"><h2>সাধারণ তথ্য</h2><p class="hint">সাইটে মোট ' + state.DATA.teams.length + 'টি টিম · ' +
-    state.DATA.rounds.length + ' রাউন্ড · ' + (state.DATA.rounds.length * (state.DATA.rounds[0] || []).length) +
-    'টি ম্যাচ · ' + Object.keys(state.DATA.squads).reduce(function (s, c) { return s + state.DATA.squads[c].length; }, 0) +
-    ' জন খেলোয়াড়। বাংলা (bn) ও ইংরেজি (en) দুটোই বদলাতে পারবেন।</p>' +
-    section("লিগের নাম ও হিরো", pair("লিগের নাম (বাংলা)", "League name (English)", "SITE.brandNameBn", "SITE.brandNameEn") +
-      pair("হিরো টাইটেল (বাংলা)", "Hero title (English)", "SITE.heroTitleBn", "SITE.heroTitleEn", true) +
-      pair("হিরো লেখা (বাংলা)", "Hero text (English)", "SITE.heroTextBn", "SITE.heroTextEn", true) +
-      pair("হিরো ব্যাজ (বাংলা)", "Hero badge (English)", "SITE.heroBadgeBn", "SITE.heroBadgeEn")) +
-    section("মাঠ ও সময়", pair("মাঠ (বাংলা)", "Ground (English)", "SITE.heroGroundBn", "SITE.heroGroundEn") +
-      pair("শুরুর তারিখ (বাংলা)", "Start date (English)", "SITE.heroStartBn", "SITE.heroStartEn") +
-      pair("ট্রফি (বাংলা)", "Trophy (English)", "SITE.heroTrophyBn", "SITE.heroTrophyEn") +
-      pair("ফুটার — ভেন্যু (বাংলা)", "Footer — venue (English)", "SITE.footerVenueBn", "SITE.footerVenueEn")) +
-    section("ফুটার ও কপিরাইট", pair("ফুটার লেখা (বাংলা)", "Footer text (English)", "SITE.footerAboutBn", "SITE.footerAboutEn", true) +
-      pair("কপিরাইট (বাংলা)", "Copyright (English)", "SITE.copyrightBn", "SITE.copyrightEn")) +
-    section("লাইভ ব্যানার (টিকার)", pair("ঘোষণা (বাংলা)", "Announcement (English)", "SITE.announcementBn", "SITE.announcementEn", true) +
+    '<div class="card sitemap"><h2>সাইটের মানচিত্র</h2><p class="hint">নিচের ছকটা আসল সাইটের ছোট ছবি — কোন লেখাটা সাইটের কোথায় দেখায়, এখানেই বোঝা যাবে। যেকোনো বাক্সে ক্লিক করলে সেই এডিটের জায়গায় নিয়ে যাবে।</p>' +
+    '<div class="sm__page">' +
+      '<button type="button" class="sm__zone sm__ticker" data-zone="ticker"><b class="sm__dot"></b>লাইভ ব্যানার (টিকার)<span>সাইটের একদম উপরে — স্ক্রল করা লেখা</span></button>' +
+      '<button type="button" class="sm__zone" data-zone="header">হেডার — লিগের নাম<span>লোগোর পাশে, সাইটের উপরে</span></button>' +
+      '<div class="sm__hero">' +
+        '<button type="button" class="sm__zone" data-zone="badge">হিরো ব্যাজ<span>হিরোর উপরে — ছোট পিল</span></button>' +
+        '<button type="button" class="sm__zone" data-zone="title">হিরো টাইটেল<span>হিরোর বড় শিরোনাম</span></button>' +
+        '<button type="button" class="sm__zone" data-zone="text">হিরো লেখা<span>টাইটেলের নিচের পরিচিতি লেখা</span></button>' +
+        '<button type="button" class="sm__zone" data-zone="info">মাঠ · তারিখ · ট্রফি<span>হিরোর নিচে — তথ্য চিপ</span></button>' +
+      "</div>" +
+      '<button type="button" class="sm__zone sm__footer" data-zone="footer">ফুটার<span>পেজের নিচে — ফুটার লেখা, ভেন্যু, কপিরাইট</span></button>' +
+    "</div></div>" +
+    '<div class="card"><h2>সাধারণ তথ্য</h2><p class="hint">সাইটে মোট ' + state.DATA.teams.length + "টি টিম · " +
+    state.DATA.rounds.length + " রাউন্ড · " + (state.DATA.rounds.length * (state.DATA.rounds[0] || []).length) +
+    "টি ম্যাচ · " + Object.keys(state.DATA.squads).reduce(function (s, c) { return s + state.DATA.squads[c].length; }, 0) +
+    " জন খেলোয়াড়। বাংলা (bn) ও ইংরেজি (en) দুটোই বদলাতে পারবেন। প্রতিটা এডিটের উপরে লেখা আছে সেটা সাইটের কোথায় দেখাবে, আর নিচের প্রিভিউতে লেখার সঙ্গে সঙ্গে দেখতে পারবেন।</p>" +
+    section("লিগের নাম ও হিরো",
+      fg("header", "কোথায়: হেডার — লোগোর পাশে (ফুটারেও দেখায়)", pair("লিগের নাম (বাংলা)", "League name (English)", "SITE.brandNameBn", "SITE.brandNameEn"), "brand") +
+      fg("title", "কোথায়: হিরো — বড় শিরোনাম", pair("হিরো টাইটেল (বাংলা)", "Hero title (English)", "SITE.heroTitleBn", "SITE.heroTitleEn", true), "title") +
+      fg("text", "কোথায়: হিরো — টাইটেলের নিচের লেখা", pair("হিরো লেখা (বাংলা)", "Hero text (English)", "SITE.heroTextBn", "SITE.heroTextEn", true), "text") +
+      fg("badge", "কোথায়: হিরো — শিরোনামের উপরের পিল", pair("হিরো ব্যাজ (বাংলা)", "Hero badge (English)", "SITE.heroBadgeBn", "SITE.heroBadgeEn"), "badge")) +
+    section("মাঠ ও সময়",
+      fg("info", "কোথায়: হিরো — নিচের তথ্য চিপ", pair("মাঠ (বাংলা)", "Ground (English)", "SITE.heroGroundBn", "SITE.heroGroundEn") +
+        pair("শুরুর তারিখ (বাংলা)", "Start date (English)", "SITE.heroStartBn", "SITE.heroStartEn") +
+        pair("ট্রফি (বাংলা)", "Trophy (English)", "SITE.heroTrophyBn", "SITE.heroTrophyEn"), "chips") +
+      fg("footer", "কোথায়: ফুটার — নিচের লাইন", pair("ফুটার — ভেন্যু (বাংলা)", "Footer — venue (English)", "SITE.footerVenueBn", "SITE.footerVenueEn"), "text")) +
+    section("ফুটার ও কপিরাইট",
+      fg("footer", "কোথায়: ফুটার — বাম দিকের লেখা", pair("ফুটার লেখা (বাংলা)", "Footer text (English)", "SITE.footerAboutBn", "SITE.footerAboutEn", true), "footer") +
+      fg("footer", "কোথায়: পেজের একদম নিচে", pair("কপিরাইট (বাংলা)", "Copyright (English)", "SITE.copyrightBn", "SITE.copyrightEn"), "copy")) +
+    section("লাইভ ব্যানার (টিকার)",
+      fg("ticker", "কোথায়: সাইটের উপরে — লাইভ ব্যানারে সবার আগে", pair("ঘোষণা (বাংলা)", "Announcement (English)", "SITE.announcementBn", "SITE.announcementEn", true), "ticker") +
       '<p class="hint">উপরের ঘোষণা লিখলে সাইটের উপরের লাইভ ব্যানারে (টিকার) সবার আগে দেখাবে। খালি রাখলে দেখাবে না।</p>' +
-      pair("টিকার শেষ লেখা (বাংলা)", "Ticker line (English)", "SITE.tickerSeasonBn", "SITE.tickerSeasonEn")) +
-    '</div>';
+      fg("ticker", "কোথায়: লাইভ ব্যানার — ঘোষণার পরের লেখা", pair("টিকার শেষ লেখা (বাংলা)", "Ticker line (English)", "SITE.tickerSeasonBn", "SITE.tickerSeasonEn"), "ticker")) +
+    "</div>";
+  paintPreviews();
+  watchGeneralZones();
 }
 
 function renderTeams() {
@@ -339,15 +397,55 @@ document.querySelectorAll("#tabs button").forEach(function (b) {
   b.addEventListener("click", function () { showTab(b.getAttribute("data-tab")); });
 });
 
-document.getElementById("btnSave").addEventListener("click", function () {
+/* general tab: live preview while typing + sitemap jump */
+body.addEventListener("input", function (e) {
+  if (curTab !== "general" || !e.target.closest) return;
+  var fgEl = e.target.closest(".fg");
+  if (fgEl && fgEl.getAttribute("data-pv")) paintOne(fgEl);
+});
+body.addEventListener("click", function (e) {
+  if (!e.target.closest) return;
+  var z = e.target.closest(".sm__zone");
+  if (!z) return;
+  var target = body.querySelector('.fg[data-zone="' + z.getAttribute("data-zone") + '"]');
+  if (!target) return;
+  target.scrollIntoView({ behavior: "smooth", block: "center" });
+  target.classList.remove("flash");
+  void target.offsetWidth;
+  target.classList.add("flash");
+});
+
+/* floating save button: same save, always visible; amber dot = unsaved changes */
+var fab = document.getElementById("btnSaveFloat");
+var fabDot = document.getElementById("fabDot");
+var fabTimer = null;
+function markDirty() { if (fabDot) fabDot.hidden = false; }
+function doSave() {
   try {
     collectAll();
     localStorage.setItem("mpl-admin-data", JSON.stringify(state));
     setStatus("সংরক্ষিত হয়েছে ✓ — সাইটে গিয়ে দেখুন, এই ব্রাউজারে বদলটা দেখাবে।");
+    if (fabDot) fabDot.hidden = true;
+    if (fab) {
+      fab.classList.add("saved");
+      fab.firstChild.textContent = "সংরক্ষিত ✓ ";
+      clearTimeout(fabTimer);
+      fabTimer = setTimeout(function () {
+        fab.classList.remove("saved");
+        fab.firstChild.textContent = "সংরক্ষণ করুন";
+      }, 2000);
+    }
   } catch (e) {
     setStatus("সংরক্ষণ হয়নি: " + e.message, true);
   }
+}
+document.getElementById("btnSave").addEventListener("click", doSave);
+if (fab) fab.addEventListener("click", doSave);
+document.addEventListener("keydown", function (e) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); doSave(); }
 });
+body.addEventListener("input", markDirty);
+body.addEventListener("change", markDirty);
 document.getElementById("btnReset").addEventListener("click", function () {
   if (!confirm("সব বদল ফিরিয়ে আসল ডেটায় যাবেন? (এই ব্রাউজারে সংরক্ষিত বদল মুছে যাবে)")) return;
   localStorage.removeItem("mpl-admin-data");
