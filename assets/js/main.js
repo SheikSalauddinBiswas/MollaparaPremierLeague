@@ -131,6 +131,7 @@ function computeDerived(){
     rd.forEach(function(m){
       if(!m.played) return;
       var H=T2[m.h], A=T2[m.a];
+      if (!H || !A) return; /* Sheet-e team code na mille (jemon Teams-e rename kintu Matches-e purono code) match-ta table-e dhora hobe na, kintu site crash korbe na */
       H.p++; A.p++;
       H.gf+=m.hg; H.ga+=m.ag; A.gf+=m.ag; A.ga+=m.hg;
       if(m.hg>m.ag){ H.w++; A.l++; H.pts+=3; }
@@ -713,6 +714,13 @@ function loadSheetData(){
     if (teams.length){ DATA.teams = teams; n++; }
     if (Object.keys(squads).length){ DATA.squads = squads; n++; }
     if (mm.rounds.length){ DATA.rounds = mm.rounds; DATA.motm = mm.motm; if (mm.meta.length) ROUND_META = mm.meta; n++; }
+    /* Sheet-e kono team code Teams tab-e na thakle warning — jemon rename korle sob tab-e bodlate hoy */
+    var known = {};
+    (DATA.teams || []).forEach(function(t){ known[t.code] = true; });
+    var missing = {};
+    (DATA.rounds || []).forEach(function(rd){ rd.forEach(function(m){ if (!known[m.h]) missing[m.h] = true; if (!known[m.a]) missing[m.a] = true; }); });
+    Object.keys(DATA.squads || {}).forEach(function(c){ if (!known[c]) missing[c] = true; });
+    SHEET_STATE.warnings = Object.keys(missing);
     if (n){
       buildTeamIndex();
       computeDerived();

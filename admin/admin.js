@@ -177,6 +177,7 @@ var SHEET_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit?us
 var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) ||
   "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=";
 var sheetStatus = "bundled";
+var sheetWarnings = [];
 var sheetPromise = null;
 var sheetMotmNames = {};
 function parseCSVAdmin(text){
@@ -267,15 +268,25 @@ function ensureSheet(){
     if (Object.keys(squads).length){ state.DATA.squads = squads; n++; }
     if (mm.rounds.length){ state.DATA.rounds = mm.rounds; state.DATA.motm = mm.motm; if (mm.meta.length) state.ROUND_META = mm.meta; n++; }
     sheetStatus = n === 3 ? "live" : (n > 0 ? "partial" : "bundled");
+    /* Teams tab-e nei emon code Matches/Players-e thakle warning */
+    var known = {};
+    (state.DATA.teams || []).forEach(function(t){ known[t.code] = true; });
+    var missing = {};
+    (state.DATA.rounds || []).forEach(function(rd){ rd.forEach(function(m){ if (!known[m.h]) missing[m.h] = true; if (!known[m.a]) missing[m.a] = true; }); });
+    Object.keys(state.DATA.squads || {}).forEach(function(c){ if (!known[c]) missing[c] = true; });
+    sheetWarnings = Object.keys(missing);
     return sheetStatus;
   }).catch(function(){ sheetStatus = "bundled"; return sheetStatus; });
   return sheetPromise;
 }
 function sheetBanner(){
   var ok = sheetStatus === "live";
+  var warn = sheetWarnings.length ?
+    '<div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff4d6;color:#7a4a00;font-size:13px;line-height:1.5"><b>সতর্কতা:</b> এই কোডগুলো Matches/Players-এ আছে কিন্তু Teams tab-এ নেই: <b>' + sheetWarnings.map(esc).join(", ") + '</b>। টিমের কোড বদলালে সব tab-এ (Teams, Matches, Players) একই কোড রাখতে হবে — না হলে ওই টিমের ম্যাচ টেবিলে ধরা হবে না।</div>' : "";
   return '<div class="notice" style="margin:0 0 16px">' +
     (ok ? 'এই ডেটা <b>Google Sheet</b> থেকে লাইভ আসছে — এখানে এডিট করা যাবে না। Sheet-এ বদলালে সাইটে নিজে থেকেই বদলে যাবে।'
         : 'এই ডেটা <b>Google Sheet</b> থেকে আসার কথা — কিন্তু Sheet-এ পৌঁছানো যাচ্ছে না, তাই নিচে আগের ডেটা দেখাচ্ছে।') +
+    warn +
     '<br><a class="top__link" style="margin-top:10px;display:inline-flex" href="' + SHEET_URL + '" target="_blank" rel="noopener">Google Sheet খুলুন ↗</a></div>';
 }
 function playerNameById(id){
