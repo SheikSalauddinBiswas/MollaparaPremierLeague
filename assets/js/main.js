@@ -439,7 +439,7 @@ function initCharts(){
   ["goalsChart","wdlChart","ptsChart"].forEach(function(id){ var old=Chart.getChart(id); if(old) old.destroy(); });
   var isDark=document.documentElement.getAttribute("data-theme")==="dark";
   var gridColor=isDark?"rgba(255,255,255,.09)":"#eef0f6";
-  Chart.defaults.font.family="Segoe UI, system-ui, sans-serif";
+  Chart.defaults.font.family="Montserrat Alternates, Baloo Da 2, Segoe UI, system-ui, sans-serif";
   Chart.defaults.font.weight="600";
   Chart.defaults.color=isDark?"#aab0c6":"#8a8fa6";
 

@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,"Noto Sans Bengali",sans-serif;background:#f3f4f9;color:#15162b;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"Montserrat Alternates", "Baloo Da 2", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, "Noto Sans Bengali", sans-serif;background:#f3f4f9;color:#15162b;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1020px;margin:0 auto;padding:0 18px}
 .top{background:#0a0a23;color:#fff;padding:20px 0}
 .top__in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
