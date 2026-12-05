@@ -562,7 +562,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
 /* ---------------- halka effects: reveal + count-up + scroll progress ---------------- */
 var __reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 function initReveal(){
-  var els = document.querySelectorAll(".sec__head, .card, .team-card, .news-card, .gal__item, .kpi, .footer__grid > div");
+  var els = document.querySelectorAll(".sec__head, .card, .team-card, .news-card, .gal__item, .kpi, .footer__grid > div, .fx");
   if (__reduceMotion || !("IntersectionObserver" in window)) {
     els.forEach(function(el){ el.classList.add("in"); });
     return;
@@ -606,10 +606,12 @@ function initCountUp(){
 }
 (function(){
   var sp = document.getElementById("scrollProgress");
-  if (!sp) return;
+  var hd = document.querySelector(".header");
+  if (!sp && !hd) return;
   function onScroll(){
     var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-    sp.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    if (sp) sp.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    if (hd) hd.classList.toggle("scrolled", h.scrollTop > 8);
   }
   window.addEventListener("scroll", function(){ requestAnimationFrame(onScroll); }, {passive:true});
   onScroll();
