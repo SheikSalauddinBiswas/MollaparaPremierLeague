@@ -102,6 +102,7 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 function grad(c){ return "linear-gradient(145deg," + c.c1 + " 0%, " + c.c2 + " 100%)"; }
 function crest(code, cls){
   var t = T[code]||{c1:"#888",c2:"#555",code:"?"};
+  if (t.logo) return '<span class="crest '+(cls||"")+' crest--img"><img src="assets/images/teams/'+esc(t.logo)+'" alt="'+esc(t.code)+'"></span>';
   return '<span class="crest '+(cls||"")+'" style="background:'+grad(t)+'">'+esc(t.code)+'</span>';
 }
 function teamName(code){ return (T[code]&&T[code].name) || code; }
@@ -654,7 +655,7 @@ function buildSheetTeams(rows){
   var out = [];
   rows.forEach(function(r){
     if (!r.code || !r.name) return;
-    out.push({ name: r.name, code: r.code, short: r.short || r.name, c1: r.color1 || "#888888", c2: r.color2 || "#555555", est: r.name_bn || r.name });
+    out.push({ name: r.name, code: r.code, short: r.short || r.name, c1: r.color1 || "#888888", c2: r.color2 || "#555555", est: r.name_bn || r.name, logo: r.logo || "" });
   });
   return out;
 }

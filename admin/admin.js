@@ -214,7 +214,7 @@ function buildSheetTeamsAdmin(rows){
   var out = [];
   rows.forEach(function(r){
     if (!r.code || !r.name) return;
-    out.push({ name: r.name, code: r.code, short: r.short || r.name, c1: r.color1 || "#888888", c2: r.color2 || "#555555", est: r.name_bn || r.name });
+    out.push({ name: r.name, code: r.code, short: r.short || r.name, c1: r.color1 || "#888888", c2: r.color2 || "#555555", est: r.name_bn || r.name, logo: r.logo || "" });
   });
   return out;
 }
@@ -357,7 +357,7 @@ function renderTeams() {
     var el = document.getElementById("sheetTeams");
     if (!el) return;
     el.innerHTML = state.DATA.teams.map(function(t){
-      return '<div class="match"><div class="match__head"><span class="team-tag"><span class="dot" style="background:' + esc(t.c1) + '"></span>' +
+      return '<div class="match"><div class="match__head"><span class="team-tag">' + (t.logo ? '<img src="../assets/images/teams/' + esc(t.logo) + '" alt="" style="width:34px;height:34px;object-fit:contain;background:#fff;border-radius:8px;vertical-align:middle;margin-right:8px">' : '') + '<span class="dot" style="background:' + esc(t.c1) + '"></span>' +
         esc(t.name) + ' <span class="pill">' + t.code + '</span></span><span class="pill">' + esc(t.est) + '</span></div>' +
         '<div style="font-size:13px;color:#5b5f77">ছোট নাম: ' + esc(t.short) + ' · রং: ' + esc(t.c1) + ' / ' + esc(t.c2) + '</div></div>';
     }).join("");

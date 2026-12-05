@@ -255,6 +255,8 @@ table.lg td.gd.neg{color:var(--red)}
 }
 .crest.lg{width:58px;height:64px; font-size:17px; border-radius:4px}
 .crest.md{width:42px;height:47px; font-size:13px}
+.crest--img{clip-path:none;background:#fff;padding:2px;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.crest--img img{width:100%;height:100%;object-fit:contain;display:block}
 .team-cell{display:flex; align-items:center; gap:11px}
 .team-cell b{font-size:14.5px; font-weight:800; letter-spacing:-.01em}
 .team-cell .own{font-size:11px; color:var(--ink-mute); font-weight:600}
