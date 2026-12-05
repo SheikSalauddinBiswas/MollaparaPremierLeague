@@ -620,7 +620,7 @@ function initCountUp(){
    bodle jabe — kono push lagbe na. Sheet na pele bundled data.js-eri data dekhabe. */
 var SHEET_ID = (typeof window !== "undefined" && window.__MPL_SHEET_ID) || "18Lig7KXuxcvoX_mlNqK1M7Jbt3wHfK3mNHumdzaUYUI";
 var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) ||
-  "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=";
+  "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&headers=0&sheet=";
 var SHEET_STATE = { status: "bundled", teams: 0, matches: 0, players: 0, updatedAt: null };
 function parseCSV(text){
   var rows = [], row = [], cur = "", q = false;

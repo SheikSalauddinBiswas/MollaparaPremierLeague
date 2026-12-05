@@ -175,7 +175,7 @@ function watchGeneralZones() {
 var SHEET_ID = "18Lig7KXuxcvoX_mlNqK1M7Jbt3wHfK3mNHumdzaUYUI";
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit?usp=sharing";
 var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) ||
-  "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=";
+  "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&headers=0&sheet=";
 var sheetStatus = "bundled";
 var sheetWarnings = [];
 var sheetPainted = {}; /* kon tab Sheet-load-er por ekbar re-render hoyeche — na hole resolved promise-er .then nijeke bar bar dake ar page freeze kore */
