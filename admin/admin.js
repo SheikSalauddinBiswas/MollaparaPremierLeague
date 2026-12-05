@@ -198,10 +198,11 @@ function parseCSVAdmin(text){
   if (cur !== "" || row.length){ row.push(cur); rows.push(row); }
   return rows.filter(function(r){ return r.length > 1 || (r[0] !== undefined && String(r[0]).trim() !== ""); });
 }
-function csvObjectsAdmin(text){
+/* main.js-er moto: column-er nam header theke na niye nirdishto obosthan theke neoa hoy (gviz header bodle dite pare) */
+function csvObjectsAdmin(text, fixed){
   var rows = parseCSVAdmin(String(text).replace(/^\uFEFF/, ""));
-  if (!rows.length) return [];
-  var head = rows[0].map(function(h){ return String(h).trim().toLowerCase(); });
+  if (rows.length < 2) return [];
+  var head = fixed || rows[0].map(function(h){ return String(h).trim().toLowerCase(); });
   return rows.slice(1).map(function(r){
     var o = {};
     head.forEach(function(h, i){ o[h] = (r[i] === undefined ? "" : String(r[i]).trim()); });
@@ -257,9 +258,9 @@ function buildSheetMatchesAdmin(rows, squads){
 function ensureSheet(){
   if (sheetPromise) return sheetPromise;
   sheetPromise = Promise.all([
-    fetch(SHEET_BASE + "Teams&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(csvObjectsAdmin).catch(function(){ return null; }),
-    fetch(SHEET_BASE + "Matches&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(csvObjectsAdmin).catch(function(){ return null; }),
-    fetch(SHEET_BASE + "Players&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(csvObjectsAdmin).catch(function(){ return null; })
+    fetch(SHEET_BASE + "Teams&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["code","name","short","name_bn","color1","color2","logo"]); }).catch(function(){ return null; }),
+    fetch(SHEET_BASE + "Matches&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm"]); }).catch(function(){ return null; }),
+    fetch(SHEET_BASE + "Players&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; })
   ]).then(function(parts){
     var n = 0;
     var teams = parts[0] ? buildSheetTeamsAdmin(parts[0]) : [];

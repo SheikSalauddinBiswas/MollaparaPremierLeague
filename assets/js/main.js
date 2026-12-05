@@ -10,9 +10,9 @@ var I18N = {
 bn: {
 brandName:"মোল্লাপাড়া প্রিমিয়ার লিগ", brandSub:"সিজন ৪ · ২০২৬", navStandings:"স্ট্যান্ডিংস", navFixtures:"ফিক্সচার", navResults:"ফলাফল", navTeams:"টিমস", navNews:"নিউজ", navGallery:"গ্যালারি", navStats:"পরিসংখ্যান", navArchive:"আর্কাইভ",
 liveScore:"লাইভ স্কোর", heroBadge:"● সিজন ৪ · ২০২৬", heroTitle:'মোল্লাপাড়া প্রিমিয়ার লিগ',
-heroText:"প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ৮টি দল, ১৪ রাউন্ড, ৫৬টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।",
-heroGround:"মাঠঃ সোসাইটি ফিল্ড, বটমোক", heroStart:"শুরুঃ ১৪ মার্চ ২০২৬", heroTrophy:"ট্রফিঃ সোসাইটি কাপ",
-standingsTitle:'স্ট্যান্ডিংস<small>সিজন ৪ · ৭ রাউন্ড সম্পন্ন · ৮টি দল</small>', seeAllResults:"সব ফলাফল দেখুন →", leagueTable:"লিগ টেবিল", club:"ক্লাব", form:"ফর্ম",
+heroText:"প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ১২টি দল, ১ রাউন্ড, ২৪টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।",
+heroGround:"মাঠঃ সোসাইটি ফিল্ড, বটমোক", heroStart:"শুরুঃ ১৬ ডিসেম্বর ২০২৬", heroTrophy:"ট্রফিঃ সোসাইটি কাপ",
+standingsTitle:'স্ট্যান্ডিংস<small>সিজন ৪ · ১২টি দল</small>', seeAllResults:"সব ফলাফল দেখুন →", leagueTable:"লিগ টেবিল", club:"ক্লাব", form:"ফর্ম",
 legendTitle:'<i style="background:linear-gradient(140deg,#ffc400,#ff7a00)"></i>টাইটল রেস / শ্যাম্পিয়ন', legendPlayoff:'<i style="background:linear-gradient(140deg,#7cc4ff,#00a9e0)"></i>প্লে-অফ', legendRelegation:'<i style="background:linear-gradient(140deg,#ff8fa3,#e4003b)"></i>রিলিগেশন',
 topScorers:"টপ স্কোরার", fixturesTitle:'ফিক্সচার ও ফলাফল<small>রাউন্ড বেছে নিয়ে ম্যাচের বিস্তারিত দেখুন</small>', tabUpcoming:"আসন্ন ম্যাচ", tabResults:"ফলাফল", tabAll:"সব ফিক্সচার",
 teamsTitle:'টিমস ও প্লেয়ার<small>দলের প্রোফাইল, খেলোয়াড় তালিকা ও হেড-টু-হেড পরিসংখ্যান</small>', clickTeam:"টিমের নামে ক্লিক করে বিস্তারিত দেখুন",
@@ -25,14 +25,14 @@ teams:"টিম", rounds:"রাউন্ড", matchesPlayed:"ম্যাচ �
 homeGround:"হোম: সোসাইটি ফিল্ড", motm:"ম্যান অব দ ম্যাচ", rating:"রেটিং", shots:"শট", passes:"পাস", passPct:"পাস %", played:"খেলা হয়েছে", upcoming:"আসন্ন", matches:"ম্যাচ", venueFull:"সোসাইটি ফিল্ড, বটমোক",
 position:"অবস্থান", points:"পয়েন্ট", winLoss:"জয়-হার", topScorerLabel:"টপ স্কোরার:", playedLabel:"খেলা", won:"জয়", drawn:"ড্র", lost:"হার", goalsFor:"গোল করেছে", goalsAgainst:"গোল খেয়েছে",
 h2h:"হেড-টু-হেড", squadList:"খেলোয়াড় তালিকা", totalGoals:"মোট গোল", win:"জয়", draw:"ড্র", loss:"হার",
-tickerSeason:"সিজন ৪ · ৮ দল · ৫৬ ম্যাচ · সোসাইটি কাপ"
+tickerSeason:"সিজন ৪ · ১২ দল · ২৪ ম্যাচ · সোসাইটি কাপ"
 },
 en: {
 brandName:"Mollapara Premier League", brandSub:"Season 4 · 2026", navStandings:"Standings", navFixtures:"Fixtures", navResults:"Results", navTeams:"Teams", navNews:"News", navGallery:"Gallery", navStats:"Statistics", navArchive:"Archive",
 liveScore:"Live Score", heroBadge:"● Season 4 · 2026", heroTitle:'Mollapara Premier League',
-heroText:"Our society's annual football tournament — now in Season 4. 8 teams, 14 rounds, 56 matches. Come and watch, follow the live scores, and cheer for the champions.",
-heroGround:"Ground: Society Field, Botmok", heroStart:"Starts: 14 March 2026", heroTrophy:"Trophy: Society Cup",
-standingsTitle:'Standings<small>Season 4 · 7 rounds played · 8 teams</small>', seeAllResults:"See all results →", leagueTable:"League Table", club:"Club", form:"Form",
+heroText:"Our society's annual football tournament — now in Season 4. 12 teams, 1 round, 24 matches. Come and watch, follow the live scores, and cheer for the champions.",
+heroGround:"Ground: Society Field, Botmok", heroStart:"Starts: 16 December 2026", heroTrophy:"Trophy: Society Cup",
+standingsTitle:'Standings<small>Season 4 · 12 teams</small>', seeAllResults:"See all results →", leagueTable:"League Table", club:"Club", form:"Form",
 legendTitle:'<i style="background:linear-gradient(140deg,#ffc400,#ff7a00)"></i>Title race / Champions', legendPlayoff:'<i style="background:linear-gradient(140deg,#7cc4ff,#00a9e0)"></i>Play-offs', legendRelegation:'<i style="background:linear-gradient(140deg,#ff8fa3,#e4003b)"></i>Relegation',
 topScorers:"Top Scorers", fixturesTitle:'Fixtures &amp; Results<small>Pick a round to see match details</small>', tabUpcoming:"Upcoming", tabResults:"Results", tabAll:"All Fixtures",
 teamsTitle:'Teams &amp; Players<small>Team profiles, squad lists and head-to-head stats</small>', clickTeam:"Click a team to see details",
@@ -45,7 +45,7 @@ teams:"Teams", rounds:"Rounds", matchesPlayed:"Matches played", goals:"Goals", n
 homeGround:"Home: Society Field", motm:"Man of the Match", rating:"Rating", shots:"Shots", passes:"Passes", passPct:"Pass %", played:"Played", upcoming:"Upcoming", matches:"matches", venueFull:"Society Field, Botmok",
 position:"Position", points:"Points", winLoss:"W-L", topScorerLabel:"Top scorer:", playedLabel:"Played", won:"Won", drawn:"Drawn", lost:"Lost", goalsFor:"Goals for", goalsAgainst:"Goals against",
 h2h:"Head-to-Head", squadList:"Squad List", totalGoals:"Total Goals", win:"Win", draw:"Draw", loss:"Loss",
-tickerSeason:"Season 4 · 8 teams · 56 matches · Society Cup"
+tickerSeason:"Season 4 · 12 teams · 24 matches · Society Cup"
 }
 };
 /* ---------------- site text from data.js (admin panel-e edit kora jay) ---------------- */
@@ -639,10 +639,13 @@ function parseCSV(text){
   if (cur !== "" || row.length){ row.push(cur); rows.push(row); }
   return rows.filter(function(r){ return r.length > 1 || (r[0] !== undefined && String(r[0]).trim() !== ""); });
 }
-function csvObjects(text){
+/* gviz headers=0 kokhono header row-er kichu cell khali kore dey (jemon Matches-er round/date_en),
+   ar default mode-e Players-er prothom 5 row header-e mishe jay — tai column-er nam header theke
+   na niye nirdishto obosthan theke neoa hoy; prothom row sobsomoy skip kora hoy. */
+function csvObjects(text, fixed){
   var rows = parseCSV(String(text).replace(/^\uFEFF/, ""));
-  if (!rows.length) return [];
-  var head = rows[0].map(function(h){ return String(h).trim().toLowerCase(); });
+  if (rows.length < 2) return [];
+  var head = fixed || rows[0].map(function(h){ return String(h).trim().toLowerCase(); });
   return rows.slice(1).map(function(r){
     var o = {};
     head.forEach(function(h, i){ o[h] = (r[i] === undefined ? "" : String(r[i]).trim()); });
@@ -704,9 +707,9 @@ function withTimeout(p, ms){
 function loadSheetData(){
   if (typeof fetch === "undefined") return Promise.resolve(false);
   return withTimeout(Promise.all([
-    fetchSheetCSV("Teams").then(csvObjects).catch(function(){ return null; }),
-    fetchSheetCSV("Matches").then(csvObjects).catch(function(){ return null; }),
-    fetchSheetCSV("Players").then(csvObjects).catch(function(){ return null; })
+    fetchSheetCSV("Teams").then(function(t){ return csvObjects(t, ["code","name","short","name_bn","color1","color2","logo"]); }).catch(function(){ return null; }),
+    fetchSheetCSV("Matches").then(function(t){ return csvObjects(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm"]); }).catch(function(){ return null; }),
+    fetchSheetCSV("Players").then(function(t){ return csvObjects(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; })
   ]), 6000).then(function(parts){
     var teams = parts[0] ? buildSheetTeams(parts[0]) : [];
     var squads = parts[2] ? buildSheetPlayers(parts[2]) : {};
