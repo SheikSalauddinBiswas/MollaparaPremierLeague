@@ -111,7 +111,21 @@ function shortName(code){ return (T[code]&&T[code].short) || code; }
 
 
 
-function matchTime(ri,mi){ return (LANG==='en'?TIMES_EN:TIMES)[(ri*2+mi) % TIMES.length]; }
+function matchTime(ri,mi,m){ if (m && m.time) return fmtSheetTime(m.time); return (LANG==='en'?TIMES_EN:TIMES)[(ri*2+mi) % TIMES.length]; }
+/* Sheet-er time column-e somoy thakle setai bhasha onujayi sajiye dekhabe (16:30 ba 4:30 PM likhlei hobe);
+   chena format na hole jemon ache temon-i dekhabe. */
+function fmtSheetTime(v){
+  var s = String(v || "").trim();
+  var mm = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*([AaPp][Mm])?$/);
+  if (!mm) return s;
+  var h = parseInt(mm[1], 10), min = mm[2], ap = mm[3] ? mm[3].toUpperCase() : null;
+  var h24 = ap ? ((h % 12) + (ap === "PM" ? 12 : 0)) : h;
+  if (h24 < 0 || h24 > 23) return s;
+  var h12 = h24 % 12; if (h12 === 0) h12 = 12;
+  if (LANG === "en") return h12 + ":" + min + " " + (h24 < 12 ? "AM" : "PM");
+  var per = h24 < 4 ? "রাত" : h24 < 6 ? "ভোর" : h24 < 12 ? "সকাল" : h24 < 15 ? "দুপুর" : h24 < 19 ? "অপরাহ্ন" : "রাত";
+  return bn(h12) + ":" + bn(min) + " " + per;
+}
 function fmtDate(meta){ if(!meta) return ""; return LANG==='en' ? (meta.e||meta.d||"") : (meta.d||meta.e||""); }
 
 /* ---------------- derived league data ---------------- */
@@ -232,7 +246,7 @@ function renderHero(){
         '<div class="vs" style="background:#ffe9ee;color:var(--red);font-size:16px">'+bn(liveM.hg)+' – '+bn(liveM.ag)+'</div>'+
         '<div>'+crest(liveM.a,"md")+'<div class="nm">'+esc(teamName(liveM.a))+'</div></div>'+
       '</div>'+
-      '<div class="nextcard__foot"><span>'+i18n('date')+' <b>'+esc(fmtDate(ROUND_META[PLAYED])||"—")+'</b></span><span>'+i18n('time')+' <b>'+esc(matchTime(PLAYED,0))+'</b></span><span>'+i18n('ground')+' <b>'+i18n('societyField')+'</b></span></div>';
+      '<div class="nextcard__foot"><span>'+i18n('date')+' <b>'+esc(fmtDate(ROUND_META[PLAYED])||"—")+'</b></span><span>'+i18n('time')+' <b>'+esc(matchTime(PLAYED,0,liveM))+'</b></span><span>'+i18n('ground')+' <b>'+i18n('societyField')+'</b></span></div>';
     return;
   }
   var m=null;
@@ -245,7 +259,7 @@ function renderHero(){
       '<div class="vs">VS</div>'+
       '<div>'+crest(m.a,"md")+'<div class="nm">'+esc(teamName(m.a))+'</div></div>'+
     '</div>'+
-    '<div class="nextcard__foot"><span>'+i18n('date')+' <b>'+esc(fmtDate(ROUND_META[PLAYED])||"—")+'</b></span><span>'+i18n('time')+' <b>'+esc(matchTime(PLAYED,0))+'</b></span><span>'+i18n('ground')+' <b>'+i18n('societyField')+'</b></span></div>';
+    '<div class="nextcard__foot"><span>'+i18n('date')+' <b>'+esc(fmtDate(ROUND_META[PLAYED])||"—")+'</b></span><span>'+i18n('time')+' <b>'+esc(matchTime(PLAYED,0,m))+'</b></span><span>'+i18n('ground')+' <b>'+i18n('societyField')+'</b></span></div>';
 }
 /* ---------------- standings ---------------- */
 function renderStandings(){
@@ -311,7 +325,7 @@ function renderMotm(){
   }
 }
 /* ---------------- fixtures / results ---------------- */
-var curTab="upcoming", curRound=PLAYED;
+var curTab="upcoming", curRound=PLAYED+1;
 function renderChips(){
   var box=document.getElementById("roundChips");
   var list=[];
@@ -391,7 +405,7 @@ function fxRow(m,ri,mi){
     ? '<div class="fx__score num">'+bn(m.hg)+' – '+bn(m.ag)+'</div><div class="fx__time"><span class="tag ft">FT</span></div>'
     : live
     ? '<div class="fx__score num">'+bn(m.hg)+' – '+bn(m.ag)+'</div><div class="fx__time"><span class="tag live">LIVE</span></div>'
-    : '<div class="fx__score" style="font-size:14px;color:var(--ink-mute)">VS</div><div class="fx__time">'+esc(matchTime(ri,mi||0))+'</div>';
+    : '<div class="fx__score" style="font-size:14px;color:var(--ink-mute)">VS</div><div class="fx__time">'+esc(matchTime(ri,mi||0,m))+'</div>';
   return '<div class="fx">'+
     '<div class="fx__side">'+crest(m.h)+'<b>'+esc(teamName(m.h))+'</b></div>'+
     '<div class="fx__mid">'+mid+'</div>'+
@@ -822,7 +836,7 @@ function buildSheetMatches(rows, squads){
     if (r.date_en) meta[ri].e = r.date_en;
     var played = sheetBool(r.played);
     var live = sheetRunning(r.played);
-    var m = { h: r.home, a: r.away, hg: (played || live) ? sheetNum(r.home_goals, 0) : null, ag: (played || live) ? sheetNum(r.away_goals, 0) : null, played: played, live: live };
+    var m = { h: r.home, a: r.away, hg: (played || live) ? sheetNum(r.home_goals, 0) : null, ag: (played || live) ? sheetNum(r.away_goals, 0) : null, played: played, live: live, time: r.time || "" };
     rounds[ri].push(m);
     if (played && r.motm){
       var f = findSheetPlayer(squads, [r.home, r.away], r.motm);
@@ -841,7 +855,7 @@ function loadSheetData(){
   if (typeof fetch === "undefined") return Promise.resolve(false);
   return withTimeout(Promise.all([
     fetchSheetCSV("Teams").then(function(t){ return csvObjects(t, ["code","name","short","name_bn","color1","color2","logo"]); }).catch(function(){ return null; }),
-    fetchSheetCSV("Matches").then(function(t){ return csvObjects(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm"]); }).catch(function(){ return null; }),
+    fetchSheetCSV("Matches").then(function(t){ return csvObjects(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Players").then(function(t){ return csvObjects(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; })
   ]), 6000).then(function(parts){
     var teams = parts[0] ? buildSheetTeams(parts[0]) : [];
@@ -861,7 +875,13 @@ function loadSheetData(){
     if (n){
       buildTeamIndex();
       computeDerived();
-      if (typeof curRound === "number" && curRound > DATA.rounds.length) curRound = Math.max(1, DATA.rounds.length);
+      if (typeof curRound === "number" && curRound > DATA.rounds.length){
+        /* Round kome gele prothom asomaptto round-e jabe — sesh round-e na */
+        curRound = 1;
+        for (var ci = 0; ci < DATA.rounds.length; ci++){
+          if ((DATA.rounds[ci] || []).some(function(m){ return !m.played; })){ curRound = ci + 1; break; }
+        }
+      }
     }
     SHEET_STATE.status = n === 3 ? "live" : (n > 0 ? "partial" : "bundled");
     SHEET_STATE.teams = DATA.teams.length;

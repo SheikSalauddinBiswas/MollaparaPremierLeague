@@ -253,7 +253,7 @@ function buildSheetMatchesAdmin(rows, squads){
     if (r.date_en) meta[ri].e = r.date_en;
     var played = sheetBoolAdmin(r.played);
     var live = sheetRunningAdmin(r.played);
-    var m = { h: r.home, a: r.away, hg: (played || live) ? sheetNumAdmin(r.home_goals, 0) : null, ag: (played || live) ? sheetNumAdmin(r.away_goals, 0) : null, played: played, live: live };
+    var m = { h: r.home, a: r.away, hg: (played || live) ? sheetNumAdmin(r.home_goals, 0) : null, ag: (played || live) ? sheetNumAdmin(r.away_goals, 0) : null, played: played, live: live, time: r.time || "" };
     rounds[ri].push(m);
     if (played && r.motm){
       var f = findSheetPlayerAdmin(squads, [r.home, r.away], r.motm);
@@ -266,7 +266,7 @@ function ensureSheet(){
   if (sheetPromise) return sheetPromise;
   sheetPromise = Promise.all([
     fetch(sheetUrlAdmin("Teams")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["code","name","short","name_bn","color1","color2","logo"]); }).catch(function(){ return null; }),
-    fetch(sheetUrlAdmin("Matches")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm"]); }).catch(function(){ return null; }),
+    fetch(sheetUrlAdmin("Matches")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
     fetch(sheetUrlAdmin("Players")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; })
   ]).then(function(parts){
     var n = 0;
@@ -407,6 +407,7 @@ function renderMatches() {
     html += '<div class="match"><div class="match__head"><b>ম্যাচ ' + (mi + 1) + '</b>' +
       '<span class="pill' + (m.played ? " live" : "") + '">' + (m.live ? "লাইভ" : (m.played ? "খেলা হয়েছে" : "আসন্ন")) + '</span></div>' +
       '<div style="font-size:15px;font-weight:800">' + esc(teamByCode(m.h).name) + ' <span style="color:#e4003b">' + ((m.played || m.live) ? (m.hg + " – " + m.ag) : "vs") + '</span> ' + esc(teamByCode(m.a).name) + '</div>' +
+      (m.time ? '<div style="font-size:13px;color:#5b5f77;margin-top:6px">সময়: <b>' + esc(m.time) + '</b></div>' : "") +
       (motmName ? '<div style="font-size:13px;color:#5b5f77;margin-top:6px">ম্যান অব দ ম্যাচ: <b>' + esc(motmName) + '</b></div>' : "") +
       '</div>';
   });
