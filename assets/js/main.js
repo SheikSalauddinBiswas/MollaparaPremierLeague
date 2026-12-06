@@ -745,8 +745,15 @@ function initCountUp(){
 /* Teams / Matches / Players ekhon Google Sheet theke ase. Sheet-e bodlale site-e
    bodle jabe — kono push lagbe na. Sheet na pele bundled data.js-eri data dekhabe. */
 var SHEET_ID = (typeof window !== "undefined" && window.__MPL_SHEET_ID) || "18Lig7KXuxcvoX_mlNqK1M7Jbt3wHfK3mNHumdzaUYUI";
-var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) ||
-  "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&headers=0&sheet=";
+/* gviz endpoint-e column-er type onujayi value bodle jay — played column-e beshirbhag FALSE
+   (boolean) thakle "Running" (string) khali hoye asto, tai live match dhora jeto na. export
+   endpoint kono type bodlay na — asol value-i dey. gid protita tab-er nirdishto id. */
+var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237" };
+var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) || null;
+function sheetUrl(tab){
+  if (SHEET_BASE) return SHEET_BASE + encodeURIComponent(tab) + "&_=" + Date.now();
+  return "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/export?format=csv&gid=" + SHEET_GIDS[tab] + "&_=" + Date.now();
+}
 var SHEET_STATE = { status: "bundled", teams: 0, matches: 0, players: 0, updatedAt: null };
 function parseCSV(text){
   var rows = [], row = [], cur = "", q = false;
@@ -765,9 +772,8 @@ function parseCSV(text){
   if (cur !== "" || row.length){ row.push(cur); rows.push(row); }
   return rows.filter(function(r){ return r.length > 1 || (r[0] !== undefined && String(r[0]).trim() !== ""); });
 }
-/* gviz headers=0 kokhono header row-er kichu cell khali kore dey (jemon Matches-er round/date_en),
-   ar default mode-e Players-er prothom 5 row header-e mishe jay — tai column-er nam header theke
-   na niye nirdishto obosthan theke neoa hoy; prothom row sobsomoy skip kora hoy. */
+/* export endpoint asol header dey, tobuo column-er nam header theke na niye nirdishto
+   obosthan theke neoa hoy; prothom row sobsomoy skip kora hoy. */
 function csvObjects(text, fixed){
   var rows = parseCSV(String(text).replace(/^\uFEFF/, ""));
   if (rows.length < 2) return [];
@@ -826,8 +832,7 @@ function buildSheetMatches(rows, squads){
   return { rounds: rounds, meta: meta, motm: motm };
 }
 function fetchSheetCSV(tab){
-  var url = SHEET_BASE + encodeURIComponent(tab) + "&_=" + Date.now();
-  return fetch(url).then(function(res){ if (!res.ok) throw new Error("sheet http " + res.status); return res.text(); });
+  return fetch(sheetUrl(tab)).then(function(res){ if (!res.ok) throw new Error("sheet http " + res.status); return res.text(); });
 }
 function withTimeout(p, ms){
   return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("sheet timeout")); }, ms); })]);

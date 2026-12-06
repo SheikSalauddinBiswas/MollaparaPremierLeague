@@ -174,8 +174,13 @@ function watchGeneralZones() {
 /* ---------------- Google Sheet (Teams / Matches / Players source) ---------------- */
 var SHEET_ID = "18Lig7KXuxcvoX_mlNqK1M7Jbt3wHfK3mNHumdzaUYUI";
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit?usp=sharing";
-var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) ||
-  "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&headers=0&sheet=";
+/* main.js-er moto: gviz "Running" khali kore dito, tai export endpoint (gid diye) */
+var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237" };
+var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) || null;
+function sheetUrlAdmin(tab){
+  if (SHEET_BASE) return SHEET_BASE + tab + "&_=" + Date.now();
+  return "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/export?format=csv&gid=" + SHEET_GIDS[tab] + "&_=" + Date.now();
+}
 var sheetStatus = "bundled";
 var sheetWarnings = [];
 var sheetPainted = {}; /* kon tab Sheet-load-er por ekbar re-render hoyeche — na hole resolved promise-er .then nijeke bar bar dake ar page freeze kore */
@@ -260,9 +265,9 @@ function buildSheetMatchesAdmin(rows, squads){
 function ensureSheet(){
   if (sheetPromise) return sheetPromise;
   sheetPromise = Promise.all([
-    fetch(SHEET_BASE + "Teams&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["code","name","short","name_bn","color1","color2","logo"]); }).catch(function(){ return null; }),
-    fetch(SHEET_BASE + "Matches&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm"]); }).catch(function(){ return null; }),
-    fetch(SHEET_BASE + "Players&_=" + Date.now()).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; })
+    fetch(sheetUrlAdmin("Teams")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["code","name","short","name_bn","color1","color2","logo"]); }).catch(function(){ return null; }),
+    fetch(sheetUrlAdmin("Matches")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm"]); }).catch(function(){ return null; }),
+    fetch(sheetUrlAdmin("Players")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; })
   ]).then(function(parts){
     var n = 0;
     var teams = parts[0] ? buildSheetTeamsAdmin(parts[0]) : [];
