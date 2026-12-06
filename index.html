@@ -75,7 +75,7 @@ try{var __l=localStorage.getItem('mpl-lang');if(__l==='en'||__l==='bn')document.
       <div>
         <span class="badge-season" data-i18n="heroBadge">● সিজন ৪ · ২০২৬</span>
         <h1 data-i18n-html="heroTitle">মোল্লাপাড়া<br><span class="grad">প্রিমিয়ার লিগ</span></h1>
-        <p class="hero__bn" data-i18n="heroText">প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ১২টি দল, ১ রাউন্ড, ২৪টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।</p>
+        <p class="hero__bn" data-i18n="heroText">প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ১২টি দল, ২ রাউন্ড, ৩০টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।</p>
         <div class="hero__meta">
           <span data-i18n="heroGround">মাঠঃ সোসাইটি ফিল্ড, বটমোক</span>
           <span data-i18n="heroStart">শুরুঃ ১৬ ডিসেম্বর ২০২৬</span>
@@ -102,7 +102,7 @@ try{var __l=localStorage.getItem('mpl-lang');if(__l==='en'||__l==='bn')document.
       <div class="card">
         <div class="card__head">
           <h3 data-i18n="leagueTable">লিগ টেবিল</h3>
-          <span class="sub">Updated · Round 7</span>
+          <span class="sub" id="standSub">Updated · Round 1</span>
         </div>
         <div class="tbl-scroll">
           <table class="lg" id="standTable">
@@ -147,6 +147,7 @@ try{var __l=localStorage.getItem('mpl-lang');if(__l==='en'||__l==='bn')document.
       </div>
     </div>
     <div class="tabbar" id="mainTabs">
+      <button data-tab="live" data-i18n="tabLive">লাইভ</button>
       <button data-tab="upcoming" class="on" data-i18n="tabUpcoming">আসন্ন ম্যাচ</button>
       <button data-tab="results" data-i18n="tabResults">ফলাফল</button>
       <button data-tab="all" data-i18n="tabAll">সব ফিক্সচার</button>
@@ -272,6 +273,9 @@ try{var __l=localStorage.getItem('mpl-lang');if(__l==='en'||__l==='bn')document.
     <div class="modal__body" id="modalBody"></div>
   </div>
 </div>
+
+<!-- Goal celebration overlay — live match-e goal hole dekhabe -->
+<div class="goal-overlay" id="goalOverlay" onclick="if(event.target===this)hideGoal()"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
 <script src="assets/js/data.js"></script>

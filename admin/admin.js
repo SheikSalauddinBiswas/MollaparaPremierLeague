@@ -211,6 +211,7 @@ function csvObjectsAdmin(text, fixed){
 }
 function sheetNumAdmin(v, dflt){ var n = parseInt(v, 10); return isNaN(n) ? dflt : n; }
 function sheetBoolAdmin(v){ v = String(v).trim().toLowerCase(); return v === "true" || v === "1" || v === "yes"; }
+function sheetRunningAdmin(v){ return String(v).trim().toLowerCase() === "running"; }
 function buildSheetTeamsAdmin(rows){
   var out = [];
   rows.forEach(function(r){
@@ -246,7 +247,8 @@ function buildSheetMatchesAdmin(rows, squads){
     if (r.date_bn) meta[ri].d = r.date_bn;
     if (r.date_en) meta[ri].e = r.date_en;
     var played = sheetBoolAdmin(r.played);
-    var m = { h: r.home, a: r.away, hg: played ? sheetNumAdmin(r.home_goals, 0) : null, ag: played ? sheetNumAdmin(r.away_goals, 0) : null, played: played };
+    var live = sheetRunningAdmin(r.played);
+    var m = { h: r.home, a: r.away, hg: (played || live) ? sheetNumAdmin(r.home_goals, 0) : null, ag: (played || live) ? sheetNumAdmin(r.away_goals, 0) : null, played: played, live: live };
     rounds[ri].push(m);
     if (played && r.motm){
       var f = findSheetPlayerAdmin(squads, [r.home, r.away], r.motm);
@@ -398,8 +400,8 @@ function renderMatches() {
     var entry = motmEntryFor(curRound - 1, mi, m);
     var motmName = sheetMotmNames[(curRound) + "-" + m.h + "-" + m.a] || (entry ? playerNameById(entry.player) : "");
     html += '<div class="match"><div class="match__head"><b>ম্যাচ ' + (mi + 1) + '</b>' +
-      '<span class="pill' + (m.played ? " live" : "") + '">' + (m.played ? "খেলা হয়েছে" : "আসন্ন") + '</span></div>' +
-      '<div style="font-size:15px;font-weight:800">' + esc(teamByCode(m.h).name) + ' <span style="color:#e4003b">' + (m.played ? (m.hg + " – " + m.ag) : "vs") + '</span> ' + esc(teamByCode(m.a).name) + '</div>' +
+      '<span class="pill' + (m.played ? " live" : "") + '">' + (m.live ? "লাইভ" : (m.played ? "খেলা হয়েছে" : "আসন্ন")) + '</span></div>' +
+      '<div style="font-size:15px;font-weight:800">' + esc(teamByCode(m.h).name) + ' <span style="color:#e4003b">' + ((m.played || m.live) ? (m.hg + " – " + m.ag) : "vs") + '</span> ' + esc(teamByCode(m.a).name) + '</div>' +
       (motmName ? '<div style="font-size:13px;color:#5b5f77;margin-top:6px">ম্যান অব দ ম্যাচ: <b>' + esc(motmName) + '</b></div>' : "") +
       '</div>';
   });

@@ -10,11 +10,11 @@ var I18N = {
 bn: {
 brandName:"মোল্লাপাড়া প্রিমিয়ার লিগ", brandSub:"সিজন ৪ · ২০২৬", navStandings:"স্ট্যান্ডিংস", navFixtures:"ফিক্সচার", navResults:"ফলাফল", navTeams:"টিমস", navNews:"নিউজ", navGallery:"গ্যালারি", navStats:"পরিসংখ্যান", navArchive:"আর্কাইভ",
 liveScore:"লাইভ স্কোর", heroBadge:"● সিজন ৪ · ২০২৬", heroTitle:'মোল্লাপাড়া প্রিমিয়ার লিগ',
-heroText:"প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ১২টি দল, ১ রাউন্ড, ২৪টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।",
+heroText:"প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ১২টি দল, ২ রাউন্ড, ৩০টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।",
 heroGround:"মাঠঃ সোসাইটি ফিল্ড, বটমোক", heroStart:"শুরুঃ ১৬ ডিসেম্বর ২০২৬", heroTrophy:"ট্রফিঃ সোসাইটি কাপ",
 standingsTitle:'স্ট্যান্ডিংস<small>সিজন ৪ · ১২টি দল</small>', seeAllResults:"সব ফলাফল দেখুন →", leagueTable:"লিগ টেবিল", club:"ক্লাব", form:"ফর্ম",
 legendTitle:'<i style="background:linear-gradient(140deg,#ffc400,#ff7a00)"></i>টাইটল রেস / শ্যাম্পিয়ন', legendPlayoff:'<i style="background:linear-gradient(140deg,#7cc4ff,#00a9e0)"></i>প্লে-অফ', legendRelegation:'<i style="background:linear-gradient(140deg,#ff8fa3,#e4003b)"></i>রিলিগেশন',
-topScorers:"টপ স্কোরার", fixturesTitle:'ফিক্সচার ও ফলাফল<small>রাউন্ড বেছে নিয়ে ম্যাচের বিস্তারিত দেখুন</small>', tabUpcoming:"আসন্ন ম্যাচ", tabResults:"ফলাফল", tabAll:"সব ফিক্সচার",
+topScorers:"টপ স্কোরার", fixturesTitle:'ফিক্সচার ও ফলাফল<small>রাউন্ড বেছে নিয়ে ম্যাচের বিস্তারিত দেখুন</small>', tabUpcoming:"আসন্ন ম্যাচ", tabResults:"ফলাফল", tabAll:"সব ফিক্সচার", tabLive:"লাইভ", live:"লাইভ", noLive:"এখন কোনো ম্যাচ লাইভ নেই", noUpcoming:"এই রাউন্ডে আর কোনো আসন্ন ম্যাচ নেই", noResults:"এই রাউন্ডে এখনো কোনো ফলাফল নেই",
 teamsTitle:'টিমস ও প্লেয়ার<small>দলের প্রোফাইল, খেলোয়াড় তালিকা ও হেড-টু-হেড পরিসংখ্যান</small>', clickTeam:"টিমের নামে ক্লিক করে বিস্তারিত দেখুন",
 newsTitle:'টুর্নামেন্ট নিউজ<small>ম্যাচ রিপোর্ট, ঘোষণা ও সোসাইটির খবর</small>', seeAllNews:"সব খবর →",
 galleryTitle:'গ্যালারি<small>ম্যাচের মুহূর্ত, ট্রফি ও বিজয়ী দলের ছবি</small>', galleryNote:"Season 3 · ফাইনাল উইকেন্ড",
@@ -25,16 +25,16 @@ teams:"টিম", rounds:"রাউন্ড", matchesPlayed:"ম্যাচ �
 homeGround:"হোম: সোসাইটি ফিল্ড", motm:"ম্যান অব দ ম্যাচ", rating:"রেটিং", shots:"শট", passes:"পাস", passPct:"পাস %", played:"খেলা হয়েছে", upcoming:"আসন্ন", matches:"ম্যাচ", venueFull:"সোসাইটি ফিল্ড, বটমোক",
 position:"অবস্থান", points:"পয়েন্ট", winLoss:"জয়-হার", topScorerLabel:"টপ স্কোরার:", playedLabel:"খেলা", won:"জয়", drawn:"ড্র", lost:"হার", goalsFor:"গোল করেছে", goalsAgainst:"গোল খেয়েছে",
 h2h:"হেড-টু-হেড", squadList:"খেলোয়াড় তালিকা", totalGoals:"মোট গোল", win:"জয়", draw:"ড্র", loss:"হার",
-tickerSeason:"সিজন ৪ · ১২ দল · ২৪ ম্যাচ · সোসাইটি কাপ"
+tickerSeason:"সিজন ৪ · ১২ দল · ৩০ ম্যাচ · সোসাইটি কাপ"
 },
 en: {
 brandName:"Mollapara Premier League", brandSub:"Season 4 · 2026", navStandings:"Standings", navFixtures:"Fixtures", navResults:"Results", navTeams:"Teams", navNews:"News", navGallery:"Gallery", navStats:"Statistics", navArchive:"Archive",
 liveScore:"Live Score", heroBadge:"● Season 4 · 2026", heroTitle:'Mollapara Premier League',
-heroText:"Our society's annual football tournament — now in Season 4. 12 teams, 1 round, 24 matches. Come and watch, follow the live scores, and cheer for the champions.",
+heroText:"Our society's annual football tournament — now in Season 4. 12 teams, 2 rounds, 30 matches. Come and watch, follow the live scores, and cheer for the champions.",
 heroGround:"Ground: Society Field, Botmok", heroStart:"Starts: 16 December 2026", heroTrophy:"Trophy: Society Cup",
 standingsTitle:'Standings<small>Season 4 · 12 teams</small>', seeAllResults:"See all results →", leagueTable:"League Table", club:"Club", form:"Form",
 legendTitle:'<i style="background:linear-gradient(140deg,#ffc400,#ff7a00)"></i>Title race / Champions', legendPlayoff:'<i style="background:linear-gradient(140deg,#7cc4ff,#00a9e0)"></i>Play-offs', legendRelegation:'<i style="background:linear-gradient(140deg,#ff8fa3,#e4003b)"></i>Relegation',
-topScorers:"Top Scorers", fixturesTitle:'Fixtures &amp; Results<small>Pick a round to see match details</small>', tabUpcoming:"Upcoming", tabResults:"Results", tabAll:"All Fixtures",
+topScorers:"Top Scorers", fixturesTitle:'Fixtures &amp; Results<small>Pick a round to see match details</small>', tabUpcoming:"Upcoming", tabResults:"Results", tabAll:"All Fixtures", tabLive:"Live", live:"Live", noLive:"No match is live right now", noUpcoming:"No upcoming matches left in this round", noResults:"No results in this round yet",
 teamsTitle:'Teams &amp; Players<small>Team profiles, squad lists and head-to-head stats</small>', clickTeam:"Click a team to see details",
 newsTitle:'Tournament News<small>Match reports, announcements and society news</small>', seeAllNews:"All news →",
 galleryTitle:'Gallery<small>Match moments, the trophy and the winning teams</small>', galleryNote:"Season 3 · Final Weekend",
@@ -45,7 +45,7 @@ teams:"Teams", rounds:"Rounds", matchesPlayed:"Matches played", goals:"Goals", n
 homeGround:"Home: Society Field", motm:"Man of the Match", rating:"Rating", shots:"Shots", passes:"Passes", passPct:"Pass %", played:"Played", upcoming:"Upcoming", matches:"matches", venueFull:"Society Field, Botmok",
 position:"Position", points:"Points", winLoss:"W-L", topScorerLabel:"Top scorer:", playedLabel:"Played", won:"Won", drawn:"Drawn", lost:"Lost", goalsFor:"Goals for", goalsAgainst:"Goals against",
 h2h:"Head-to-Head", squadList:"Squad List", totalGoals:"Total Goals", win:"Win", draw:"Draw", loss:"Loss",
-tickerSeason:"Season 4 · 12 teams · 24 matches · Society Cup"
+tickerSeason:"Season 4 · 12 teams · 30 matches · Society Cup"
 }
 };
 /* ---------------- site text from data.js (admin panel-e edit kora jay) ---------------- */
@@ -194,8 +194,13 @@ function renderTicker(){
   lastRound.forEach(function(m){
     items.push('<span class="ticker__item">'+crest(m.h)+'<b>'+esc(shortName(m.h))+'</b> <span class="num" style="font-weight:900;color:#fff">'+bn(m.hg)+'–'+bn(m.ag)+'</span> <b>'+esc(shortName(m.a))+'</b></span>');
   });
+  /* Running match — ticker-e LIVE badge + live score */
+  (DATA.rounds||[]).forEach(function(rd){ rd.forEach(function(m){
+    if(!m.live) return;
+    items.push('<span class="ticker__item"><span class="chip-live">LIVE</span> '+esc(shortName(m.h))+' <span class="num" style="font-weight:900;color:#fff">'+bn(m.hg)+'–'+bn(m.ag)+'</span> '+esc(shortName(m.a))+'</span>');
+  }); });
   var up = (DATA.rounds||[])[PLAYED]||[];
-  up.slice(0,2).forEach(function(m){
+  up.filter(function(m){ return !m.played && !m.live; }).slice(0,2).forEach(function(m){
     items.push('<span class="ticker__item"><span class="chip-live">NEXT</span> '+esc(shortName(m.h))+' <span style="opacity:.6">vs</span> '+esc(shortName(m.a))+' <span style="color:rgba(255,255,255,.6)">· '+esc(fmtDate(ROUND_META[PLAYED]))+'</span></span>');
   });
   items.push('<span class="ticker__item">'+i18n('tickerSeason')+'</span>');
@@ -216,7 +221,23 @@ function renderHero(){
   var nx=(DATA.rounds||[])[PLAYED];
   var el=document.getElementById("nextcard");
   if(!nx){ el.innerHTML=""; return; }
-  var m=nx[0];
+  /* Running match thakle hero-te live score dekhabe, "next match" na */
+  var liveM=null;
+  nx.forEach(function(x){ if(x.live && !liveM) liveM=x; });
+  if(liveM){
+    el.innerHTML =
+      '<div class="nextcard__top"><span class="nextcard__lbl">● '+i18n('live')+'</span><span class="nextcard__rd">'+i18n('round')+' '+bn(PLAYED+1)+'</span></div>'+
+      '<div class="matchup">'+
+        '<div>'+crest(liveM.h,"md")+'<div class="nm">'+esc(teamName(liveM.h))+'</div></div>'+
+        '<div class="vs" style="background:#ffe9ee;color:var(--red);font-size:16px">'+bn(liveM.hg)+' – '+bn(liveM.ag)+'</div>'+
+        '<div>'+crest(liveM.a,"md")+'<div class="nm">'+esc(teamName(liveM.a))+'</div></div>'+
+      '</div>'+
+      '<div class="nextcard__foot"><span>'+i18n('date')+' <b>'+esc(fmtDate(ROUND_META[PLAYED])||"—")+'</b></span><span>'+i18n('time')+' <b>'+esc(matchTime(PLAYED,0))+'</b></span><span>'+i18n('ground')+' <b>'+i18n('societyField')+'</b></span></div>';
+    return;
+  }
+  var m=null;
+  nx.forEach(function(x){ if(!m && !x.played && !x.live) m=x; });
+  if(!m){ el.innerHTML=""; return; }
   el.innerHTML =
     '<div class="nextcard__top"><span class="nextcard__lbl">● '+i18n('nextMatch')+'</span><span class="nextcard__rd">'+i18n('round')+' '+bn(PLAYED+1)+'</span></div>'+
     '<div class="matchup">'+
@@ -228,6 +249,8 @@ function renderHero(){
 }
 /* ---------------- standings ---------------- */
 function renderStandings(){
+  var sub=document.getElementById("standSub");
+  if(sub) sub.textContent=(LANG==='bn'?'আপডেট · ':'Updated · ')+i18n('round')+' '+bn(PLAYED+1);
   var tb=document.querySelector("#standTable tbody");
   tb.innerHTML = table.map(function(r){
     var t=T[r.code];
@@ -294,17 +317,21 @@ function renderChips(){
   var list=[];
   for(var i=1;i<=(DATA.rounds||[]).length;i++){
     var rd=(DATA.rounds||[])[i-1]||[];
-    var played=rd.length&&rd[0].played;
-    if(curTab==="upcoming" && played) continue;
-    if(curTab==="results" && !played) continue;
+    var hasUpcoming=rd.some(function(m){ return !m.played && !m.live; });
+    var hasPlayed=rd.some(function(m){ return m.played; });
+    var hasLive=rd.some(function(m){ return m.live; });
+    if(curTab==="upcoming" && !hasUpcoming) continue;
+    if(curTab==="results" && !hasPlayed) continue;
+    if(curTab==="live" && !hasLive) continue;
     list.push(i);
   }
   if(!list.length) list=[1];
   if(list.indexOf(curRound)<0) curRound=list[0];
   box.innerHTML = list.map(function(i){
     var rd=(DATA.rounds||[])[i-1]||[];
-    var isP = rd.length && rd[0].played;
-    return '<button class="chip'+(i===curRound?" on":"")+'" data-round="'+i+'">'+i18n('round')+' '+bn(i)+'<small>'+(isP?i18n('played'):i18n('upcoming'))+'</small></button>';
+    var allP = rd.length && rd.every(function(m){ return m.played; });
+    var hasLive = rd.some(function(m){ return m.live; });
+    return '<button class="chip'+(i===curRound?" on":"")+'" data-round="'+i+'">'+i18n('round')+' '+bn(i)+'<small>'+(hasLive?i18n('live'):(allP?i18n('played'):i18n('upcoming')))+'</small></button>';
   }).join("");
   box.querySelectorAll(".chip").forEach(function(b){
     b.addEventListener("click",function(){ curRound=parseInt(b.getAttribute("data-round"),10); renderChips(); renderFixtures(); });
@@ -312,6 +339,27 @@ function renderChips(){
 }
 function renderFixtures(){
   var box=document.getElementById("fixtureCard");
+  /* Live tab — sudhu running match-gulo, sob round theke */
+  if(curTab==="live"){
+    var liveRounds=[];
+    (DATA.rounds||[]).forEach(function(r,idx){
+      var lm=r.filter(function(m){ return m.live; });
+      if(lm.length) liveRounds.push({idx:idx, ms:lm});
+    });
+    var totalLive=liveRounds.reduce(function(s,g){ return s+g.ms.length; },0);
+    var html='<div class="card__head"><h3>'+i18n('tabLive')+'</h3><span class="sub">'+bn(totalLive)+' '+i18n('matches')+'</span></div>';
+    if(!liveRounds.length){
+      html+='<div style="padding:36px 20px;text-align:center;color:var(--ink-mute);font-weight:600">'+i18n('noLive')+'</div>';
+    } else {
+      liveRounds.forEach(function(g){
+        var mt=ROUND_META[g.idx]||{d:""};
+        html+='<div style="padding:14px 18px 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink-mute)">'+i18n('round')+' '+bn(g.idx+1)+' · '+esc(fmtDate(mt))+'</div>';
+        html+=g.ms.map(function(m){ return fxRow(m,g.idx); }).join("");
+      });
+    }
+    box.innerHTML=html;
+    return;
+  }
   var rd=(DATA.rounds||[])[curRound-1]||[];
   var meta=ROUND_META[curRound-1]||{d:"",e:""};
   var html='<div class="card__head"><h3>'+i18n('round')+' '+bn(curRound)+' · '+esc(fmtDate(meta))+'</h3><span class="sub">'+bn(rd.length)+' '+i18n('matches')+' · '+i18n('venueFull')+'</span></div>';
@@ -322,20 +370,33 @@ function renderFixtures(){
       html+=r.map(function(m){ return fxRow(m,idx); }).join("");
     });
   } else {
-    html += rd.map(function(m,i){ return fxRow(m,curRound-1,i); }).join("");
+    /* Tab onujayi filter — somoy (matchTime) thik rakhte asol index-i pathano hoy */
+    var rowsHtml="";
+    rd.forEach(function(m,i){
+      if(curTab==="upcoming" && (m.played || m.live)) return;
+      if(curTab==="results" && !m.played) return;
+      rowsHtml += fxRow(m,curRound-1,i);
+    });
+    if(!rowsHtml){
+      html += '<div style="padding:36px 20px;text-align:center;color:var(--ink-mute);font-weight:600">'+(curTab==="results" ? i18n('noResults') : i18n('noUpcoming'))+'</div>';
+    } else {
+      html += rowsHtml;
+    }
   }
   box.innerHTML=html;
 }
 function fxRow(m,ri,mi){
-  var played=m.played;
+  var played=m.played, live=m.live;
   var mid = played
     ? '<div class="fx__score num">'+bn(m.hg)+' – '+bn(m.ag)+'</div><div class="fx__time"><span class="tag ft">FT</span></div>'
+    : live
+    ? '<div class="fx__score num">'+bn(m.hg)+' – '+bn(m.ag)+'</div><div class="fx__time"><span class="tag live">LIVE</span></div>'
     : '<div class="fx__score" style="font-size:14px;color:var(--ink-mute)">VS</div><div class="fx__time">'+esc(matchTime(ri,mi||0))+'</div>';
   return '<div class="fx">'+
     '<div class="fx__side">'+crest(m.h)+'<b>'+esc(teamName(m.h))+'</b></div>'+
     '<div class="fx__mid">'+mid+'</div>'+
     '<div class="fx__side away">'+crest(m.a)+'<b>'+esc(teamName(m.a))+'</b></div>'+
-    '<div class="fx__round">'+(played?esc(fmtDate(ROUND_META[ri])):i18n('upcoming'))+'</div>'+
+    '<div class="fx__round">'+(played?esc(fmtDate(ROUND_META[ri])):(live?i18n('live'):i18n('upcoming')))+'</div>'+
   '</div>';
 }
 document.getElementById("mainTabs").addEventListener("click",function(e){
@@ -345,6 +406,12 @@ document.getElementById("mainTabs").addEventListener("click",function(e){
   curTab=b.getAttribute("data-tab");
   if(curTab==="upcoming") curRound=PLAYED;
   if(curTab==="results") curRound=PLAYED;
+  if(curTab==="live"){
+    curRound=1;
+    for(var i=0;i<(DATA.rounds||[]).length;i++){
+      if((DATA.rounds[i]||[]).some(function(m){ return m.live; })){ curRound=i+1; break; }
+    }
+  }
   renderChips(); renderFixtures();
 });
 /* nav shortcut -> results tab */
@@ -354,6 +421,63 @@ document.addEventListener("click",function(e){
   var tab=document.querySelector('#mainTabs button[data-tab="results"]');
   if(tab) tab.click();
 });
+
+/* ---------------- goal celebration ---------------- */
+/* Live match-e goal hole (Sheet-e goal barle) celebration overlay dekhabe.
+   Ager score mone rakha hoy; prothombar dekha score baseline — tokhon celebrate hoy na. */
+var __goalTimer = null;
+window.hideGoal = function(){
+  var ov = document.getElementById("goalOverlay");
+  if (ov) ov.classList.remove("show");
+  if (__goalTimer){ clearTimeout(__goalTimer); __goalTimer = null; }
+};
+function __goalKey(ri, m){ return ri + ":" + m.h + "-" + m.a; }
+function __snapshotGoalScores(){
+  var s = {};
+  (DATA.rounds||[]).forEach(function(rd, ri){ rd.forEach(function(m){
+    if (m.live) s[__goalKey(ri, m)] = { hg: m.hg || 0, ag: m.ag || 0 };
+  }); });
+  return s;
+}
+function __checkGoals(old){
+  (DATA.rounds||[]).forEach(function(rd, ri){ rd.forEach(function(m){
+    if (!m.live) return;
+    var o = old[__goalKey(ri, m)];
+    if (!o) return;
+    if (m.hg > o.hg) celebrateGoal(m, ri, m.h);
+    else if (m.ag > o.ag) celebrateGoal(m, ri, m.a);
+  }); });
+}
+function celebrateGoal(m, ri, scorer){
+  var ov = document.getElementById("goalOverlay");
+  if (!ov) return;
+  var colors = ["#e4003b","#ffc400","#00a9e0","#00c853","#ff7a00","#7c4dff"];
+  var pieces = "";
+  if (!__reduceMotion){
+    for (var i = 0; i < 26; i++){
+      var c = colors[i % colors.length];
+      pieces += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;width:' + (6 + Math.floor(Math.random() * 7)) + 'px;height:' + (8 + Math.floor(Math.random() * 6)) + 'px;background:' + c + ';border-radius:' + (Math.random() > 0.6 ? "50%" : "2px") + ';animation-delay:' + (Math.random() * 0.7).toFixed(2) + 's;animation-duration:' + (2.4 + Math.random() * 1.4).toFixed(2) + 's"></i>';
+    }
+  }
+  ov.innerHTML =
+    '<div class="goal-card">' +
+      '<button class="goal-close" onclick="hideGoal()" aria-label="Close">×</button>' +
+      '<div class="goal-confetti">' + pieces + '</div>' +
+      '<div class="goal-eyebrow">● ' + i18n('live') + '</div>' +
+      '<div class="goal-big">GOAL!</div>' +
+      '<div class="goal-team">' + crest(scorer, "lg") + '<div style="margin-top:10px">' + esc(teamName(scorer)) + '</div></div>' +
+      '<div class="goal-score"><span class="' + (scorer === m.h ? "scored" : "") + '">' + esc(shortName(m.h)) + '</span><b>' + bn(m.hg) + ' – ' + bn(m.ag) + '</b><span class="' + (scorer === m.a ? "scored" : "") + '">' + esc(shortName(m.a)) + '</span></div>' +
+      '<div class="goal-sub">' + esc(fmtDate(ROUND_META[ri]) || "") + ' · ' + i18n('round') + ' ' + bn(ri + 1) + '</div>' +
+    '</div>';
+  ov.classList.add("show");
+  if (__goalTimer) clearTimeout(__goalTimer);
+  __goalTimer = setTimeout(window.hideGoal, 5000);
+}
+function __anyLive(){
+  var found = false;
+  (DATA.rounds||[]).forEach(function(rd){ rd.forEach(function(m){ if (m.live) found = true; }); });
+  return found;
+}
 
 /* ---------------- teams ---------------- */
 function renderTeams(){
@@ -656,6 +780,7 @@ function csvObjects(text, fixed){
 }
 function sheetNum(v, dflt){ var n = parseInt(v, 10); return isNaN(n) ? dflt : n; }
 function sheetBool(v){ v = String(v).trim().toLowerCase(); return v === "true" || v === "1" || v === "yes"; }
+function sheetRunning(v){ return String(v).trim().toLowerCase() === "running"; }
 function buildSheetTeams(rows){
   var out = [];
   rows.forEach(function(r){
@@ -690,7 +815,8 @@ function buildSheetMatches(rows, squads){
     if (r.date_bn) meta[ri].d = r.date_bn;
     if (r.date_en) meta[ri].e = r.date_en;
     var played = sheetBool(r.played);
-    var m = { h: r.home, a: r.away, hg: played ? sheetNum(r.home_goals, 0) : null, ag: played ? sheetNum(r.away_goals, 0) : null, played: played };
+    var live = sheetRunning(r.played);
+    var m = { h: r.home, a: r.away, hg: (played || live) ? sheetNum(r.home_goals, 0) : null, ag: (played || live) ? sheetNum(r.away_goals, 0) : null, played: played, live: live };
     rounds[ri].push(m);
     if (played && r.motm){
       var f = findSheetPlayer(squads, [r.home, r.away], r.motm);
@@ -749,11 +875,26 @@ function sheetHash(){
 applyStaticLang();
 renderAll();
 var __sheetHash = sheetHash();
+var __liveAutoDone = false;
 function __refreshSheet(){
+  var old = __snapshotGoalScores();
   loadSheetData().then(function(ok){
     if (ok && sheetHash() !== __sheetHash){ __sheetHash = sheetHash(); renderAll(); }
+    if (ok) __checkGoals(old);
+    /* Running match thakle prothombar Live tab-e niye jabe */
+    if (!__liveAutoDone){
+      var hasLive = false;
+      (DATA.rounds||[]).forEach(function(rd){ rd.forEach(function(m){ if(m.live) hasLive = true; }); });
+      if (hasLive){
+        __liveAutoDone = true;
+        var tab = document.querySelector('#mainTabs button[data-tab="live"]');
+        if (tab) tab.click();
+      }
+    }
+    setTimeout(__refreshSheet, __anyLive() ? 15000 : 60000);
   });
 }
 __refreshSheet();
-setInterval(__refreshSheet, 60000);
+/* Live match cholle 15s-e check (goal taratari dhorar jonno), na hole 1 min.
+   Porer poll-ta refresh sesh howar por schedule hoy, tai live status update thake. */
 })();
