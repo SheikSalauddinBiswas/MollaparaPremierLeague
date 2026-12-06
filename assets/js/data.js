@@ -12,16 +12,16 @@ var SITE = {
  "heroTitleEn": "Mollapara Premier League",
  "heroTextBn": "প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ১২টি দল, ১ রাউন্ড, ২৪টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।",
  "heroTextEn": "Our society's annual football tournament — now in Season 4. 12 teams, 1 round, 24 matches. Come and watch, follow the live scores, and cheer for the champions.",
- "heroGroundBn": "মাঠঃ সোসাইটি ফিল্ড, বটমোক",
- "heroGroundEn": "Ground: Society Field, Botmok",
+ "heroGroundBn": "মাঠঃ দি গ্রিন ফিল্ড, হালিশহর চৌধুরীপাড়া",
+ "heroGroundEn": "Ground: The Green Field, Halishahar Chowdhury Para",
  "heroStartBn": "শুরুঃ ১৬ ডিসেম্বর ২০২৬",
  "heroStartEn": "Starts: 16 December 2026",
  "heroTrophyBn": "ট্রফিঃ সোসাইটি কাপ",
  "heroTrophyEn": "Trophy: Society Cup",
  "footerAboutBn": "আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্টের অফিসিয়াল ওয়েবসাইট। ম্যাচ, ফলাফল, স্ট্যান্ডিংস ও সব আপডেট এক জায়গায়।",
  "footerAboutEn": "The official website of our society's annual football tournament. Matches, results, standings and every update in one place.",
- "footerVenueBn": "সাইট: সোসাইটি কমপ্লেক্স, বটমোক · ম্যাচ ডে: শুক্রবার–রবিবার",
- "footerVenueEn": "Venue: Society Complex, Botmok · Match days: Friday–Sunday",
+ "footerVenueBn": "সাইট: দি গ্রিন ফিল্ড, হালিশহর চৌধুরীপাড়া · ম্যাচ ডে: বুধ বার - শুক্র বার",
+ "footerVenueEn": "Venue: The Green Field, Halishahar Chowdhury Para · Match days: Wednesday–Friday",
  "copyrightBn": "© ২০২৬ মোল্লাপাড়া প্রিমিয়ার লিগ — সব অধিকার সংরক্ষিত।",
  "copyrightEn": "© 2026 Mollapara Premier League — All rights reserved.",
  "tickerSeasonBn": "সিজন ৪ · ১২ দল · ২৪ ম্যাচ · সোসাইটি কাপ",
@@ -33,1719 +33,449 @@ var SITE = {
 var DATA = {
  "teams": [
   {
-   "name": "Green Park United",
-   "code": "GPU",
-   "short": "Green Park",
-   "c1": "#12A150",
+   "name": "Molla para Attackers",
+   "code": "MPA",
+   "short": "Red Park",
+   "c1": "#CDE7CA",
    "c2": "#083C1E",
-   "est": "গ্রীন পার্ক"
+   "est": "মোল্লাপাড়া অ্যাটাকার্স",
+   "logo": "mpa.png"
   },
   {
-   "name": "Lake View Rangers",
-   "code": "LVR",
+   "name": "Molla Para Double Days",
+   "code": "MPDD",
    "short": "Lake View",
    "c1": "#00A3B4",
-   "c2": "#08323F",
-   "est": "লেক ভিউ"
+   "c2": "#08323f",
+   "est": "মোল্লাপাড়া ডাবল ডেইস",
+   "logo": "mpdd.png"
   },
   {
-   "name": "Star Sporting Club",
-   "code": "SSC",
+   "name": "Molla Para Wizards",
+   "code": "MPWZ",
    "short": "Star Sporting",
    "c1": "#F2A516",
    "c2": "#7A4A00",
-   "est": "স্টার স্পোর্টিং"
+   "est": "মোল্লাপাড়া উইজার্ডস",
+   "logo": "mpwz.png"
   },
   {
-   "name": "Sunrise Athletic",
-   "code": "SUN",
+   "name": "Molla Para Boommers",
+   "code": "MPB",
    "short": "Sunrise",
    "c1": "#F2681F",
    "c2": "#6B2103",
-   "est": "সানরাইজ"
+   "est": "মোল্লাপাড়া বুমার্স",
+   "logo": "mpb.png"
   },
   {
-   "name": "Model Town Warriors",
-   "code": "MTW",
+   "name": "Molla Para United",
+   "code": "MPU",
    "short": "Model Town",
    "c1": "#8E1B3A",
    "c2": "#3B0715",
-   "est": "মডেল টাউন"
+   "est": "মোল্লাপাড়া ইউনাইটেড",
+   "logo": "mpu.png"
   },
   {
-   "name": "City XI",
-   "code": "C11",
+   "name": "Molla Para Lookouts",
+   "code": "MPL",
    "short": "City XI",
    "c1": "#2563EB",
    "c2": "#111E4C",
-   "est": "সিটি এক্সআই"
+   "est": "মোল্লাপাড়া লুকআউটস",
+   "logo": "mpl.png"
   },
   {
-   "name": "Blue Diamond FC",
-   "code": "BDF",
+   "name": "Molla Para Mongla",
+   "code": "MPM",
    "short": "Blue Diamond",
    "c1": "#0EA5E9",
    "c2": "#08324A",
-   "est": "ব্লু ডায়মন্ড"
+   "est": "মোল্লাপাড়া মংলা",
+   "logo": "mpm.png"
   },
   {
-   "name": "Young Star SC",
-   "code": "YSC",
+   "name": "Molla Para Fighters",
+   "code": "MPF",
    "short": "Young Star",
    "c1": "#7C3AED",
    "c2": "#2E1065",
-   "est": "ইয়াং স্টার"
+   "est": "মোল্লাপাড়া  ফাইটার্স",
+   "logo": "mpf.png"
+  },
+  {
+   "name": "Molla Para Warriors",
+   "code": "MPW",
+   "short": "Molla Para Warriors",
+   "c1": "#F4FF14",
+   "c2": "#A5BA00",
+   "est": "মোল্লাপাড়া ওয়ারিয়স",
+   "logo": "mpw.png"
+  },
+  {
+   "name": "Molla Para Titans",
+   "code": "MPT",
+   "short": "Molla Para Titans",
+   "c1": "#00F272",
+   "c2": "#00944B",
+   "est": "মোল্লাপাড়া টাইটানস",
+   "logo": "mpt.png"
+  },
+  {
+   "name": "Molla Para Young Star",
+   "code": "MPYS",
+   "short": "Molla Para Young Star",
+   "c1": "#FF0000",
+   "c2": "#8A0000",
+   "est": "মোল্লাপাড়া ইয়াং এস্টার",
+   "logo": "mpys.png"
+  },
+  {
+   "name": "Molla Para Vipers",
+   "code": "MPV",
+   "short": "Molla Para Vipers",
+   "c1": "#FF00AA",
+   "c2": "#A1006A",
+   "est": "মোল্লাপাড়া ভাইপার্স",
+   "logo": "mpv.png"
   }
  ],
  "squads": {
-  "GPU": [
+  "MPA": [
    {
-    "id": "GPU0",
-    "name": "সাইফুল ইসলাম",
+    "id": "MPA0",
+    "name": "Akib",
+    "pos": "MF",
+    "num": 23,
+    "g": 0
+   },
+   {
+    "id": "MPA1",
+    "name": "শাওন",
+    "pos": "MF",
+    "num": 7,
+    "g": 0
+   },
+   {
+    "id": "MPA2",
+    "name": "তানফি",
+    "pos": "FW",
+    "num": 10,
+    "g": 0
+   },
+   {
+    "id": "MPA3",
+    "name": "সাফায়েত",
+    "pos": "FW",
+    "num": 17,
+    "g": 0
+   },
+   {
+    "id": "MPA4",
+    "name": "রুবেল",
+    "pos": "DF",
+    "num": 21,
+    "g": 0
+   },
+   {
+    "id": "MPA5",
+    "name": "তৌসিফ",
     "pos": "GK",
-    "num": 8,
+    "num": 1,
     "g": 0
    },
    {
-    "id": "GPU1",
-    "name": "ইমরান উদ্দিন",
-    "pos": "DF",
-    "num": 11,
-    "g": 0
-   },
-   {
-    "id": "GPU2",
-    "name": "সুবহান জামান",
-    "pos": "DF",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "GPU3",
-    "name": "জুবায়ের খান",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "GPU4",
-    "name": "শফিকুর চৌধুরী",
-    "pos": "DF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "GPU5",
-    "name": "ফারহান দাস",
-    "pos": "MF",
-    "num": 23,
-    "g": 1
-   },
-   {
-    "id": "GPU6",
-    "name": "খালেকুর রহমান",
-    "pos": "MF",
-    "num": 26,
-    "g": 0
-   },
-   {
-    "id": "GPU7",
-    "name": "সায়েদ উল্লাহ",
-    "pos": "MF",
-    "num": 2,
-    "g": 0
-   },
-   {
-    "id": "GPU8",
-    "name": "রাহাত মন্ত্র",
-    "pos": "MF",
-    "num": 5,
-    "g": 0
-   },
-   {
-    "id": "GPU9",
-    "name": "মেহেদী সরকার",
-    "pos": "FW",
-    "num": 8,
-    "g": 1
-   },
-   {
-    "id": "GPU10",
-    "name": "তারেক আলী",
-    "pos": "FW",
-    "num": 11,
-    "g": 0
-   },
-   {
-    "id": "GPU11",
-    "name": "উমার আহমেদ",
-    "pos": "FW",
-    "num": 14,
-    "g": 2
-   },
-   {
-    "id": "GPU12",
-    "name": "মোস্তাফা হোসেন",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "GPU13",
-    "name": "তানভীর শাহ",
-    "pos": "MF",
-    "num": 20,
-    "g": 1
-   },
-   {
-    "id": "GPU14",
-    "name": "শাহরিয়ার মিয়া",
-    "pos": "FW",
-    "num": 23,
-    "g": 1
-   },
-   {
-    "id": "GPU15",
-    "name": "অমিত হক",
-    "pos": "MF",
-    "num": 26,
-    "g": 3
-   }
-  ],
-  "LVR": [
-   {
-    "id": "LVR0",
-    "name": "এনামুল আহমেদ",
+    "id": "MPA6",
+    "name": "শাহারিয়া",
     "pos": "GK",
-    "num": 8,
-    "g": 0
-   },
-   {
-    "id": "LVR1",
-    "name": "রাকিব হোসেন",
-    "pos": "DF",
-    "num": 11,
-    "g": 0
-   },
-   {
-    "id": "LVR2",
-    "name": "সাব্বির শাহ",
-    "pos": "DF",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "LVR3",
-    "name": "রুবেল মিয়া",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "LVR4",
-    "name": "নাজিমুল হক",
-    "pos": "DF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "LVR5",
-    "name": "সাইফুল পাল",
-    "pos": "MF",
-    "num": 23,
-    "g": 1
-   },
-   {
-    "id": "LVR6",
-    "name": "ইমরান কবির",
-    "pos": "MF",
-    "num": 26,
-    "g": 0
-   },
-   {
-    "id": "LVR7",
-    "name": "সুবহান রায়হান",
-    "pos": "MF",
-    "num": 2,
-    "g": 0
-   },
-   {
-    "id": "LVR8",
-    "name": "জুবায়ের বসু",
-    "pos": "MF",
-    "num": 5,
-    "g": 0
-   },
-   {
-    "id": "LVR9",
-    "name": "শফিকুর আলম",
-    "pos": "FW",
-    "num": 8,
-    "g": 0
-   },
-   {
-    "id": "LVR10",
-    "name": "ফারহান মোহাম্মদ",
-    "pos": "FW",
-    "num": 11,
-    "g": 1
-   },
-   {
-    "id": "LVR11",
-    "name": "খালেকুর হাসান",
-    "pos": "FW",
-    "num": 14,
-    "g": 2
-   },
-   {
-    "id": "LVR12",
-    "name": "সায়েদ কামাল",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "LVR13",
-    "name": "রাহাত ভাট্টা",
-    "pos": "MF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "LVR14",
-    "name": "মেহেদী আক্তার",
-    "pos": "FW",
-    "num": 23,
-    "g": 1
-   },
-   {
-    "id": "LVR15",
-    "name": "তারেক শর্মা",
-    "pos": "MF",
-    "num": 26,
-    "g": 1
-   }
-  ],
-  "SSC": [
-   {
-    "id": "SSC0",
-    "name": "কামাল হাসান",
-    "pos": "GK",
-    "num": 8,
-    "g": 0
-   },
-   {
-    "id": "SSC1",
-    "name": "সোহেল কামাল",
-    "pos": "DF",
-    "num": 11,
-    "g": 2
-   },
-   {
-    "id": "SSC2",
-    "name": "জামাল ভাট্টা",
-    "pos": "DF",
-    "num": 14,
-    "g": 2
-   },
-   {
-    "id": "SSC3",
-    "name": "আরিফুল আক্তার",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "SSC4",
-    "name": "বিপলী শর্মা",
-    "pos": "DF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "SSC5",
-    "name": "এনামুল ঘটক",
-    "pos": "MF",
-    "num": 23,
-    "g": 1
-   },
-   {
-    "id": "SSC6",
-    "name": "রাকিব উজ্জ্বল",
-    "pos": "MF",
-    "num": 26,
-    "g": 0
-   },
-   {
-    "id": "SSC7",
-    "name": "সাব্বির মিনার",
-    "pos": "MF",
-    "num": 2,
-    "g": 1
-   },
-   {
-    "id": "SSC8",
-    "name": "রুবেল ইসলাম",
-    "pos": "MF",
-    "num": 5,
-    "g": 0
-   },
-   {
-    "id": "SSC9",
-    "name": "নাজিমুল উদ্দিন",
-    "pos": "FW",
-    "num": 8,
-    "g": 4
-   },
-   {
-    "id": "SSC10",
-    "name": "সাইফুল জামান",
-    "pos": "FW",
-    "num": 11,
-    "g": 2
-   },
-   {
-    "id": "SSC11",
-    "name": "ইমরান খান",
-    "pos": "FW",
-    "num": 14,
-    "g": 2
-   },
-   {
-    "id": "SSC12",
-    "name": "সুবহান চৌধুরী",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "SSC13",
-    "name": "জুবায়ের দাস",
-    "pos": "MF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "SSC14",
-    "name": "শফিকুর রহমান",
-    "pos": "FW",
-    "num": 23,
-    "g": 0
-   },
-   {
-    "id": "SSC15",
-    "name": "ফারহান উল্লাহ",
-    "pos": "MF",
-    "num": 26,
-    "g": 2
-   }
-  ],
-  "SUN": [
-   {
-    "id": "SUN0",
-    "name": "অমিত খান",
-    "pos": "GK",
-    "num": 8,
-    "g": 0
-   },
-   {
-    "id": "SUN1",
-    "name": "আশরাফ চৌধুরী",
-    "pos": "DF",
-    "num": 11,
-    "g": 0
-   },
-   {
-    "id": "SUN2",
-    "name": "আলাউদ্দিন দাস",
-    "pos": "DF",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "SUN3",
-    "name": "নাসিম রহমান",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "SUN4",
-    "name": "রেশাদ উল্লাহ",
-    "pos": "DF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "SUN5",
-    "name": "কামাল মন্ত্র",
-    "pos": "MF",
-    "num": 23,
-    "g": 0
-   },
-   {
-    "id": "SUN6",
-    "name": "সোহেল সরকার",
-    "pos": "MF",
-    "num": 26,
-    "g": 0
-   },
-   {
-    "id": "SUN7",
-    "name": "জামাল আলী",
-    "pos": "MF",
-    "num": 2,
-    "g": 0
-   },
-   {
-    "id": "SUN8",
-    "name": "আরিফুল আহমেদ",
-    "pos": "MF",
-    "num": 5,
-    "g": 0
-   },
-   {
-    "id": "SUN9",
-    "name": "বিপলী হোসেন",
-    "pos": "FW",
-    "num": 8,
-    "g": 0
-   },
-   {
-    "id": "SUN10",
-    "name": "এনামুল শাহ",
-    "pos": "FW",
-    "num": 11,
-    "g": 2
-   },
-   {
-    "id": "SUN11",
-    "name": "রাকিব মিয়া",
-    "pos": "FW",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "SUN12",
-    "name": "সাব্বির হক",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "SUN13",
-    "name": "রুবেল পাল",
-    "pos": "MF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "SUN14",
-    "name": "নাজিমুল কবির",
-    "pos": "FW",
-    "num": 23,
-    "g": 0
-   },
-   {
-    "id": "SUN15",
-    "name": "সাইফুল রায়হান",
-    "pos": "MF",
-    "num": 26,
+    "num": 111,
     "g": 0
    }
   ],
-  "MTW": [
+  "MPW": [
    {
-    "id": "MTW0",
-    "name": "তারেক মিয়া",
-    "pos": "GK",
-    "num": 8,
+    "id": "MPW0",
+    "name": "Wahidul",
+    "pos": "MF",
+    "num": 21,
     "g": 0
    },
    {
-    "id": "MTW1",
-    "name": "উমার হক",
-    "pos": "DF",
-    "num": 11,
+    "id": "MPW1",
+    "name": "Numairul",
+    "pos": "MF",
+    "num": 9,
     "g": 0
    },
    {
-    "id": "MTW2",
-    "name": "মোস্তাফা পাল",
-    "pos": "DF",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "MTW3",
-    "name": "তানভীর কবির",
-    "pos": "DF",
+    "id": "MPW2",
+    "name": "Yeasin Mahmud",
+    "pos": "MF",
     "num": 17,
     "g": 0
    },
    {
-    "id": "MTW4",
-    "name": "শাহরিয়ার রায়হান",
-    "pos": "DF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "MTW5",
-    "name": "অমিত বসু",
+    "id": "MPW3",
+    "name": "M.Anik",
     "pos": "MF",
-    "num": 23,
+    "num": 19,
     "g": 0
    },
    {
-    "id": "MTW6",
-    "name": "আশরাফ আলম",
+    "id": "MPW4",
+    "name": "Arif Moinuddin",
     "pos": "MF",
-    "num": 26,
+    "num": 33,
     "g": 0
    },
    {
-    "id": "MTW7",
-    "name": "আলাউদ্দিন মোহাম্মদ",
+    "id": "MPW5",
+    "name": "MD. Rokon",
     "pos": "MF",
-    "num": 2,
+    "num": 9,
     "g": 0
    },
    {
-    "id": "MTW8",
-    "name": "নাসিম হাসান",
+    "id": "MPW6",
+    "name": "MD. Kaisar",
     "pos": "MF",
-    "num": 5,
-    "g": 1
-   },
-   {
-    "id": "MTW9",
-    "name": "রেশাদ কামাল",
-    "pos": "FW",
-    "num": 8,
-    "g": 0
-   },
-   {
-    "id": "MTW10",
-    "name": "কামাল ভাট্টা",
-    "pos": "FW",
-    "num": 11,
-    "g": 1
-   },
-   {
-    "id": "MTW11",
-    "name": "সোহেল আক্তার",
-    "pos": "FW",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "MTW12",
-    "name": "জামাল শর্মা",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "MTW13",
-    "name": "আরিফুল ঘটক",
-    "pos": "MF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "MTW14",
-    "name": "বিপলী উজ্জ্বল",
-    "pos": "FW",
-    "num": 23,
-    "g": 1
-   },
-   {
-    "id": "MTW15",
-    "name": "এনামুল মিনার",
-    "pos": "MF",
-    "num": 26,
+    "num": 10,
     "g": 0
    }
   ],
-  "C11": [
+  "MPU": [
    {
-    "id": "C110",
-    "name": "ফারহান আক্তার",
-    "pos": "GK",
-    "num": 8,
-    "g": 0
-   },
-   {
-    "id": "C111",
-    "name": "খালেকুর শর্মা",
-    "pos": "DF",
+    "id": "MPU0",
+    "name": "MD.Anwar",
+    "pos": "MF",
     "num": 11,
     "g": 0
    },
    {
-    "id": "C112",
-    "name": "সায়েদ ঘটক",
-    "pos": "DF",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "C113",
-    "name": "রাহাত উজ্জ্বল",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "C114",
-    "name": "মেহেদী মিনার",
-    "pos": "DF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "C115",
-    "name": "তারেক ইসলাম",
+    "id": "MPU1",
+    "name": "S. Meheraj",
     "pos": "MF",
-    "num": 23,
+    "num": 21,
     "g": 0
    },
    {
-    "id": "C116",
-    "name": "উমার উদ্দিন",
+    "id": "MPU2",
+    "name": "Adnan",
     "pos": "MF",
-    "num": 26,
+    "num": 10,
     "g": 0
    },
    {
-    "id": "C117",
-    "name": "মোস্তাফা জামান",
+    "id": "MPU3",
+    "name": "Asif",
     "pos": "MF",
-    "num": 2,
+    "num": 15,
     "g": 0
    },
    {
-    "id": "C118",
-    "name": "তানভীর খান",
+    "id": "MPU4",
+    "name": "Tasip",
     "pos": "MF",
-    "num": 5,
-    "g": 1
+    "num": 30,
+    "g": 0
    },
    {
-    "id": "C119",
-    "name": "শাহরিয়ার চৌধুরী",
-    "pos": "FW",
-    "num": 8,
-    "g": 4
-   },
-   {
-    "id": "C1110",
-    "name": "অমিত দাস",
-    "pos": "FW",
-    "num": 11,
-    "g": 1
-   },
-   {
-    "id": "C1111",
-    "name": "আশরাফ রহমান",
-    "pos": "FW",
-    "num": 14,
-    "g": 1
-   },
-   {
-    "id": "C1112",
-    "name": "আলাউদ্দিন উল্লাহ",
-    "pos": "DF",
-    "num": 17,
-    "g": 1
-   },
-   {
-    "id": "C1113",
-    "name": "নাসিম মন্ত্র",
+    "id": "MPU5",
+    "name": "Foysal",
     "pos": "MF",
-    "num": 20,
-    "g": 1
+    "num": 7,
+    "g": 0
    },
    {
-    "id": "C1114",
-    "name": "রেশাদ সরকার",
-    "pos": "FW",
-    "num": 23,
-    "g": 1
-   },
-   {
-    "id": "C1115",
-    "name": "কামাল আলী",
+    "id": "MPU6",
+    "name": "Arafat",
     "pos": "MF",
-    "num": 26,
-    "g": 1
-   }
-  ],
-  "BDF": [
-   {
-    "id": "BDF0",
-    "name": "সাইফুল রহমান",
-    "pos": "GK",
-    "num": 8,
+    "num": 22,
     "g": 0
-   },
-   {
-    "id": "BDF1",
-    "name": "ইমরান উল্লাহ",
-    "pos": "DF",
-    "num": 11,
-    "g": 0
-   },
-   {
-    "id": "BDF2",
-    "name": "সুবহান মন্ত্র",
-    "pos": "DF",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "BDF3",
-    "name": "জুবায়ের সরকার",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "BDF4",
-    "name": "শফিকুর আলী",
-    "pos": "DF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "BDF5",
-    "name": "ফারহান আহমেদ",
-    "pos": "MF",
-    "num": 23,
-    "g": 1
-   },
-   {
-    "id": "BDF6",
-    "name": "খালেকুর হোসেন",
-    "pos": "MF",
-    "num": 26,
-    "g": 0
-   },
-   {
-    "id": "BDF7",
-    "name": "সায়েদ শাহ",
-    "pos": "MF",
-    "num": 2,
-    "g": 0
-   },
-   {
-    "id": "BDF8",
-    "name": "রাহাত মিয়া",
-    "pos": "MF",
-    "num": 5,
-    "g": 0
-   },
-   {
-    "id": "BDF9",
-    "name": "মেহেদী হক",
-    "pos": "FW",
-    "num": 8,
-    "g": 0
-   },
-   {
-    "id": "BDF10",
-    "name": "তারেক পাল",
-    "pos": "FW",
-    "num": 11,
-    "g": 1
-   },
-   {
-    "id": "BDF11",
-    "name": "উমার কবির",
-    "pos": "FW",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "BDF12",
-    "name": "মোস্তাফা রায়হান",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "BDF13",
-    "name": "তানভীর বসু",
-    "pos": "MF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "BDF14",
-    "name": "শাহরিয়ার আলম",
-    "pos": "FW",
-    "num": 23,
-    "g": 0
-   },
-   {
-    "id": "BDF15",
-    "name": "অমিত মোহাম্মদ",
-    "pos": "MF",
-    "num": 26,
-    "g": 0
-   }
-  ],
-  "YSC": [
-   {
-    "id": "YSC0",
-    "name": "এনামুল কবির",
-    "pos": "GK",
-    "num": 8,
-    "g": 0
-   },
-   {
-    "id": "YSC1",
-    "name": "রাকিব রায়হান",
-    "pos": "DF",
-    "num": 11,
-    "g": 0
-   },
-   {
-    "id": "YSC2",
-    "name": "সাব্বির বসু",
-    "pos": "DF",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "YSC3",
-    "name": "রুবেল আলম",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "YSC4",
-    "name": "নাজিমুল মোহাম্মদ",
-    "pos": "DF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "YSC5",
-    "name": "সাইফুল হাসান",
-    "pos": "MF",
-    "num": 23,
-    "g": 2
-   },
-   {
-    "id": "YSC6",
-    "name": "ইমরান কামাল",
-    "pos": "MF",
-    "num": 26,
-    "g": 0
-   },
-   {
-    "id": "YSC7",
-    "name": "সুবহান ভাট্টা",
-    "pos": "MF",
-    "num": 2,
-    "g": 0
-   },
-   {
-    "id": "YSC8",
-    "name": "জুবায়ের আক্তার",
-    "pos": "MF",
-    "num": 5,
-    "g": 0
-   },
-   {
-    "id": "YSC9",
-    "name": "শফিকুর শর্মা",
-    "pos": "FW",
-    "num": 8,
-    "g": 2
-   },
-   {
-    "id": "YSC10",
-    "name": "ফারহান ঘটক",
-    "pos": "FW",
-    "num": 11,
-    "g": 3
-   },
-   {
-    "id": "YSC11",
-    "name": "খালেকুর উজ্জ্বল",
-    "pos": "FW",
-    "num": 14,
-    "g": 0
-   },
-   {
-    "id": "YSC12",
-    "name": "সায়েদ মিনার",
-    "pos": "DF",
-    "num": 17,
-    "g": 0
-   },
-   {
-    "id": "YSC13",
-    "name": "রাহাত ইসলাম",
-    "pos": "MF",
-    "num": 20,
-    "g": 0
-   },
-   {
-    "id": "YSC14",
-    "name": "মেহেদী উদ্দিন",
-    "pos": "FW",
-    "num": 23,
-    "g": 5
-   },
-   {
-    "id": "YSC15",
-    "name": "তারেক জামান",
-    "pos": "MF",
-    "num": 26,
-    "g": 1
    }
   ]
  },
  "rounds": [
   [
    {
-    "h": "GPU",
-    "a": "YSC",
-    "hg": 1,
-    "ag": 2,
-    "played": true
-   },
-   {
-    "h": "BDF",
-    "a": "LVR",
-    "hg": 0,
-    "ag": 1,
-    "played": true
-   },
-   {
-    "h": "SSC",
-    "a": "C11",
-    "hg": 3,
-    "ag": 3,
-    "played": true
-   },
-   {
-    "h": "MTW",
-    "a": "SUN",
-    "hg": 0,
-    "ag": 1,
-    "played": true
-   }
-  ],
-  [
-   {
-    "h": "BDF",
-    "a": "GPU",
-    "hg": 1,
-    "ag": 2,
-    "played": true
-   },
-   {
-    "h": "YSC",
-    "a": "C11",
-    "hg": 0,
-    "ag": 0,
-    "played": true
-   },
-   {
-    "h": "MTW",
-    "a": "LVR",
-    "hg": 1,
-    "ag": 1,
-    "played": true
-   },
-   {
-    "h": "SSC",
-    "a": "SUN",
-    "hg": 2,
-    "ag": 0,
-    "played": true
-   }
-  ],
-  [
-   {
-    "h": "GPU",
-    "a": "C11",
-    "hg": 0,
-    "ag": 0,
-    "played": true
-   },
-   {
-    "h": "MTW",
-    "a": "BDF",
-    "hg": 2,
-    "ag": 1,
-    "played": true
-   },
-   {
-    "h": "YSC",
-    "a": "SUN",
-    "hg": 0,
-    "ag": 0,
-    "played": true
-   },
-   {
-    "h": "SSC",
-    "a": "LVR",
-    "hg": 1,
-    "ag": 1,
-    "played": true
-   }
-  ],
-  [
-   {
-    "h": "MTW",
-    "a": "GPU",
-    "hg": 0,
-    "ag": 2,
-    "played": true
-   },
-   {
-    "h": "C11",
-    "a": "SUN",
-    "hg": 1,
-    "ag": 1,
-    "played": true
-   },
-   {
-    "h": "SSC",
-    "a": "BDF",
-    "hg": 0,
-    "ag": 0,
-    "played": true
-   },
-   {
-    "h": "YSC",
-    "a": "LVR",
-    "hg": 3,
-    "ag": 0,
-    "played": true
-   }
-  ],
-  [
-   {
-    "h": "GPU",
-    "a": "SUN",
-    "hg": 1,
-    "ag": 0,
-    "played": true
-   },
-   {
-    "h": "SSC",
-    "a": "MTW",
-    "hg": 3,
-    "ag": 0,
-    "played": true
-   },
-   {
-    "h": "C11",
-    "a": "LVR",
-    "hg": 3,
-    "ag": 1,
-    "played": true
-   },
-   {
-    "h": "YSC",
-    "a": "BDF",
-    "hg": 3,
-    "ag": 0,
-    "played": true
-   }
-  ],
-  [
-   {
-    "h": "SSC",
-    "a": "GPU",
-    "hg": 3,
-    "ag": 1,
-    "played": true
-   },
-   {
-    "h": "SUN",
-    "a": "LVR",
-    "hg": 0,
-    "ag": 2,
-    "played": true
-   },
-   {
-    "h": "YSC",
-    "a": "MTW",
-    "hg": 3,
-    "ag": 0,
-    "played": true
-   },
-   {
-    "h": "C11",
-    "a": "BDF",
-    "hg": 1,
-    "ag": 0,
-    "played": true
-   }
-  ],
-  [
-   {
-    "h": "GPU",
-    "a": "LVR",
-    "hg": 2,
-    "ag": 0,
-    "played": true
-   },
-   {
-    "h": "YSC",
-    "a": "SSC",
-    "hg": 2,
-    "ag": 4,
-    "played": true
-   },
-   {
-    "h": "SUN",
-    "a": "BDF",
-    "hg": 0,
-    "ag": 0,
-    "played": true
-   },
-   {
-    "h": "C11",
-    "a": "MTW",
-    "hg": 3,
-    "ag": 0,
-    "played": true
-   }
-  ],
-  [
-   {
-    "h": "YSC",
-    "a": "GPU",
+    "h": "MPA",
+    "a": "MPU",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "LVR",
-    "a": "BDF",
+    "h": "MPM",
+    "a": "MPYS",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "C11",
-    "a": "SSC",
+    "h": "MPV",
+    "a": "MPDD",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "SUN",
-    "a": "MTW",
-    "hg": null,
-    "ag": null,
-    "played": false
-   }
-  ],
-  [
-   {
-    "h": "GPU",
-    "a": "BDF",
+    "h": "MPL",
+    "a": "MPW",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "C11",
-    "a": "YSC",
+    "h": "MPWZ",
+    "a": "MPB",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "LVR",
-    "a": "MTW",
+    "h": "MPF",
+    "a": "MPT",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "SUN",
-    "a": "SSC",
-    "hg": null,
-    "ag": null,
-    "played": false
-   }
-  ],
-  [
-   {
-    "h": "C11",
-    "a": "GPU",
+    "h": "MPA",
+    "a": "MPDD",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "BDF",
-    "a": "MTW",
+    "h": "MPYS",
+    "a": "MPW",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "SUN",
-    "a": "YSC",
+    "h": "MPU",
+    "a": "MPWZ",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "LVR",
-    "a": "SSC",
-    "hg": null,
-    "ag": null,
-    "played": false
-   }
-  ],
-  [
-   {
-    "h": "GPU",
-    "a": "MTW",
+    "h": "MPL",
+    "a": "MPM",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "SUN",
-    "a": "C11",
+    "h": "MPV",
+    "a": "MPB",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "BDF",
-    "a": "SSC",
+    "h": "MPW",
+    "a": "MPT",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "LVR",
-    "a": "YSC",
-    "hg": null,
-    "ag": null,
-    "played": false
-   }
-  ],
-  [
-   {
-    "h": "SUN",
-    "a": "GPU",
+    "h": "MPDD",
+    "a": "MPWZ",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "MTW",
-    "a": "SSC",
+    "h": "MPL",
+    "a": "MPF",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "LVR",
-    "a": "C11",
+    "h": "MPA",
+    "a": "MPB",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "BDF",
-    "a": "YSC",
-    "hg": null,
-    "ag": null,
-    "played": false
-   }
-  ],
-  [
-   {
-    "h": "GPU",
-    "a": "SSC",
+    "h": "MPM",
+    "a": "MPW",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "LVR",
-    "a": "SUN",
+    "h": "MPV",
+    "a": "MPU",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "MTW",
-    "a": "YSC",
+    "h": "MPYS",
+    "a": "MPT",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "BDF",
-    "a": "C11",
-    "hg": null,
-    "ag": null,
-    "played": false
-   }
-  ],
-  [
-   {
-    "h": "LVR",
-    "a": "GPU",
+    "h": "MPB",
+    "a": "MPDD",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "SSC",
-    "a": "YSC",
+    "h": "MPF",
+    "a": "MPM",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "BDF",
-    "a": "SUN",
+    "h": "MPV",
+    "a": "MPU",
     "hg": null,
     "ag": null,
     "played": false
    },
    {
-    "h": "MTW",
-    "a": "C11",
+    "h": "MPL",
+    "a": "MPYS",
+    "hg": null,
+    "ag": null,
+    "played": false
+   },
+   {
+    "h": "MPA",
+    "a": "MPWZ",
+    "hg": null,
+    "ag": null,
+    "played": false
+   },
+   {
+    "h": "MPF",
+    "a": "MPT",
     "hg": null,
     "ag": null,
     "played": false
    }
   ]
  ],
- "motm": [
-  {
-   "round": 1,
-   "home": "GPU",
-   "away": "YSC",
-   "hg": 1,
-   "ag": 2,
-   "player": "YSC14",
-   "team": "YSC"
-  },
-  {
-   "round": 1,
-   "home": "BDF",
-   "away": "LVR",
-   "hg": 0,
-   "ag": 1,
-   "player": "LVR5",
-   "team": "LVR"
-  },
-  {
-   "round": 1,
-   "home": "SSC",
-   "away": "C11",
-   "hg": 3,
-   "ag": 3,
-   "player": "C1110",
-   "team": "C11"
-  },
-  {
-   "round": 1,
-   "home": "MTW",
-   "away": "SUN",
-   "hg": 0,
-   "ag": 1,
-   "player": "SUN10",
-   "team": "SUN"
-  },
-  {
-   "round": 2,
-   "home": "BDF",
-   "away": "GPU",
-   "hg": 1,
-   "ag": 2,
-   "player": "GPU5",
-   "team": "GPU"
-  },
-  {
-   "round": 2,
-   "home": "YSC",
-   "away": "C11",
-   "hg": 0,
-   "ag": 0,
-   "player": "YSC9",
-   "team": "YSC"
-  },
-  {
-   "round": 2,
-   "home": "MTW",
-   "away": "LVR",
-   "hg": 1,
-   "ag": 1,
-   "player": "MTW8",
-   "team": "MTW"
-  },
-  {
-   "round": 2,
-   "home": "SSC",
-   "away": "SUN",
-   "hg": 2,
-   "ag": 0,
-   "player": "SSC10",
-   "team": "SSC"
-  },
-  {
-   "round": 3,
-   "home": "GPU",
-   "away": "C11",
-   "hg": 0,
-   "ag": 0,
-   "player": "GPU9",
-   "team": "GPU"
-  },
-  {
-   "round": 3,
-   "home": "MTW",
-   "away": "BDF",
-   "hg": 2,
-   "ag": 1,
-   "player": "BDF5",
-   "team": "BDF"
-  },
-  {
-   "round": 3,
-   "home": "YSC",
-   "away": "SUN",
-   "hg": 0,
-   "ag": 0,
-   "player": "YSC9",
-   "team": "YSC"
-  },
-  {
-   "round": 3,
-   "home": "SSC",
-   "away": "LVR",
-   "hg": 1,
-   "ag": 1,
-   "player": "LVR14",
-   "team": "LVR"
-  },
-  {
-   "round": 4,
-   "home": "MTW",
-   "away": "GPU",
-   "hg": 0,
-   "ag": 2,
-   "player": "GPU15",
-   "team": "GPU"
-  },
-  {
-   "round": 4,
-   "home": "C11",
-   "away": "SUN",
-   "hg": 1,
-   "ag": 1,
-   "player": "C119",
-   "team": "C11"
-  },
-  {
-   "round": 4,
-   "home": "SSC",
-   "away": "BDF",
-   "hg": 0,
-   "ag": 0,
-   "player": "SSC9",
-   "team": "SSC"
-  },
-  {
-   "round": 4,
-   "home": "YSC",
-   "away": "LVR",
-   "hg": 3,
-   "ag": 0,
-   "player": "YSC14",
-   "team": "YSC"
-  },
-  {
-   "round": 5,
-   "home": "GPU",
-   "away": "SUN",
-   "hg": 1,
-   "ag": 0,
-   "player": "GPU9",
-   "team": "GPU"
-  },
-  {
-   "round": 5,
-   "home": "SSC",
-   "away": "MTW",
-   "hg": 3,
-   "ag": 0,
-   "player": "SSC1",
-   "team": "SSC"
-  },
-  {
-   "round": 5,
-   "home": "C11",
-   "away": "LVR",
-   "hg": 3,
-   "ag": 1,
-   "player": "LVR10",
-   "team": "LVR"
-  },
-  {
-   "round": 5,
-   "home": "YSC",
-   "away": "BDF",
-   "hg": 3,
-   "ag": 0,
-   "player": "YSC10",
-   "team": "YSC"
-  },
-  {
-   "round": 6,
-   "home": "SSC",
-   "away": "GPU",
-   "hg": 3,
-   "ag": 1,
-   "player": "SSC1",
-   "team": "SSC"
-  },
-  {
-   "round": 6,
-   "home": "SUN",
-   "away": "LVR",
-   "hg": 0,
-   "ag": 2,
-   "player": "LVR11",
-   "team": "LVR"
-  },
-  {
-   "round": 6,
-   "home": "YSC",
-   "away": "MTW",
-   "hg": 3,
-   "ag": 0,
-   "player": "YSC9",
-   "team": "YSC"
-  },
-  {
-   "round": 6,
-   "home": "C11",
-   "away": "BDF",
-   "hg": 1,
-   "ag": 0,
-   "player": "C1113",
-   "team": "C11"
-  },
-  {
-   "round": 7,
-   "home": "GPU",
-   "away": "LVR",
-   "hg": 2,
-   "ag": 0,
-   "player": "GPU11",
-   "team": "GPU"
-  },
-  {
-   "round": 7,
-   "home": "YSC",
-   "away": "SSC",
-   "hg": 2,
-   "ag": 4,
-   "player": "YSC10",
-   "team": "YSC"
-  },
-  {
-   "round": 7,
-   "home": "SUN",
-   "away": "BDF",
-   "hg": 0,
-   "ag": 0,
-   "player": "SUN9",
-   "team": "SUN"
-  },
-  {
-   "round": 7,
-   "home": "C11",
-   "away": "MTW",
-   "hg": 3,
-   "ag": 0,
-   "player": "C1114",
-   "team": "C11"
-  }
- ],
+ "motm": [],
  "played": 7
 };
 
 var ROUND_META = [
  {
-  "d": "১৪ মার্চ",
-  "e": "14 Mar"
- },
- {
-  "d": "২১ মার্চ",
-  "e": "21 Mar"
- },
- {
-  "d": "২৮ মার্চ",
-  "e": "28 Mar"
- },
- {
-  "d": "০৪ এপ্রিল",
-  "e": "04 Apr"
- },
- {
-  "d": "১১ এপ্রিল",
-  "e": "11 Apr"
- },
- {
-  "d": "১৮ এপ্রিল",
-  "e": "18 Apr"
- },
- {
-  "d": "২৫ এপ্রিল",
-  "e": "25 Apr"
- },
- {
-  "d": "০২ মে",
-  "e": "02 May"
- },
- {
-  "d": "০৯ মে",
-  "e": "09 May"
- },
- {
-  "d": "১৬ মে",
-  "e": "16 May"
- },
- {
-  "d": "২৩ মে",
-  "e": "23 May"
- },
- {
-  "d": "৩০ মে",
-  "e": "30 May"
- },
- {
-  "d": "০৬ জুন",
-  "e": "06 Jun"
- },
- {
-  "d": "১৩ জুন",
-  "e": "13 Jun"
+  "d": "১৬ ডিসেম্বর",
+  "e": "16 Dec"
  }
 ];
 
@@ -1913,7 +643,6 @@ var CHAMPS = [
   "code": "SUN"
  }
 ];
-
 
 /* Admin panel override: admin theke "Save" korle ei browser-e bodle jawa
    data ekhane theke load hobe. Live site-e (GitHub Pages) data.js file-tai asol. */
