@@ -15,7 +15,7 @@ heroGround:"মাঠঃ সোসাইটি ফিল্ড, বটমোক"
 standingsTitle:'স্ট্যান্ডিংস<small>সিজন ৪ · ১২টি দল</small>', seeAllResults:"সব ফলাফল দেখুন →", leagueTable:"লিগ টেবিল", club:"ক্লাব", form:"ফর্ম",
 legendTitle:'<i style="background:linear-gradient(140deg,#ffc400,#ff7a00)"></i>টাইটল রেস / শ্যাম্পিয়ন', legendPlayoff:'<i style="background:linear-gradient(140deg,#7cc4ff,#00a9e0)"></i>প্লে-অফ', legendRelegation:'<i style="background:linear-gradient(140deg,#ff8fa3,#e4003b)"></i>রিলিগেশন',
 topScorers:"টপ স্কোরার", fixturesTitle:'ফিক্সচার ও ফলাফল<small>রাউন্ড বেছে নিয়ে ম্যাচের বিস্তারিত দেখুন</small>', tabUpcoming:"আসন্ন ম্যাচ", tabResults:"ফলাফল", tabAll:"সব ফিক্সচার", tabLive:"লাইভ", live:"লাইভ", noLive:"এখন কোনো ম্যাচ লাইভ নেই", noUpcoming:"এই রাউন্ডে আর কোনো আসন্ন ম্যাচ নেই", noResults:"এই রাউন্ডে এখনো কোনো ফলাফল নেই",
-teamsTitle:'টিমস ও প্লেয়ার<small>দলের প্রোফাইল, খেলোয়াড় তালিকা ও হেড-টু-হেড পরিসংখ্যান</small>', clickTeam:"টিমের নামে ক্লিক করে বিস্তারিত দেখুন",
+teamsTitle:'টিমস ও প্লেয়ার<small>দলের প্রোফাইল, খেলোয়াড় তালিকা ও হেড-টু-হেড পরিসংখ্যান</small>', clickTeam:"টিমের নামে ক্লিক করে বিস্তারিত দেখুন", allTeams:"সব দল",
 newsTitle:'টুর্নামেন্ট নিউজ<small>ম্যাচ রিপোর্ট, ঘোষণা ও সোসাইটির খবর</small>', seeAllNews:"সব খবর →",
 galleryTitle:'গ্যালারি<small>ম্যাচের মুহূর্ত, ট্রফি ও বিজয়ী দলের ছবি</small>', galleryNote:"Season 3 · ফাইনাল উইকেন্ড",
 statsTitle:'পরিসংখ্যান<small>সিজন ৪-এর লাইভ ডেটা থেকে তৈরি</small>', goalsPerRound:"প্রতি রাউন্ডে গোল", wdl:"জয়-ড্র-হার", ptsProgression:"পয়েন্ট প্রগ্রেশন",
@@ -35,7 +35,7 @@ heroGround:"Ground: Society Field, Botmok", heroStart:"Starts: 16 December 2026"
 standingsTitle:'Standings<small>Season 4 · 12 teams</small>', seeAllResults:"See all results →", leagueTable:"League Table", club:"Club", form:"Form",
 legendTitle:'<i style="background:linear-gradient(140deg,#ffc400,#ff7a00)"></i>Title race / Champions', legendPlayoff:'<i style="background:linear-gradient(140deg,#7cc4ff,#00a9e0)"></i>Play-offs', legendRelegation:'<i style="background:linear-gradient(140deg,#ff8fa3,#e4003b)"></i>Relegation',
 topScorers:"Top Scorers", fixturesTitle:'Fixtures &amp; Results<small>Pick a round to see match details</small>', tabUpcoming:"Upcoming", tabResults:"Results", tabAll:"All Fixtures", tabLive:"Live", live:"Live", noLive:"No match is live right now", noUpcoming:"No upcoming matches left in this round", noResults:"No results in this round yet",
-teamsTitle:'Teams &amp; Players<small>Team profiles, squad lists and head-to-head stats</small>', clickTeam:"Click a team to see details",
+teamsTitle:'Teams &amp; Players<small>Team profiles, squad lists and head-to-head stats</small>', clickTeam:"Click a team to see details", allTeams:"All Teams",
 newsTitle:'Tournament News<small>Match reports, announcements and society news</small>', seeAllNews:"All news →",
 galleryTitle:'Gallery<small>Match moments, the trophy and the winning teams</small>', galleryNote:"Season 3 · Final Weekend",
 statsTitle:'Statistics<small>Built from Season 4 live data</small>', goalsPerRound:"Goals per Round", wdl:"Win–Draw–Loss", ptsProgression:"Points Progression",
@@ -506,14 +506,39 @@ function __anyLive(){
 }
 
 /* ---------------- teams ---------------- */
+/* Sheet-er Teams tab-er group column: "A", "B" ba "Group A" — sob ek kore A/B rakhe */
+function normGroup(v){
+  var s = String(v == null ? "" : v).trim().toUpperCase();
+  s = s.replace(/^\s*GROUP\s*/,"").replace(/\s+GROUP\s*$/,"").replace(/^\s*গ্রুপ\s*/,"").trim();
+  return s;
+}
+function groupLabel(g){ return g ? (LANG==='en' ? 'Group '+g : 'গ্রুপ '+g) : ''; }
+var curGroup = "all";
 function renderTeams(){
   var grid=document.getElementById("teamGrid");
-  grid.innerHTML = table.map(function(r){
+  /* group filter tabs — Sheet-e je group-gulo ache seguloi dekhabe */
+  var groups=[]; (DATA.teams||[]).forEach(function(t){ if(t.group && groups.indexOf(t.group)<0) groups.push(t.group); });
+  groups.sort();
+  if (groups.indexOf(curGroup)<0 && curGroup!=="all") curGroup="all";
+  var tabs=document.getElementById("teamTabs");
+  if (tabs){
+    if (groups.length){
+      tabs.style.display="";
+      tabs.innerHTML = '<button data-group="all" class="'+(curGroup==="all"?"on":"")+'">'+i18n('allTeams')+'</button>' +
+        groups.map(function(g){ return '<button data-group="'+esc(g)+'" class="'+(curGroup===g?"on":"")+'">'+esc(groupLabel(g))+'</button>'; }).join("");
+      tabs.querySelectorAll("button").forEach(function(b){
+        b.addEventListener("click",function(){ curGroup=b.getAttribute("data-group"); renderTeams(); });
+      });
+    } else { tabs.style.display="none"; tabs.innerHTML=""; }
+  }
+  var rows = table.filter(function(r){ return curGroup==="all" || (T[r.code] && T[r.code].group===curGroup); });
+  grid.innerHTML = rows.map(function(r){
     var t=T[r.code];
     var top=teamTopScorer(r.code);
     return '<div class="team-card" style="--tc:'+t.c1+'" data-team="'+r.code+'">'+
       '<div class="team-card__top">'+crest(r.code,"lg")+
-        '<div><div class="team-card__nm">'+esc(t.name)+'</div><div class="team-card__meta">'+(LANG==='en' ? 'Season 4 · '+esc(t.short) : 'সিজন ৪ · '+esc(t.est)+' বাসিন্দা')+'</div></div></div>'+
+        '<div><div class="team-card__nm">'+esc(t.name)+'</div><div class="team-card__meta">'+(LANG==='en' ? 'Season 4 · '+esc(t.short) : 'সিজন ৪ · '+esc(t.est)+' বাসিন্দা')+'</div></div>'+
+        (t.group ? '<span class="team-card__grp">'+esc(groupLabel(t.group))+'</span>' : '')+'</div>'+
       '<div class="team-card__row">'+
         '<div>'+i18n('position')+'<b>'+bn(r.pos)+'</b></div>'+
         '<div>'+i18n('points')+'<b>'+bn(r.pts)+'</b></div>'+
@@ -533,7 +558,7 @@ function openTeam(code){
   head.style.background=grad(t);
   head.innerHTML=crest(code,"lg")+
     '<div><div style="font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.1">'+esc(t.name)+'</div>'+
-    '<div style="font-size:12.5px;opacity:.85;font-weight:700">'+(LANG==='en' ? esc(t.short)+' · Mollapara Premier League Season 4' : esc(t.est)+' বাসিন্দা · মোল্লাপাড়া প্রিমিয়ার লিগ সিজন ৪')+'</div></div>'+
+    '<div style="font-size:12.5px;opacity:.85;font-weight:700">'+(LANG==='en' ? esc(t.short)+(t.group?' · '+esc(groupLabel(t.group)):'')+' · Mollapara Premier League Season 4' : esc(t.est)+' বাসিন্দা'+(t.group?' · '+esc(groupLabel(t.group)):'')+' · মোল্লাপাড়া প্রিমিয়ার লিগ সিজন ৪')+'</div></div>'+
     '<button class="modal__close" onclick="closeModal()">✕</button>';
 
   var squad=teamSquad(code).slice().sort(function(a,b){ return (b.g||0)-(a.g||0); });
@@ -913,7 +938,7 @@ function buildSheetTeams(rows){
   var out = [];
   rows.forEach(function(r){
     if (!r.code || !r.name) return;
-    out.push({ name: r.name, code: r.code, short: r.short || r.name, c1: r.color1 || "#888888", c2: r.color2 || "#555555", est: r.name_bn || r.name, logo: r.logo || "" });
+    out.push({ name: r.name, code: r.code, short: r.short || r.name, c1: r.color1 || "#888888", c2: r.color2 || "#555555", est: r.name_bn || r.name, logo: r.logo || "", group: normGroup(r.group) });
   });
   return out;
 }
@@ -962,7 +987,7 @@ function withTimeout(p, ms){
 function loadSheetData(){
   if (typeof fetch === "undefined") return Promise.resolve(false);
   return withTimeout(Promise.all([
-    fetchSheetCSV("Teams").then(function(t){ return csvObjects(t, ["code","name","short","name_bn","color1","color2","logo"]); }).catch(function(){ return null; }),
+    fetchSheetCSV("Teams").then(function(t){ return csvObjects(t, ["code","name","short","name_bn","color1","color2","logo","group"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Matches").then(function(t){ return csvObjects(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Players").then(function(t){ return csvObjects(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Gallery").then(function(t){ return csvObjects(t, ["image","headline","title"]); }).catch(function(){ return null; })
