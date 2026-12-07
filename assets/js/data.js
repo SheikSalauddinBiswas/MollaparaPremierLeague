@@ -12,7 +12,7 @@ var SITE = {
  "heroTitleEn": "Mollapara Premier League",
  "heroTextBn": "প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ১২টি দল, ২ রাউন্ড, ৩০টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।",
  "heroTextEn": "Our society's annual football tournament — now in Season 4. 12 teams, 2 rounds, 30 matches. Come and watch, follow the live scores, and cheer for the champions.",
- "heroGroundBn": "মাঠঃ সোসাইটি ফিল্ড, বটমোক",
+ "heroGroundBn": "মাঠঃ দি গ্রিন ফিল্ড, হালিশহর চৌধুরীপাড়া",
  "heroGroundEn": "Ground: The Green Field, Halishahar Chowdhury Para",
  "heroStartBn": "শুরুঃ ১৬ ডিসেম্বর ২০২৬",
  "heroStartEn": "Starts: 16 December 2026",
