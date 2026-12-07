@@ -111,6 +111,18 @@ function shortName(code){ return (T[code]&&T[code].short) || code; }
 
 
 
+/* Hero ground (SITE.heroGround — admin-e bodlano jay) thekei sob jaygar ground dekhabe:
+   next-match card, fixtures head, standings-er "Home" — ektai source, alada kore bodlate hoy na. */
+function groundFull(){
+  var s = stripHtml(i18n('heroGround') || "");
+  s = s.replace(/^\s*(Ground|মাঠ)\s*[ঃ:]\s*/i, "");
+  return s || i18n('venueFull');
+}
+function groundShort(){
+  var f = groundFull();
+  var i = f.indexOf(",");
+  return (i > 0 ? f.slice(0, i) : f).trim() || i18n('societyField');
+}
 function matchTime(ri,mi,m){ if (m && m.time) return fmtSheetTime(m.time); return (LANG==='en'?TIMES_EN:TIMES)[(ri*2+mi) % TIMES.length]; }
 /* Sheet-er time column-e somoy thakle setai bhasha onujayi sajiye dekhabe (16:30 ba 4:30 PM likhlei hobe);
    chena format na hole jemon ache temon-i dekhabe. */
@@ -246,7 +258,7 @@ function renderHero(){
         '<div class="vs" style="background:#ffe9ee;color:var(--red);font-size:16px">'+bn(liveM.hg)+' – '+bn(liveM.ag)+'</div>'+
         '<div>'+crest(liveM.a,"md")+'<div class="nm">'+esc(teamName(liveM.a))+'</div></div>'+
       '</div>'+
-      '<div class="nextcard__foot"><span>'+i18n('date')+' <b>'+esc(fmtDate(ROUND_META[PLAYED])||"—")+'</b></span><span>'+i18n('time')+' <b>'+esc(matchTime(PLAYED,0,liveM))+'</b></span><span>'+i18n('ground')+' <b>'+i18n('societyField')+'</b></span></div>';
+      '<div class="nextcard__foot"><span>'+i18n('date')+' <b>'+esc(fmtDate(ROUND_META[PLAYED])||"—")+'</b></span><span>'+i18n('time')+' <b>'+esc(matchTime(PLAYED,0,liveM))+'</b></span><span>'+i18n('ground')+' <b>'+esc(groundShort())+'</b></span></div>';
     return;
   }
   var m=null;
@@ -259,7 +271,7 @@ function renderHero(){
       '<div class="vs">VS</div>'+
       '<div>'+crest(m.a,"md")+'<div class="nm">'+esc(teamName(m.a))+'</div></div>'+
     '</div>'+
-    '<div class="nextcard__foot"><span>'+i18n('date')+' <b>'+esc(fmtDate(ROUND_META[PLAYED])||"—")+'</b></span><span>'+i18n('time')+' <b>'+esc(matchTime(PLAYED,0,m))+'</b></span><span>'+i18n('ground')+' <b>'+i18n('societyField')+'</b></span></div>';
+    '<div class="nextcard__foot"><span>'+i18n('date')+' <b>'+esc(fmtDate(ROUND_META[PLAYED])||"—")+'</b></span><span>'+i18n('time')+' <b>'+esc(matchTime(PLAYED,0,m))+'</b></span><span>'+i18n('ground')+' <b>'+esc(groundShort())+'</b></span></div>';
 }
 /* ---------------- standings ---------------- */
 function renderStandings(){
@@ -270,7 +282,7 @@ function renderStandings(){
     var t=T[r.code];
     return '<tr class="zone-strip zone-'+(r.zone||"mid")+'">'+
       '<td><span class="pos-pill p'+r.pos+'">'+r.pos+'</span></td>'+
-      '<td class="lead"><div class="team-cell">'+crest(r.code)+'<span><b>'+esc(t.name)+'</b><br><span class="own">'+i18n('homeGround')+'</span></span></div></td>'+
+      '<td class="lead"><div class="team-cell">'+crest(r.code)+'<span><b>'+esc(t.name)+'</b><br><span class="own">'+(LANG==='bn'?'হোম: ':'Home: ')+esc(groundShort())+'</span></span></div></td>'+
       '<td class="num">'+r.p+'</td><td class="num">'+r.w+'</td><td class="num">'+r.d+'</td><td class="num">'+r.l+'</td>'+
       '<td class="num">'+r.gf+'</td><td class="num">'+r.ga+'</td>'+
       '<td class="num gd '+(r.gd>0?"pos":(r.gd<0?"neg":""))+'">'+r.gd+'</td>'+
@@ -376,7 +388,7 @@ function renderFixtures(){
   }
   var rd=(DATA.rounds||[])[curRound-1]||[];
   var meta=ROUND_META[curRound-1]||{d:"",e:""};
-  var html='<div class="card__head"><h3>'+i18n('round')+' '+bn(curRound)+' · '+esc(fmtDate(meta))+'</h3><span class="sub">'+bn(rd.length)+' '+i18n('matches')+' · '+i18n('venueFull')+'</span></div>';
+  var html='<div class="card__head"><h3>'+i18n('round')+' '+bn(curRound)+' · '+esc(fmtDate(meta))+'</h3><span class="sub">'+bn(rd.length)+' '+i18n('matches')+' · '+esc(groundFull())+'</span></div>';
   if(curTab==="all"){
     (DATA.rounds||[]).forEach(function(r,idx){
       var mt=ROUND_META[idx]||{d:""};
