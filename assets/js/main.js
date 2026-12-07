@@ -591,10 +591,23 @@ function renderNews(){
   }).join("");
 }
 /* ---------------- gallery ---------------- */
+/* Sheet-er Gallery tab-e chobi thakle seguloi dekhabe (Drive link-o chole);
+   tab khali thakle ager bundled gradient chobiguloi dekhabe. */
 function renderGallery(){
+  var grid = document.getElementById("galleryGrid");
+  if (!grid) return;
+  if (SHEET_GALLERY && SHEET_GALLERY.length){
+    grid.innerHTML = SHEET_GALLERY.map(function(it, i){
+      var cap = esc(it.headline) + (it.title ? ' · <span style="opacity:.75">' + esc(it.title) + '</span>' : '');
+      return '<div class="gal__item gal__photo" data-idx="' + i + '" tabindex="0" role="button" aria-label="' + esc(it.headline || it.title || "Gallery photo") + '">' +
+        '<img src="' + esc(it.img) + '" alt="' + esc(it.headline || it.title || "") + '" loading="lazy">' +
+        '<div class="gal__cap">' + cap + '</div></div>';
+    }).join("");
+    return;
+  }
   var items = GALLERY;
 
-  document.getElementById("galleryGrid").innerHTML = items.map(function(it){
+  grid.innerHTML = items.map(function(it){
     return '<div class="gal__item" style="background:'+it.g+'">'+
       '<svg viewBox="0 0 100 75" preserveAspectRatio="xMidYMid slice">'+
         '<g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.4">'+
@@ -603,6 +616,69 @@ function renderGallery(){
         '<g fill="rgba(255,255,255,.16)"><rect x="0" y="0" width="100" height="75"/></g></svg>'+
       '<div class="gal__cap">'+esc(LANG==='en'?(it.c_en||it.c):it.c)+' · <span style="opacity:.75">'+esc(it.s)+'</span></div></div>';
   }).join("");
+}
+/* ---------------- gallery lightbox ---------------- */
+/* chobite click korle boro kore dekhabe — fade + zoom animation, ager/porer chobi,
+   Esc / backdrop / × diye bondho. Shudhu Sheet-er asol chobir jonno khole. */
+var LB_IDX = -1;
+function lbItems(){ return (SHEET_GALLERY && SHEET_GALLERY.length) ? SHEET_GALLERY : []; }
+function openLightbox(i){
+  var items = lbItems();
+  if (!items.length) return;
+  LB_IDX = ((i % items.length) + items.length) % items.length;
+  var it = items[LB_IDX];
+  var lb = document.getElementById("lightbox");
+  if (!lb) return;
+  var img = document.getElementById("lbImg");
+  img.src = it.img;
+  img.alt = it.headline || it.title || "";
+  document.getElementById("lbCap").innerHTML =
+    (it.headline ? "<b>" + esc(it.headline) + "</b>" : "") +
+    (it.title ? "<span>" + esc(it.title) + "</span>" : "") +
+    '<span class="lb-count">' + (LB_IDX + 1) + " / " + items.length + "</span>";
+  lb.classList.add("show");
+  lb.setAttribute("aria-hidden", "false");
+  try { document.body.style.overflow = "hidden"; } catch (e){}
+}
+function closeLightbox(){
+  var lb = document.getElementById("lightbox");
+  if (!lb) return;
+  lb.classList.remove("show");
+  lb.setAttribute("aria-hidden", "true");
+  LB_IDX = -1;
+  try { document.body.style.overflow = ""; } catch (e){}
+}
+function lbStep(d){ if (LB_IDX >= 0) openLightbox(LB_IDX + d); }
+function wireLightbox(){
+  var grid = document.getElementById("galleryGrid");
+  if (grid && !grid.__lbWired){
+    grid.__lbWired = true;
+    grid.addEventListener("click", function(e){
+      var t = e.target.closest ? e.target.closest(".gal__photo") : null;
+      if (t) openLightbox(parseInt(t.getAttribute("data-idx"), 10) || 0);
+    });
+    grid.addEventListener("keydown", function(e){
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var t = e.target.closest ? e.target.closest(".gal__photo") : null;
+      if (t){ e.preventDefault(); openLightbox(parseInt(t.getAttribute("data-idx"), 10) || 0); }
+    });
+  }
+  var lb = document.getElementById("lightbox");
+  if (lb && !lb.__lbWired){
+    lb.__lbWired = true;
+    lb.addEventListener("click", function(e){
+      if (e.target.hasAttribute("data-lb-close")) closeLightbox();
+    });
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", function(){ lbStep(-1); });
+    document.getElementById("lbNext").addEventListener("click", function(){ lbStep(1); });
+    document.addEventListener("keydown", function(e){
+      if (LB_IDX < 0) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") lbStep(-1);
+      else if (e.key === "ArrowRight") lbStep(1);
+    });
+  }
 }
 /* ---------------- previous champions ---------------- */
 function renderChamps(){
@@ -774,7 +850,8 @@ var SHEET_ID = (typeof window !== "undefined" && window.__MPL_SHEET_ID) || "18Li
 /* gviz endpoint-e column-er type onujayi value bodle jay — played column-e beshirbhag FALSE
    (boolean) thakle "Running" (string) khali hoye asto, tai live match dhora jeto na. export
    endpoint kono type bodlay na — asol value-i dey. gid protita tab-er nirdishto id. */
-var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237" };
+var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237", Gallery: "1759351745" };
+var SHEET_GALLERY = null; /* Sheet-er Gallery tab theke asha chobi — khali thakle bundled GALLERY dekhabe */
 var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) || null;
 function sheetUrl(tab){
   if (SHEET_BASE) return SHEET_BASE + encodeURIComponent(tab) + "&_=" + Date.now();
@@ -813,6 +890,25 @@ function csvObjects(text, fixed){
 function sheetNum(v, dflt){ var n = parseInt(v, 10); return isNaN(n) ? dflt : n; }
 function sheetBool(v){ v = String(v).trim().toLowerCase(); return v === "true" || v === "1" || v === "yes"; }
 function sheetRunning(v){ return String(v).trim().toLowerCase() === "running"; }
+/* Google Drive-er share link (drive.google.com/file/d/ID/view) sorasori <img>-e chole na,
+   tai file ID ber kore Drive-er thumbnail link-e bodle neoa hoy. Sorasori image URL
+   jemon ache temon-i thake. Drive-er file "Anyone with the link" kore share korte hoy. */
+function driveDirect(u){
+  var s = String(u || "").trim();
+  if (!s) return "";
+  var m = s.match(/\/file\/d\/([A-Za-z0-9_-]+)/) || s.match(/[?&]id=([A-Za-z0-9_-]+)/) || s.match(/\/d\/([A-Za-z0-9_-]+)/);
+  if (m) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1600";
+  return s;
+}
+function buildSheetGallery(rows){
+  var out = [];
+  rows.forEach(function(r){
+    var img = driveDirect(r.image);
+    if (!img) return;
+    out.push({ img: img, headline: r.headline || "", title: r.title || "" });
+  });
+  return out;
+}
 function buildSheetTeams(rows){
   var out = [];
   rows.forEach(function(r){
@@ -868,11 +964,14 @@ function loadSheetData(){
   return withTimeout(Promise.all([
     fetchSheetCSV("Teams").then(function(t){ return csvObjects(t, ["code","name","short","name_bn","color1","color2","logo"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Matches").then(function(t){ return csvObjects(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
-    fetchSheetCSV("Players").then(function(t){ return csvObjects(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; })
+    fetchSheetCSV("Players").then(function(t){ return csvObjects(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; }),
+    fetchSheetCSV("Gallery").then(function(t){ return csvObjects(t, ["image","headline","title"]); }).catch(function(){ return null; })
   ]), 6000).then(function(parts){
     var teams = parts[0] ? buildSheetTeams(parts[0]) : [];
     var squads = parts[2] ? buildSheetPlayers(parts[2]) : {};
     var mm = parts[1] ? buildSheetMatches(parts[1], squads) : { rounds: [], meta: [], motm: [] };
+    var gal = parts[3] ? buildSheetGallery(parts[3]) : [];
+    SHEET_GALLERY = gal.length ? gal : null;
     var n = 0;
     if (teams.length){ DATA.teams = teams; n++; }
     if (Object.keys(squads).length){ DATA.squads = squads; n++; }
@@ -905,12 +1004,13 @@ function loadSheetData(){
   }).catch(function(){ return false; });
 }
 function sheetHash(){
-  try { return JSON.stringify([DATA.teams, DATA.rounds, DATA.squads]).length + ":" + JSON.stringify(DATA.rounds).length; } catch (e){ return ""; }
+  try { return JSON.stringify([DATA.teams, DATA.rounds, DATA.squads, SHEET_GALLERY]).length + ":" + JSON.stringify(DATA.rounds).length + ":" + (SHEET_GALLERY ? SHEET_GALLERY.length : 0); } catch (e){ return ""; }
 }
 
 /* ---------------- init ---------------- */
 applyStaticLang();
 renderAll();
+wireLightbox();
 var __sheetHash = sheetHash();
 var __liveAutoDone = false;
 function __refreshSheet(){

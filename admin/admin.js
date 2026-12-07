@@ -175,7 +175,8 @@ function watchGeneralZones() {
 var SHEET_ID = "18Lig7KXuxcvoX_mlNqK1M7Jbt3wHfK3mNHumdzaUYUI";
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit?usp=sharing";
 /* main.js-er moto: gviz "Running" khali kore dito, tai export endpoint (gid diye) */
-var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237" };
+var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237", Gallery: "1759351745" };
+var sheetGallery = []; /* Gallery tab-er row (image, headline, title) — admin-e shudhu dekha jay */
 var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) || null;
 function sheetUrlAdmin(tab){
   if (SHEET_BASE) return SHEET_BASE + tab + "&_=" + Date.now();
@@ -267,12 +268,14 @@ function ensureSheet(){
   sheetPromise = Promise.all([
     fetch(sheetUrlAdmin("Teams")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["code","name","short","name_bn","color1","color2","logo"]); }).catch(function(){ return null; }),
     fetch(sheetUrlAdmin("Matches")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
-    fetch(sheetUrlAdmin("Players")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; })
+    fetch(sheetUrlAdmin("Players")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; }),
+    fetch(sheetUrlAdmin("Gallery")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["image","headline","title"]); }).catch(function(){ return null; })
   ]).then(function(parts){
     var n = 0;
     var teams = parts[0] ? buildSheetTeamsAdmin(parts[0]) : [];
     var squads = parts[2] ? buildSheetPlayersAdmin(parts[2]) : {};
     var mm = parts[1] ? buildSheetMatchesAdmin(parts[1], squads) : { rounds: [], meta: [], motm: [] };
+    sheetGallery = (parts[3] || []).filter(function(r){ return String(r.image || "").trim() !== ""; });
     if (teams.length){ state.DATA.teams = teams; n++; }
     if (Object.keys(squads).length){ state.DATA.squads = squads; n++; }
     if (mm.rounds.length){ state.DATA.rounds = mm.rounds; state.DATA.motm = mm.motm; if (mm.meta.length) state.ROUND_META = mm.meta; n++; }
@@ -471,14 +474,28 @@ function renderNews() {
   });
 }
 
+/* Gallery ekhon Google Sheet-er Gallery tab theke ase — admin-e shudhu dekha jay, edit Sheet-e korte hoy */
+function driveDirectAdmin(u){
+  var s = String(u || "").trim();
+  if (!s) return "";
+  var m = s.match(/\/file\/d\/([A-Za-z0-9_-]+)/) || s.match(/[?&]id=([A-Za-z0-9_-]+)/) || s.match(/\/d\/([A-Za-z0-9_-]+)/);
+  if (m) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w400";
+  return s;
+}
 function renderGallery() {
-  var html = '<div class="card"><h2>গ্যালারি</h2><p class="hint">ছবির ক্যাপশন ও লেবেল বদলান।</p>';
-  state.GALLERY.forEach(function (g, i) {
-    html += '<div class="match"><div class="match__head"><b>ছবি ' + (i + 1) + '</b></div>' +
-      '<div class="grid3">' + F("ক্যাপশন (বাংলা)", "GALLERY." + i + ".c") + F("Caption (English)", "GALLERY." + i + ".c_en") + F("লেবেল", "GALLERY." + i + ".s") + '</div>' +
-      '<div class="field" style="margin-top:12px"><label>রং</label><select data-p="GALLERY.' + i + '.g">' + gradOptions(g.g) + '</select></div></div>';
+  var rows = sheetGallery.map(function (g, i) {
+    return '<div class="match"><div class="match__head"><b>ছবি ' + (i + 1) + '</b></div>' +
+      '<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">' +
+      '<img src="' + esc(driveDirectAdmin(g.image)) + '" alt="" style="width:150px;height:110px;object-fit:cover;border-radius:10px;background:#eee">' +
+      '<div style="flex:1;min-width:200px;font-size:14px;line-height:1.7"><b>' + esc(g.headline || "—") + '</b><br><span style="color:#5b5f77">' + esc(g.title || "") + '</span>' +
+      '<br><span style="font-size:12px;color:#8a8fa6;word-break:break-all">' + esc(g.image || "") + '</span></div></div></div>';
+  }).join("");
+  body.innerHTML = '<div class="card"><h2>গ্যালারি</h2>' + sheetBanner() +
+    '<p class="hint">ছবি, headline আর title — সব Google Sheet-এর Gallery tab থেকে আসে। নতুন ছবি দিতে Sheet-এ image কলামে Drive-এর লিংক (বা সরাসরি ছবির লিংক), headline আর title লিখুন — ১ মিনিটে সাইটে দেখাবে। Drive-এর ছবি "Anyone with the link" করে শেয়ার করতে হবে।</p>' +
+    (rows || '<p class="hint">Gallery tab-এ এখনো কোনো ছবি নেই — Sheet-এ image, headline, title বসান। ততক্ষণ সাইটে আগের ছবিগুলোই দেখাবে।</p>') + '</div>';
+  ensureSheet().then(function(){
+    if (curTab === "gallery" && !sheetPainted.gallery){ sheetPainted.gallery = true; renderGallery(); }
   });
-  body.innerHTML = html + '</div>';
 }
 
 function renderChamps() {

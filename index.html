@@ -277,6 +277,18 @@ try{var __l=localStorage.getItem('mpl-lang');if(__l==='en'||__l==='bn')document.
 <!-- Goal celebration overlay — live match-e goal hole dekhabe -->
 <div class="goal-overlay" id="goalOverlay" onclick="if(event.target===this)hideGoal()"></div>
 
+<!-- Gallery lightbox — chobite click korle boro kore dekhabe -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Gallery photo">
+  <div class="lightbox__backdrop" data-lb-close></div>
+  <figure class="lightbox__fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lightbox__close" id="lbClose" aria-label="Close">×</button>
+  <button class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <button class="lightbox__nav lightbox__next" id="lbNext" aria-label="Next photo">›</button>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/main.js"></script>
