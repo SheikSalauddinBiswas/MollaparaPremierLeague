@@ -175,8 +175,9 @@ function watchGeneralZones() {
 var SHEET_ID = "18Lig7KXuxcvoX_mlNqK1M7Jbt3wHfK3mNHumdzaUYUI";
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit?usp=sharing";
 /* main.js-er moto: gviz "Running" khali kore dito, tai export endpoint (gid diye) */
-var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237", Gallery: "1759351745" };
+var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237", Gallery: "1759351745", News: "481287219" };
 var sheetGallery = []; /* Gallery tab-er row (image, headline, title) — admin-e shudhu dekha jay */
+var sheetNews = []; /* News tab-er row (image, group, title, details) — admin-e shudhu dekha jay */
 var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) || null;
 function sheetUrlAdmin(tab){
   if (SHEET_BASE) return SHEET_BASE + tab + "&_=" + Date.now();
@@ -274,13 +275,15 @@ function ensureSheet(){
     fetch(sheetUrlAdmin("Teams")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["code","name","short","name_bn","color1","color2","logo","group"]); }).catch(function(){ return null; }),
     fetch(sheetUrlAdmin("Matches")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
     fetch(sheetUrlAdmin("Players")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; }),
-    fetch(sheetUrlAdmin("Gallery")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["image","headline","title"]); }).catch(function(){ return null; })
+    fetch(sheetUrlAdmin("Gallery")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["image","headline","title"]); }).catch(function(){ return null; }),
+    fetch(sheetUrlAdmin("News")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["image","group","title","details"]); }).catch(function(){ return null; })
   ]).then(function(parts){
     var n = 0;
     var teams = parts[0] ? buildSheetTeamsAdmin(parts[0]) : [];
     var squads = parts[2] ? buildSheetPlayersAdmin(parts[2]) : {};
     var mm = parts[1] ? buildSheetMatchesAdmin(parts[1], squads) : { rounds: [], meta: [], motm: [] };
     sheetGallery = (parts[3] || []).filter(function(r){ return String(r.image || "").trim() !== ""; });
+    sheetNews = (parts[4] || []).filter(function(r){ return String(r.title || "").trim() !== "" || String(r.details || "").trim() !== ""; });
     if (teams.length){ state.DATA.teams = teams; n++; }
     if (Object.keys(squads).length){ state.DATA.squads = squads; n++; }
     if (mm.rounds.length){ state.DATA.rounds = mm.rounds; state.DATA.motm = mm.motm; if (mm.meta.length) state.ROUND_META = mm.meta; n++; }
@@ -450,32 +453,23 @@ function renderPlayers() {
   });
 }
 
+/* News ekhon Google Sheet-er News tab theke ase — admin-e shudhu dekha jay, edit Sheet-e korte hoy.
+   Sheet-er News tab khali thakle site-e ager bundled khoborguloi dekhabe. */
 function renderNews() {
-  var html = '<div class="card"><h2>নিউজ</h2><p class="hint">খবরের শিরোনাম, লেখা, তারিখ ও লেখক বদলান। নতুন খবর যোগ করতে নিচের বোতাম চাপুন।</p>';
-  state.NEWS.forEach(function (n, i) {
-    html += '<div class="match"><div class="match__head"><b>খবর ' + (i + 1) + '</b>' +
-      '<button class="btn danger sm" data-del-news="' + i + '">মুছে ফেলুন</button></div>' +
-      '<div class="grid2">' + F("ক্যাটাগরি (বাংলা)", "NEWS." + i + ".cat") + F("Category (English)", "NEWS." + i + ".cat_en") +
-      F("তারিখ (বাংলা)", "NEWS." + i + ".d") + F("Date (English)", "NEWS." + i + ".d_en") +
-      F("শিরোনাম (বাংলা)", "NEWS." + i + ".t") + F("Title (English)", "NEWS." + i + ".t_en") +
-      F("লেখা (বাংলা)", "NEWS." + i + ".p", { type: "textarea" }) + F("Text (English)", "NEWS." + i + ".p_en", { type: "textarea" }) +
-      F("লেখক (বাংলা)", "NEWS." + i + ".au") + F("Author (English)", "NEWS." + i + ".au_en") + '</div>' +
-      '<div class="field" style="margin-top:12px"><label>কার্ডের রং</label><select data-p="NEWS.' + i + '.g">' + gradOptions(n.g) + '</select></div></div>';
-  });
-  html += '<button class="btn" id="btnAddNews">+ নতুন খবর যোগ করুন</button></div>';
-  body.innerHTML = html;
-  document.getElementById("btnAddNews").addEventListener("click", function () {
-    collectTab();
-    state.NEWS.push({ cat: "ঘোষণা", d: "", g: GRADIENTS[0][1], t: "নতুন খবর", cat_en: "Announcement", d_en: "", t_en: "New update", p_en: "", p: "", au_en: "", au: "" });
-    renderNews();
-  });
-  body.querySelectorAll("[data-del-news]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (!confirm("এই খবরটা মুছে ফেলবেন?")) return;
-      collectTab();
-      state.NEWS.splice(parseInt(b.getAttribute("data-del-news"), 10), 1);
-      renderNews();
-    });
+  var rows = sheetNews.map(function (n, i) {
+    return '<div class="match"><div class="match__head"><b>খবর ' + (i + 1) + '</b>' +
+      (n.group ? '<span class="pill">' + esc(n.group) + '</span>' : '') + '</div>' +
+      '<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">' +
+      (n.image ? '<img src="' + esc(driveDirectAdmin(n.image)) + '" alt="" style="width:150px;height:110px;object-fit:cover;border-radius:10px;background:#eee">' : '') +
+      '<div style="flex:1;min-width:200px;font-size:14px;line-height:1.7"><b>' + esc(n.title || "—") + '</b>' +
+      (n.details ? '<br><span style="color:#5b5f77;white-space:pre-line">' + esc(n.details) + '</span>' : '') +
+      (n.image ? '<br><span style="font-size:12px;color:#8a8fa6;word-break:break-all">' + esc(n.image) + '</span>' : '') + '</div></div></div>';
+  }).join("");
+  body.innerHTML = '<div class="card"><h2>নিউজ</h2>' + sheetBanner() +
+    '<p class="hint">ছবি, group, শিরোনাম আর details — সব Google Sheet-এর News tab থেকে আসে। নতুন খবর দিতে Sheet-এ image কলামে Drive-এর লিংক (বা সরাসরি ছবির লিংক), group (যেমন: ঘোষণা / ম্যাচ রিপোর্ট), title আর details লিখুন — ১ মিনিটে সাইটে দেখাবে। Drive-এর ছবি "Anyone with the link" করে শেয়ার করতে হবে। ছবি না দিলেও চলবে — তখন রঙিন কার্ড দেখাবে।</p>' +
+    (rows || '<p class="hint">News tab-এ এখনো কোনো খবর নেই — Sheet-এ image, group, title, details বসান। ততক্ষণ সাইটে আগের খবরগুলোই দেখাবে।</p>') + '</div>';
+  ensureSheet().then(function(){
+    if (curTab === "news" && !sheetPainted.news){ sheetPainted.news = true; renderNews(); }
   });
 }
 

@@ -16,7 +16,7 @@ standingsTitle:'স্ট্যান্ডিংস<small>সিজন ৪ · �
 legendTitle:'<i style="background:linear-gradient(140deg,#ffc400,#ff7a00)"></i>টাইটল রেস / শ্যাম্পিয়ন', legendPlayoff:'<i style="background:linear-gradient(140deg,#7cc4ff,#00a9e0)"></i>প্লে-অফ', legendRelegation:'<i style="background:linear-gradient(140deg,#ff8fa3,#e4003b)"></i>রিলিগেশন',
 topScorers:"টপ স্কোরার", fixturesTitle:'ফিক্সচার ও ফলাফল<small>রাউন্ড বেছে নিয়ে ম্যাচের বিস্তারিত দেখুন</small>', tabUpcoming:"আসন্ন ম্যাচ", tabResults:"ফলাফল", tabAll:"সব ফিক্সচার", tabLive:"লাইভ", live:"লাইভ", noLive:"এখন কোনো ম্যাচ লাইভ নেই", noUpcoming:"এই রাউন্ডে আর কোনো আসন্ন ম্যাচ নেই", noResults:"এই রাউন্ডে এখনো কোনো ফলাফল নেই",
 teamsTitle:'টিমস ও প্লেয়ার<small>দলের প্রোফাইল, খেলোয়াড় তালিকা ও হেড-টু-হেড পরিসংখ্যান</small>', clickTeam:"টিমের নামে ক্লিক করে বিস্তারিত দেখুন", allTeams:"সব দল",
-newsTitle:'টুর্নামেন্ট নিউজ<small>ম্যাচ রিপোর্ট, ঘোষণা ও সোসাইটির খবর</small>', seeAllNews:"সব খবর →", seeMore:"আরও দেখুন", seeLess:"কম দেখুন",
+newsTitle:'টুর্নামেন্ট নিউজ<small>ম্যাচ রিপোর্ট, ঘোষণা ও সোসাইটির খবর</small>', seeAllNews:"সব খবর →", seeMore:"আরও দেখুন", seeLess:"কম দেখুন", readMore:"বিস্তারিত →",
 galleryTitle:'গ্যালারি<small>ম্যাচের মুহূর্ত, ট্রফি ও বিজয়ী দলের ছবি</small>', galleryNote:"Season 3 · ফাইনাল উইকেন্ড",
 statsTitle:'পরিসংখ্যান<small>সিজন ৪-এর লাইভ ডেটা থেকে তৈরি</small>', goalsPerRound:"প্রতি রাউন্ডে গোল", wdl:"জয়-ড্র-হার", ptsProgression:"পয়েন্ট প্রগ্রেশন",
 footerAbout:"আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্টের অফিসিয়াল ওয়েবসাইট। ম্যাচ, ফলাফল, স্ট্যান্ডিংস ও সব আপডেট এক জায়গায়।",
@@ -36,7 +36,7 @@ standingsTitle:'Standings<small>Season 4 · 12 teams</small>', seeAllResults:"Se
 legendTitle:'<i style="background:linear-gradient(140deg,#ffc400,#ff7a00)"></i>Title race / Champions', legendPlayoff:'<i style="background:linear-gradient(140deg,#7cc4ff,#00a9e0)"></i>Play-offs', legendRelegation:'<i style="background:linear-gradient(140deg,#ff8fa3,#e4003b)"></i>Relegation',
 topScorers:"Top Scorers", fixturesTitle:'Fixtures &amp; Results<small>Pick a round to see match details</small>', tabUpcoming:"Upcoming", tabResults:"Results", tabAll:"All Fixtures", tabLive:"Live", live:"Live", noLive:"No match is live right now", noUpcoming:"No upcoming matches left in this round", noResults:"No results in this round yet",
 teamsTitle:'Teams &amp; Players<small>Team profiles, squad lists and head-to-head stats</small>', clickTeam:"Click a team to see details", allTeams:"All Teams",
-newsTitle:'Tournament News<small>Match reports, announcements and society news</small>', seeAllNews:"All news →", seeMore:"See more", seeLess:"Show less",
+newsTitle:'Tournament News<small>Match reports, announcements and society news</small>', seeAllNews:"All news →", seeMore:"See more", seeLess:"Show less", readMore:"Read more →",
 galleryTitle:'Gallery<small>Match moments, the trophy and the winning teams</small>', galleryNote:"Season 3 · Final Weekend",
 statsTitle:'Statistics<small>Built from Season 4 live data</small>', goalsPerRound:"Goals per Round", wdl:"Win–Draw–Loss", ptsProgression:"Points Progression",
 footerAbout:"The official website of our society's annual football tournament. Matches, results, standings and every update in one place.",
@@ -619,20 +619,62 @@ function renderSeeMore(wrapId, total, limit, expanded, onToggle){
   w.querySelector("button").addEventListener("click", onToggle);
 }
 /* ---------------- news ---------------- */
+/* Sheet-er News tab-e khobor thakle seguloi dekhabe; tab khali thakle bundled NEWS.
+   Card-e click korle popup-e puro details dekhabe. */
+var NEWS_GRADS = ["linear-gradient(135deg,#e4003b,#ff7a00)", "linear-gradient(135deg,#0a0a23,#2563eb)", "linear-gradient(135deg,#12a150,#083344)", "linear-gradient(135deg,#7c3aed,#2e1065)"];
+function newsItems(){
+  if (SHEET_NEWS && SHEET_NEWS.length){
+    return SHEET_NEWS.map(function(n, i){
+      return { cat: n.group || "", t: n.title || "", p: n.details || "", img: n.img || "", g: NEWS_GRADS[i % NEWS_GRADS.length], d: "", au: "", sheet: true };
+    });
+  }
+  return NEWS;
+}
 function renderNews(){
   var grid=document.getElementById("newsGrid");
+  if (!grid) return;
+  var items=newsItems();
   var limit=2*gridCols(grid);
-  var shown=newsExpanded ? NEWS.length : Math.min(NEWS.length, limit);
-  grid.innerHTML = NEWS.slice(0, shown).map(function(n,i){
+  var shown=newsExpanded ? items.length : Math.min(items.length, limit);
+  grid.innerHTML = items.slice(0, shown).map(function(n,i){
     var t=table[i%table.length];
     var en=LANG==='en';
-    return '<article class="news-card">'+
-      '<div class="news-card__img" style="background:'+n.g+'"><span class="news-card__cat">'+esc(en?(n.cat_en||n.cat):n.cat)+'</span></div>'+
-      '<div class="news-card__body"><h4>'+esc(en?(n.t_en||n.t):n.t)+'</h4><p>'+esc(en?(n.p_en||n.p):n.p)+'</p>'+
-      '<div class="news-card__foot"><span class="rd" style="background:'+grad(T[t.code])+'">'+esc(t.code)+'</span>'+
-      '<span>'+esc(en?(n.d_en||n.d):n.d)+'</span><span style="margin-left:auto">'+esc(en?(n.au_en||n.au):n.au)+'</span></div></div></article>';
+    var full=esc(en?(n.p_en||n.p):n.p);
+    var ex=full.length>140 ? full.slice(0,140).replace(/\s+\S*$/,"")+"…" : full;
+    var foot = n.sheet
+      ? ((n.d || n.au) ? '<div class="news-card__foot">'+(n.d?'<span>'+esc(en?(n.d_en||n.d):n.d)+'</span>':"")+(n.au?'<span style="margin-left:auto">'+esc(en?(n.au_en||n.au):n.au)+'</span>':"")+'</div>' : "")
+      : '<div class="news-card__foot"><span class="rd" style="background:'+grad(T[t.code])+'">'+esc(t.code)+'</span>'+
+        '<span>'+esc(en?(n.d_en||n.d):n.d)+'</span><span style="margin-left:auto">'+esc(en?(n.au_en||n.au):n.au)+'</span></div>';
+    return '<article class="news-card" data-news="'+i+'" tabindex="0" role="button" aria-label="'+esc(en?(n.t_en||n.t):n.t)+'">'+
+      '<div class="news-card__img" style="background:'+(n.img?"#0a0a23":n.g)+'">'+(n.img?'<img src="'+esc(n.img)+'" alt="" loading="lazy">':"")+'<span class="news-card__cat">'+esc(en?(n.cat_en||n.cat):n.cat)+'</span></div>'+
+      '<div class="news-card__body"><h4>'+esc(en?(n.t_en||n.t):n.t)+'</h4><p>'+ex+'</p>'+
+      '<span class="news-card__more">'+i18n('readMore')+'</span>'+foot+'</div></article>';
   }).join("");
-  renderSeeMore("newsMore", NEWS.length, limit, newsExpanded, function(){ newsExpanded=!newsExpanded; renderNews(); });
+  renderSeeMore("newsMore", items.length, limit, newsExpanded, function(){ newsExpanded=!newsExpanded; renderNews(); });
+  grid.querySelectorAll("[data-news]").forEach(function(c){
+    var open=function(){ openNews(parseInt(c.getAttribute("data-news"),10)); };
+    c.addEventListener("click", open);
+    c.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
+  });
+}
+function openNews(i){
+  var items=newsItems();
+  var n=items[i]; if(!n) return;
+  var en=LANG==='en';
+  var head=document.getElementById("modalHead");
+  head.style.background = n.img ? "#0a0a23" : (n.g || "#0a0a23");
+  head.innerHTML =
+    '<div><div style="font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.25">'+esc(en?(n.t_en||n.t):n.t)+'</div>'+
+    '<div style="font-size:12.5px;opacity:.85;font-weight:700;margin-top:6px">'+esc(en?(n.cat_en||n.cat):n.cat)+
+    (n.d ? ' · '+esc(en?(n.d_en||n.d):n.d) : '')+
+    (n.au ? ' · '+esc(en?(n.au_en||n.au):n.au) : '')+'</div></div>'+
+    '<button class="modal__close" onclick="closeModal()">✕</button>';
+  var body=document.getElementById("modalBody");
+  body.innerHTML =
+    (n.img ? '<img src="'+esc(n.img)+'" alt="" style="width:100%;border-radius:14px;margin-bottom:16px;display:block">' : "") +
+    '<p style="font-size:15px;line-height:1.75;color:var(--ink);margin:0;white-space:pre-line">'+esc(en?(n.p_en||n.p):n.p)+'</p>';
+  document.getElementById("teamModal").classList.add("open");
+  document.body.style.overflow="hidden";
 }
 /* ---------------- gallery ---------------- */
 /* Sheet-er Gallery tab-e chobi thakle seguloi dekhabe (Drive link-o chole);
@@ -897,8 +939,9 @@ var SHEET_ID = (typeof window !== "undefined" && window.__MPL_SHEET_ID) || "18Li
 /* gviz endpoint-e column-er type onujayi value bodle jay — played column-e beshirbhag FALSE
    (boolean) thakle "Running" (string) khali hoye asto, tai live match dhora jeto na. export
    endpoint kono type bodlay na — asol value-i dey. gid protita tab-er nirdishto id. */
-var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237", Gallery: "1759351745" };
+var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237", Gallery: "1759351745", News: "481287219" };
 var SHEET_GALLERY = null; /* Sheet-er Gallery tab theke asha chobi — khali thakle bundled GALLERY dekhabe */
+var SHEET_NEWS = null; /* Sheet-er News tab theke asha khobor — khali thakle bundled NEWS dekhabe */
 var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) || null;
 function sheetUrl(tab){
   if (SHEET_BASE) return SHEET_BASE + encodeURIComponent(tab) + "&_=" + Date.now();
@@ -953,6 +996,16 @@ function buildSheetGallery(rows){
     var img = driveDirect(r.image);
     if (!img) return;
     out.push({ img: img, headline: r.headline || "", title: r.title || "" });
+  });
+  return out;
+}
+/* News tab: image (Drive link-o chole), group (category/tag), title, details.
+   Chobi na thakleo khobor dekhabe (gradient card) — title ba details ekta lagbei. */
+function buildSheetNews(rows){
+  var out = [];
+  rows.forEach(function(r){
+    if (!r.title && !r.details) return;
+    out.push({ img: driveDirect(r.image), group: r.group || "", title: r.title || "", details: r.details || "" });
   });
   return out;
 }
@@ -1012,13 +1065,16 @@ function loadSheetData(){
     fetchSheetCSV("Teams").then(function(t){ return csvObjects(t, ["code","name","short","name_bn","color1","color2","logo","group"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Matches").then(function(t){ return csvObjects(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Players").then(function(t){ return csvObjects(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; }),
-    fetchSheetCSV("Gallery").then(function(t){ return csvObjects(t, ["image","headline","title"]); }).catch(function(){ return null; })
+    fetchSheetCSV("Gallery").then(function(t){ return csvObjects(t, ["image","headline","title"]); }).catch(function(){ return null; }),
+    fetchSheetCSV("News").then(function(t){ return csvObjects(t, ["image","group","title","details"]); }).catch(function(){ return null; })
   ]), 6000).then(function(parts){
     var teams = parts[0] ? buildSheetTeams(parts[0]) : [];
     var squads = parts[2] ? buildSheetPlayers(parts[2]) : {};
     var mm = parts[1] ? buildSheetMatches(parts[1], squads) : { rounds: [], meta: [], motm: [] };
     var gal = parts[3] ? buildSheetGallery(parts[3]) : [];
     SHEET_GALLERY = gal.length ? gal : null;
+    var nw = parts[4] ? buildSheetNews(parts[4]) : [];
+    SHEET_NEWS = nw.length ? nw : null;
     var n = 0;
     if (teams.length){ DATA.teams = teams; n++; }
     if (Object.keys(squads).length){ DATA.squads = squads; n++; }
@@ -1051,7 +1107,7 @@ function loadSheetData(){
   }).catch(function(){ return false; });
 }
 function sheetHash(){
-  try { return JSON.stringify([DATA.teams, DATA.rounds, DATA.squads, SHEET_GALLERY]).length + ":" + JSON.stringify(DATA.rounds).length + ":" + (SHEET_GALLERY ? SHEET_GALLERY.length : 0); } catch (e){ return ""; }
+  try { return JSON.stringify([DATA.teams, DATA.rounds, DATA.squads, SHEET_GALLERY, SHEET_NEWS]).length + ":" + JSON.stringify(DATA.rounds).length + ":" + (SHEET_GALLERY ? SHEET_GALLERY.length : 0) + ":" + (SHEET_NEWS ? SHEET_NEWS.length : 0); } catch (e){ return ""; }
 }
 
 /* ---------------- init ---------------- */
