@@ -563,7 +563,10 @@ function openTeam(code){
 
   var squad=teamSquad(code).slice().sort(function(a,b){ return (b.g||0)-(a.g||0); });
   var rows = squad.map(function(p){
-    return '<div class="squad__row"><span class="no">'+bn(p.num)+'</span><span class="pn">'+esc(p.name)+'</span>'+
+    var av = p.photo
+      ? '<span class="squad__av squad__av--photo" data-photo="'+esc(p.photo)+'" data-name="'+esc(p.name)+'" tabindex="0" role="button" aria-label="'+esc(p.name)+'"><img src="'+esc(p.photo)+'" alt="" loading="lazy"></span>'
+      : '<span class="squad__av">'+esc(playerInitials(p.name))+'</span>';
+    return '<div class="squad__row"><span class="no">'+bn(p.num)+'</span>'+av+'<span class="pn">'+esc(p.name)+'</span>'+
       '<span class="pp">'+esc(p.pos)+'</span><span class="pg">'+bn(p.g||0)+'</span></div>';
   }).join("");
 
@@ -586,6 +589,12 @@ function openTeam(code){
     '</div>';
   document.getElementById("teamModal").classList.add("open");
   document.body.style.overflow="hidden";
+  /* chobiwala avatar-e click korle choto popup-e boro chobi dekhabe */
+  document.querySelectorAll("#modalBody .squad__av--photo").forEach(function(av){
+    var open=function(){ openPhotoPop(av.getAttribute("data-photo"), av.getAttribute("data-name")); };
+    av.addEventListener("click", open);
+    av.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
+  });
 }
 function h2hStats(code){
   var w=0,d=0,l=0,gf=0,ga=0;
@@ -600,7 +609,32 @@ window.closeModal=function(){
   document.getElementById("teamModal").classList.remove("open");
   document.body.style.overflow="";
 };
-document.addEventListener("keydown",function(e){ if(e.key==="Escape") window.closeModal(); });
+/* chobi na thakle avatar-e namer prothom okkhor dekhabe (jemon "Akib C" -> "AC") */
+function playerInitials(name){
+  var w = String(name||"").trim().split(/\s+/).filter(function(s){ return s; });
+  if (!w.length) return "?";
+  return (w[0].charAt(0) + (w.length > 1 ? w[1].charAt(0) : "")).toUpperCase();
+}
+/* player-er chobi — choto popup (beshi boro na), team modal-er upore khole */
+function openPhotoPop(src, name){
+  var pop = document.getElementById("photoPop");
+  if (!pop || !src) return;
+  document.getElementById("photoPopImg").src = src;
+  document.getElementById("photoPopImg").alt = name || "";
+  document.getElementById("photoPopName").textContent = name || "";
+  pop.classList.add("open");
+}
+window.closePhotoPop=function(){
+  var pop = document.getElementById("photoPop");
+  if (pop) pop.classList.remove("open");
+};
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    var pop = document.getElementById("photoPop");
+    if (pop && pop.classList.contains("open")) window.closePhotoPop();
+    else window.closeModal();
+  }
+});
 
 /* ---------------- see more (news / gallery: prothome 2 row, baki "see more"-e) ---------------- */
 var newsExpanded=false, galExpanded=false;
@@ -1022,7 +1056,7 @@ function buildSheetPlayers(rows){
   rows.forEach(function(r){
     if (!r.team_code || !r.name) return;
     var arr = squads[r.team_code] || (squads[r.team_code] = []);
-    arr.push({ id: r.team_code + arr.length, name: r.name, pos: (r.position || "MF").toUpperCase(), num: sheetNum(r.number, 0), g: sheetNum(r.goals, 0) });
+    arr.push({ id: r.team_code + arr.length, name: r.name, pos: (r.position || "MF").toUpperCase(), num: sheetNum(r.number, 0), g: sheetNum(r.goals, 0), photo: driveDirect(r.photo) });
   });
   return squads;
 }
@@ -1064,7 +1098,7 @@ function loadSheetData(){
   return withTimeout(Promise.all([
     fetchSheetCSV("Teams").then(function(t){ return csvObjects(t, ["code","name","short","name_bn","color1","color2","logo","group"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Matches").then(function(t){ return csvObjects(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
-    fetchSheetCSV("Players").then(function(t){ return csvObjects(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; }),
+    fetchSheetCSV("Players").then(function(t){ return csvObjects(t, ["team_code","name","position","number","goals","photo"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Gallery").then(function(t){ return csvObjects(t, ["image","headline","title"]); }).catch(function(){ return null; }),
     fetchSheetCSV("News").then(function(t){ return csvObjects(t, ["image","group","title","details"]); }).catch(function(){ return null; })
   ]), 6000).then(function(parts){

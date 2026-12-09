@@ -237,7 +237,7 @@ function buildSheetPlayersAdmin(rows){
   rows.forEach(function(r){
     if (!r.team_code || !r.name) return;
     var arr = squads[r.team_code] || (squads[r.team_code] = []);
-    arr.push({ id: r.team_code + arr.length, name: r.name, pos: (r.position || "MF").toUpperCase(), num: sheetNumAdmin(r.number, 0), g: sheetNumAdmin(r.goals, 0) });
+    arr.push({ id: r.team_code + arr.length, name: r.name, pos: (r.position || "MF").toUpperCase(), num: sheetNumAdmin(r.number, 0), g: sheetNumAdmin(r.goals, 0), photo: driveDirectAdmin(r.photo) });
   });
   return squads;
 }
@@ -274,7 +274,7 @@ function ensureSheet(){
   sheetPromise = Promise.all([
     fetch(sheetUrlAdmin("Teams")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["code","name","short","name_bn","color1","color2","logo","group"]); }).catch(function(){ return null; }),
     fetch(sheetUrlAdmin("Matches")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
-    fetch(sheetUrlAdmin("Players")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["team_code","name","position","number","goals"]); }).catch(function(){ return null; }),
+    fetch(sheetUrlAdmin("Players")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["team_code","name","position","number","goals","photo"]); }).catch(function(){ return null; }),
     fetch(sheetUrlAdmin("Gallery")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["image","headline","title"]); }).catch(function(){ return null; }),
     fetch(sheetUrlAdmin("News")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["image","group","title","details"]); }).catch(function(){ return null; })
   ]).then(function(parts){
@@ -437,13 +437,19 @@ function renderPlayers() {
     return '<option value="' + t.code + '"' + (t.code === curTeam ? " selected" : "") + '>' + esc(t.name) + '</option>';
   }).join("");
   var squad = state.DATA.squads[curTeam] || [];
+  /* bundled demo team-er code (GPU) diye suru hole Sheet-er team-e nei — prothom team-e firiye nao */
+  if (!state.DATA.teams.some(function (t) { return t.code === curTeam; })) {
+    curTeam = (state.DATA.teams[0] || {}).code || curTeam;
+    squad = state.DATA.squads[curTeam] || [];
+  }
   var rows = squad.map(function (p) {
-    return '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.pos) + '</td><td style="text-align:center">' + p.num + '</td><td style="text-align:center">' + (p.g || 0) + '</td></tr>';
+    var ph = p.photo ? '<img src="' + esc(p.photo) + '" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;display:block">' : '<span style="color:#8a8fa6">—</span>';
+    return '<tr><td>' + ph + '</td><td>' + esc(p.name) + '</td><td>' + esc(p.pos) + '</td><td style="text-align:center">' + p.num + '</td><td style="text-align:center">' + (p.g || 0) + '</td></tr>';
   }).join("");
   body.innerHTML = '<div class="card"><h2>খেলোয়াড়</h2>' + sheetBanner() +
-    '<p class="hint">নাম, পজিশন, জার্সি নম্বর ও গোল — সব Google Sheet-এর Players tab থেকে আসে। গোল বদলালে টপ স্কোরার নিজে থেকেই বদলে যাবে।</p>' +
+    '<p class="hint">নাম, পজিশন, জার্সি নম্বর ও গোল — সব Google Sheet-এর Players tab থেকে আসে। গোল বদলালে টপ স্কোরার নিজে থেকেই বদলে যাবে। ছবি দিতে Players tab-এর photo কলামে Drive-এর লিংক (বা সরাসরি ছবির লিংক) বসান — "Anyone with the link" করে শেয়ার করতে হবে।</p>' +
     '<div class="field" style="margin-bottom:14px"><label>টিম</label><select id="teamSel" class="sel-lg">' + opts + '</select></div>' +
-    '<div style="overflow-x:auto"><table class="pl"><thead><tr><th>নাম</th><th>পজিশন</th><th>নম্বর</th><th>গোল</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+    '<div style="overflow-x:auto"><table class="pl"><thead><tr><th>ছবি</th><th>নাম</th><th>পজিশন</th><th>নম্বর</th><th>গোল</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
   document.getElementById("teamSel").addEventListener("change", function (e) {
     curTeam = e.target.value;
     renderPlayers();

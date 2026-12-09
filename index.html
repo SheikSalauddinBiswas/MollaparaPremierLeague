@@ -277,6 +277,15 @@ try{var __l=localStorage.getItem('mpl-lang');if(__l==='en'||__l==='bn')document.
   </div>
 </div>
 
+<!-- Player photo popup — squad list-er chobi te click korle olpo boro kore dekhabe -->
+<div class="photoPop" id="photoPop" role="dialog" aria-label="Player photo" onclick="if(event.target===this)closePhotoPop()">
+  <div class="photoPop__card">
+    <button class="photoPop__close" onclick="closePhotoPop()" aria-label="Close">×</button>
+    <img id="photoPopImg" src="" alt="">
+    <div id="photoPopName"></div>
+  </div>
+</div>
+
 <!-- Goal celebration overlay — live match-e goal hole dekhabe -->
 <div class="goal-overlay" id="goalOverlay" onclick="if(event.target===this)hideGoal()"></div>
 
