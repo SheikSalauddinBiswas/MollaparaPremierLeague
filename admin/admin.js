@@ -175,9 +175,10 @@ function watchGeneralZones() {
 var SHEET_ID = "18Lig7KXuxcvoX_mlNqK1M7Jbt3wHfK3mNHumdzaUYUI";
 var SHEET_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/edit?usp=sharing";
 /* main.js-er moto: gviz "Running" khali kore dito, tai export endpoint (gid diye) */
-var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237", Gallery: "1759351745", News: "481287219" };
+var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237", Gallery: "1759351745", News: "481287219", Committee: "546109864" };
 var sheetGallery = []; /* Gallery tab-er row (image, headline, title) — admin-e shudhu dekha jay */
 var sheetNews = []; /* News tab-er row (image, group, title, details) — admin-e shudhu dekha jay */
+var sheetCommittee = []; /* Committee tab-er row (photo, name, role, details) — admin-e shudhu dekha jay */
 var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) || null;
 function sheetUrlAdmin(tab){
   if (SHEET_BASE) return SHEET_BASE + tab + "&_=" + Date.now();
@@ -276,7 +277,8 @@ function ensureSheet(){
     fetch(sheetUrlAdmin("Matches")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
     fetch(sheetUrlAdmin("Players")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["team_code","name","position","number","goals","photo"]); }).catch(function(){ return null; }),
     fetch(sheetUrlAdmin("Gallery")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["image","headline","title"]); }).catch(function(){ return null; }),
-    fetch(sheetUrlAdmin("News")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["image","group","title","details"]); }).catch(function(){ return null; })
+    fetch(sheetUrlAdmin("News")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["image","group","title","details"]); }).catch(function(){ return null; }),
+    fetch(sheetUrlAdmin("Committee")).then(function(r){ if (!r.ok) throw new Error("x"); return r.text(); }).then(function(t){ return csvObjectsAdmin(t, ["photo","name","role","details"]); }).catch(function(){ return null; })
   ]).then(function(parts){
     var n = 0;
     var teams = parts[0] ? buildSheetTeamsAdmin(parts[0]) : [];
@@ -284,6 +286,7 @@ function ensureSheet(){
     var mm = parts[1] ? buildSheetMatchesAdmin(parts[1], squads) : { rounds: [], meta: [], motm: [] };
     sheetGallery = (parts[3] || []).filter(function(r){ return String(r.image || "").trim() !== ""; });
     sheetNews = (parts[4] || []).filter(function(r){ return String(r.title || "").trim() !== "" || String(r.details || "").trim() !== ""; });
+    sheetCommittee = (parts[5] || []).filter(function(r){ return String(r.name || "").trim() !== ""; });
     if (teams.length){ state.DATA.teams = teams; n++; }
     if (Object.keys(squads).length){ state.DATA.squads = squads; n++; }
     if (mm.rounds.length){ state.DATA.rounds = mm.rounds; state.DATA.motm = mm.motm; if (mm.meta.length) state.ROUND_META = mm.meta; n++; }
@@ -503,6 +506,25 @@ function renderGallery() {
   });
 }
 
+/* Committee ekhon Google Sheet-er Committee tab theke ase — admin-e shudhu dekha jay, edit Sheet-e korte hoy */
+function renderCommittee() {
+  var rows = sheetCommittee.map(function (m, i) {
+    return '<div class="match"><div class="match__head"><b>সদস্য ' + (i + 1) + '</b>' +
+      (m.role ? '<span class="pill">' + esc(m.role) + '</span>' : '') + '</div>' +
+      '<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">' +
+      (m.photo ? '<img src="' + esc(driveDirectAdmin(m.photo)) + '" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:50%;background:#eee">' : '') +
+      '<div style="flex:1;min-width:200px;font-size:14px;line-height:1.7"><b>' + esc(m.name || "—") + '</b>' +
+      (m.details ? '<br><span style="color:#5b5f77;white-space:pre-line">' + esc(m.details) + '</span>' : '') +
+      (m.photo ? '<br><span style="font-size:12px;color:#8a8fa6;word-break:break-all">' + esc(m.photo) + '</span>' : '') + '</div></div></div>';
+  }).join("");
+  body.innerHTML = '<div class="card"><h2>কমিটি</h2>' + sheetBanner() +
+    '<p class="hint">ছবি, নাম, পদবি আর পরিচয় — সব Google Sheet-এর Committee tab থেকে আসে। নতুন সদস্য দিতে Sheet-এ photo কলামে Drive-এর লিংক (বা সরাসরি ছবির লিংক), name, role (যেমন: সভাপতি / আহ্বায়ক) আর details লিখুন — ১ মিনিটে সাইটে দেখাবে। Drive-এর ছবি "Anyone with the link" করে শেয়ার করতে হবে। ছবি না দিলেও চলবে — তখন নামের initial দেখাবে।</p>' +
+    (rows || '<p class="hint">Committee tab-এ এখনো কোনো সদস্য নেই — Sheet-এ photo, name, role, details বসান। ততক্ষণ সাইটে "কমিটির সদস্যদের তথ্য শীঘ্রই আসছে" দেখাবে।</p>') + '</div>';
+  ensureSheet().then(function(){
+    if (curTab === "committee" && !sheetPainted.committee){ sheetPainted.committee = true; renderCommittee(); }
+  });
+}
+
 function renderChamps() {
   var html = '<div class="card"><h2>আগের চ্যাম্পিয়ন</h2><p class="hint">আগের সিজনের চ্যাম্পিয়ন দল বদলান।</p>';
   state.CHAMPS.forEach(function (c, i) {
@@ -516,7 +538,7 @@ function renderChamps() {
 
 var RENDER = {
   general: renderGeneral, teams: renderTeams, matches: renderMatches,
-  players: renderPlayers, news: renderNews, gallery: renderGallery, champs: renderChamps
+  players: renderPlayers, news: renderNews, gallery: renderGallery, committee: renderCommittee, champs: renderChamps
 };
 
 /* ---------------- collect / save ---------------- */

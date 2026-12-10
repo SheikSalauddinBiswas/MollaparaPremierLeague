@@ -8,7 +8,7 @@
 var LANG = (function(){ try{ var l=localStorage.getItem('mpl-lang'); return (l==='en'||l==='bn') ? l : 'bn'; }catch(e){ return 'bn'; } })();
 var I18N = {
 bn: {
-brandName:"মোল্লাপাড়া প্রিমিয়ার লিগ", brandSub:"সিজন ৪ · ২০২৬", navStandings:"স্ট্যান্ডিংস", navFixtures:"ফিক্সচার", navResults:"ফলাফল", navTeams:"টিমস", navNews:"নিউজ", navGallery:"গ্যালারি", navStats:"পরিসংখ্যান", navArchive:"আর্কাইভ",
+brandName:"মোল্লাপাড়া প্রিমিয়ার লিগ", brandSub:"সিজন ৪ · ২০২৬", navStandings:"স্ট্যান্ডিংস", navFixtures:"ফিক্সচার", navResults:"ফলাফল", navTeams:"টিমস", navNews:"নিউজ", navGallery:"গ্যালারি", navCommittee:"কমিটি", navStats:"পরিসংখ্যান", navArchive:"আর্কাইভ",
 liveScore:"লাইভ স্কোর", heroBadge:"● সিজন ৪ · ২০২৬", heroTitle:'মোল্লাপাড়া প্রিমিয়ার লিগ',
 heroText:"প্রতি বছর আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্ট — এবার সিজন ৪। ১২টি দল, ২ রাউন্ড, ৩০টি ম্যাচ। দর্শক হিসেবে থাকুন, লাইভ স্কোর দেখুন, এবং চ্যাম্পিয়ন দলের স্বীকৃতি নিন।",
 heroGround:"মাঠঃ সোসাইটি ফিল্ড, বটমোক", heroStart:"শুরুঃ ১৬ ডিসেম্বর ২০২৬", heroTrophy:"ট্রফিঃ সোসাইটি কাপ",
@@ -18,6 +18,7 @@ topScorers:"টপ স্কোরার", fixturesTitle:'ফিক্সচা�
 teamsTitle:'টিমস ও প্লেয়ার<small>দলের প্রোফাইল, খেলোয়াড় তালিকা ও হেড-টু-হেড পরিসংখ্যান</small>', clickTeam:"টিমের নামে ক্লিক করে বিস্তারিত দেখুন", allTeams:"সব দল",
 newsTitle:'টুর্নামেন্ট নিউজ<small>ম্যাচ রিপোর্ট, ঘোষণা ও সোসাইটির খবর</small>', seeAllNews:"সব খবর →", seeMore:"আরও দেখুন", seeLess:"কম দেখুন", readMore:"বিস্তারিত →",
 galleryTitle:'গ্যালারি<small>ম্যাচের মুহূর্ত, ট্রফি ও বিজয়ী দলের ছবি</small>', galleryNote:"Season 3 · ফাইনাল উইকেন্ড",
+committeeTitle:'কমিটি<small>টুর্নামেন্ট পরিচালনা কমিটি — যারা পুরো খেলা দেখাশোনা করেন</small>', committeeEmpty:"কমিটির সদস্যদের তথ্য শীঘ্রই আসছে।",
 statsTitle:'পরিসংখ্যান<small>সিজন ৪-এর লাইভ ডেটা থেকে তৈরি</small>', goalsPerRound:"প্রতি রাউন্ডে গোল", wdl:"জয়-ড্র-হার", ptsProgression:"পয়েন্ট প্রগ্রেশন",
 footerAbout:"আমাদের সোসাইটির বার্ষিক ফুটবল টুর্নামেন্টের অফিসিয়াল ওয়েবসাইট। ম্যাচ, ফলাফল, স্ট্যান্ডিংস ও সব আপডেট এক জায়গায়।",
 footerTournament:"টুর্নামেন্ট", footerSite:"সাইট", footerChamps:"আগের চ্যাম্পিয়ন", copyright:"© ২০২৬ মোল্লাপাড়া প্রিমিয়ার লিগ — সব অধিকার সংরক্ষিত।", footerVenue:"সাইট: সোসাইটি কমপ্লেক্স, বটমোক · ম্যাচ ডে: শুক্রবার–রবিবার",
@@ -28,7 +29,7 @@ h2h:"হেড-টু-হেড", squadList:"খেলোয়াড় তা�
 tickerSeason:"সিজন ৪ · ১২ দল · ৩০ ম্যাচ · সোসাইটি কাপ"
 },
 en: {
-brandName:"Mollapara Premier League", brandSub:"Season 4 · 2026", navStandings:"Standings", navFixtures:"Fixtures", navResults:"Results", navTeams:"Teams", navNews:"News", navGallery:"Gallery", navStats:"Statistics", navArchive:"Archive",
+brandName:"Mollapara Premier League", brandSub:"Season 4 · 2026", navStandings:"Standings", navFixtures:"Fixtures", navResults:"Results", navTeams:"Teams", navNews:"News", navGallery:"Gallery", navCommittee:"Committee", navStats:"Statistics", navArchive:"Archive",
 liveScore:"Live Score", heroBadge:"● Season 4 · 2026", heroTitle:'Mollapara Premier League',
 heroText:"Our society's annual football tournament — now in Season 4. 12 teams, 2 rounds, 30 matches. Come and watch, follow the live scores, and cheer for the champions.",
 heroGround:"Ground: Society Field, Botmok", heroStart:"Starts: 16 December 2026", heroTrophy:"Trophy: Society Cup",
@@ -38,6 +39,7 @@ topScorers:"Top Scorers", fixturesTitle:'Fixtures &amp; Results<small>Pick a rou
 teamsTitle:'Teams &amp; Players<small>Team profiles, squad lists and head-to-head stats</small>', clickTeam:"Click a team to see details", allTeams:"All Teams",
 newsTitle:'Tournament News<small>Match reports, announcements and society news</small>', seeAllNews:"All news →", seeMore:"See more", seeLess:"Show less", readMore:"Read more →",
 galleryTitle:'Gallery<small>Match moments, the trophy and the winning teams</small>', galleryNote:"Season 3 · Final Weekend",
+committeeTitle:'Committee<small>The organising committee running the whole tournament</small>', committeeEmpty:"Committee member details coming soon.",
 statsTitle:'Statistics<small>Built from Season 4 live data</small>', goalsPerRound:"Goals per Round", wdl:"Win–Draw–Loss", ptsProgression:"Points Progression",
 footerAbout:"The official website of our society's annual football tournament. Matches, results, standings and every update in one place.",
 footerTournament:"Tournament", footerSite:"Site", footerChamps:"Previous Champions", copyright:"© 2026 Mollapara Premier League — All rights reserved.", footerVenue:"Venue: Society Complex, Botmok · Match days: Friday–Sunday",
@@ -609,10 +611,12 @@ window.closeModal=function(){
   document.getElementById("teamModal").classList.remove("open");
   document.body.style.overflow="";
 };
-/* chobi na thakle avatar-e namer prothom okkhor dekhabe (jemon "Akib C" -> "AC") */
+/* chobi na thakle avatar-e namer prothom okkhor dekhabe (jemon "Akib C" -> "AC");
+   Bangla nam hole ekta okkhor-i — na hole duitar initial mile onno shobdo hoye jay (jemon "টেস্ট কোষাধ্যক্ষ" -> "টক") */
 function playerInitials(name){
   var w = String(name||"").trim().split(/\s+/).filter(function(s){ return s; });
   if (!w.length) return "?";
+  if (/[^\x00-\x7F]/.test(name)) return w[0].charAt(0);
   return (w[0].charAt(0) + (w.length > 1 ? w[1].charAt(0) : "")).toUpperCase();
 }
 /* player-er chobi — choto popup (beshi boro na), team modal-er upore khole */
@@ -739,6 +743,26 @@ function renderGallery(){
   var shown = galExpanded ? allHtml.length : Math.min(allHtml.length, limit);
   grid.innerHTML = allHtml.slice(0, shown).join("");
   renderSeeMore("galMore", allHtml.length, limit, galExpanded, function(){ galExpanded=!galExpanded; renderGallery(); });
+}
+/* ---------------- committee ---------------- */
+/* Sheet-er Committee tab-e সদস্য thakle card dekhabe (chobi / role / details);
+   tab khali thakle "coming soon" lekha dekhabe. */
+function renderCommittee(){
+  var grid = document.getElementById("committeeGrid");
+  if (!grid) return;
+  if (!SHEET_COMMITTEE || !SHEET_COMMITTEE.length){
+    grid.innerHTML = '<p class="committee-empty">' + esc(i18n('committeeEmpty')) + '</p>';
+    return;
+  }
+  grid.innerHTML = SHEET_COMMITTEE.map(function(m){
+    var av = m.img
+      ? '<span class="committee-card__av"><img src="' + esc(m.img) + '" alt="" loading="lazy"></span>'
+      : '<span class="committee-card__av">' + esc(playerInitials(m.name)) + '</span>';
+    return '<article class="committee-card">' + av +
+      '<div class="committee-card__name">' + esc(m.name) + '</div>' +
+      (m.role ? '<span class="committee-card__role">' + esc(m.role) + '</span>' : "") +
+      (m.details ? '<p class="committee-card__bio">' + esc(m.details) + '</p>' : "") + '</article>';
+  }).join("");
 }
 /* ---------------- gallery lightbox ---------------- */
 /* chobite click korle boro kore dekhabe — fade + zoom animation, ager/porer chobi,
@@ -887,7 +911,7 @@ function setTheme(mode){
 }
 function renderAll(){
   renderTicker(); renderHero(); renderStandings(); renderScorers(); renderMotm();
-  renderTeams(); renderNews(); renderGallery(); renderChamps();
+  renderTeams(); renderNews(); renderGallery(); renderCommittee(); renderChamps();
   renderChips(); renderFixtures();
   if(typeof Chart!=="undefined") initCharts();
   initReveal(); initCountUp();
@@ -973,9 +997,10 @@ var SHEET_ID = (typeof window !== "undefined" && window.__MPL_SHEET_ID) || "18Li
 /* gviz endpoint-e column-er type onujayi value bodle jay — played column-e beshirbhag FALSE
    (boolean) thakle "Running" (string) khali hoye asto, tai live match dhora jeto na. export
    endpoint kono type bodlay na — asol value-i dey. gid protita tab-er nirdishto id. */
-var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237", Gallery: "1759351745", News: "481287219" };
+var SHEET_GIDS = { Teams: "1850422139", Matches: "2126766161", Players: "1796770237", Gallery: "1759351745", News: "481287219", Committee: "546109864" };
 var SHEET_GALLERY = null; /* Sheet-er Gallery tab theke asha chobi — khali thakle bundled GALLERY dekhabe */
 var SHEET_NEWS = null; /* Sheet-er News tab theke asha khobor — khali thakle bundled NEWS dekhabe */
+var SHEET_COMMITTEE = null; /* Sheet-er Committee tab theke asha সদস্য — khali thakle section-e "coming soon" dekhabe */
 var SHEET_BASE = (typeof window !== "undefined" && window.__MPL_SHEET_BASE) || null;
 function sheetUrl(tab){
   if (SHEET_BASE) return SHEET_BASE + encodeURIComponent(tab) + "&_=" + Date.now();
@@ -1030,6 +1055,14 @@ function buildSheetGallery(rows){
     var img = driveDirect(r.image);
     if (!img) return;
     out.push({ img: img, headline: r.headline || "", title: r.title || "" });
+  });
+  return out;
+}
+function buildSheetCommittee(rows){
+  var out = [];
+  rows.forEach(function(r){
+    if (!r.name) return;
+    out.push({ img: driveDirect(r.photo), name: r.name || "", role: r.role || "", details: r.details || "" });
   });
   return out;
 }
@@ -1100,7 +1133,8 @@ function loadSheetData(){
     fetchSheetCSV("Matches").then(function(t){ return csvObjects(t, ["round","date_bn","date_en","home","away","home_goals","away_goals","played","motm","time"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Players").then(function(t){ return csvObjects(t, ["team_code","name","position","number","goals","photo"]); }).catch(function(){ return null; }),
     fetchSheetCSV("Gallery").then(function(t){ return csvObjects(t, ["image","headline","title"]); }).catch(function(){ return null; }),
-    fetchSheetCSV("News").then(function(t){ return csvObjects(t, ["image","group","title","details"]); }).catch(function(){ return null; })
+    fetchSheetCSV("News").then(function(t){ return csvObjects(t, ["image","group","title","details"]); }).catch(function(){ return null; }),
+    fetchSheetCSV("Committee").then(function(t){ return csvObjects(t, ["photo","name","role","details"]); }).catch(function(){ return null; })
   ]), 6000).then(function(parts){
     var teams = parts[0] ? buildSheetTeams(parts[0]) : [];
     var squads = parts[2] ? buildSheetPlayers(parts[2]) : {};
@@ -1109,6 +1143,8 @@ function loadSheetData(){
     SHEET_GALLERY = gal.length ? gal : null;
     var nw = parts[4] ? buildSheetNews(parts[4]) : [];
     SHEET_NEWS = nw.length ? nw : null;
+    var cm = parts[5] ? buildSheetCommittee(parts[5]) : [];
+    SHEET_COMMITTEE = cm.length ? cm : null;
     var n = 0;
     if (teams.length){ DATA.teams = teams; n++; }
     if (Object.keys(squads).length){ DATA.squads = squads; n++; }
@@ -1141,7 +1177,7 @@ function loadSheetData(){
   }).catch(function(){ return false; });
 }
 function sheetHash(){
-  try { return JSON.stringify([DATA.teams, DATA.rounds, DATA.squads, SHEET_GALLERY, SHEET_NEWS]).length + ":" + JSON.stringify(DATA.rounds).length + ":" + (SHEET_GALLERY ? SHEET_GALLERY.length : 0) + ":" + (SHEET_NEWS ? SHEET_NEWS.length : 0); } catch (e){ return ""; }
+  try { return JSON.stringify([DATA.teams, DATA.rounds, DATA.squads, SHEET_GALLERY, SHEET_NEWS, SHEET_COMMITTEE]).length + ":" + JSON.stringify(DATA.rounds).length + ":" + (SHEET_GALLERY ? SHEET_GALLERY.length : 0) + ":" + (SHEET_NEWS ? SHEET_NEWS.length : 0) + ":" + (SHEET_COMMITTEE ? SHEET_COMMITTEE.length : 0); } catch (e){ return ""; }
 }
 
 /* ---------------- init ---------------- */
