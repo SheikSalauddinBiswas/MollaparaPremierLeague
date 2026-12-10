@@ -253,12 +253,17 @@ function findSheetPlayerAdmin(squads, codes, name){
 function buildSheetMatchesAdmin(rows, squads){
   var rounds = [], meta = [], motm = [];
   sheetMotmNames = {};
+  var keys = {}; /* round-er cell-er value (number ba text) -> round index; Sheet-er order-ei round sajbe */
   rows.forEach(function(r){
-    var ri = sheetNumAdmin(r.round, 0) - 1;
-    if (ri < 0 || !r.home || !r.away) return;
-    while (rounds.length <= ri){ rounds.push([]); meta.push({ d: "", e: "" }); }
+    if (!r.home || !r.away) return;
+    var key = String(r.round == null ? "" : r.round).trim();
+    if (!key) return;
+    var ri;
+    if (Object.prototype.hasOwnProperty.call(keys, key)) ri = keys[key];
+    else { ri = rounds.length; keys[key] = ri; rounds.push([]); meta.push({ d: "", e: "", label: "" }); }
     if (r.date_bn) meta[ri].d = r.date_bn;
     if (r.date_en) meta[ri].e = r.date_en;
+    if (!/^\d+$/.test(key)) meta[ri].label = key; /* text round — jemon "Semi Final" — label hisebe dekhabe */
     var played = sheetBoolAdmin(r.played);
     var live = sheetRunningAdmin(r.played);
     var m = { h: r.home, a: r.away, hg: (played || live) ? sheetNumAdmin(r.home_goals, 0) : null, ag: (played || live) ? sheetNumAdmin(r.away_goals, 0) : null, played: played, live: live, time: r.time || "" };
@@ -407,8 +412,10 @@ function motmOptions(selId, home, away) {
 function renderMatches() {
   var rounds = state.DATA.rounds;
   var opts = "";
-  for (var r = 1; r <= rounds.length; r++)
-    opts += '<option value="' + r + '"' + (r === curRound ? " selected" : "") + '>রাউন্ড ' + r + '</option>';
+  for (var r = 1; r <= rounds.length; r++){
+    var lbl = (state.ROUND_META[r - 1] && state.ROUND_META[r - 1].label) || ("রাউন্ড " + r);
+    opts += '<option value="' + r + '"' + (r === curRound ? " selected" : "") + '>' + esc(lbl) + '</option>';
+  }
   var rd = rounds[curRound - 1] || [];
   var meta = state.ROUND_META[curRound - 1] || { d: "", e: "" };
   var html = '<div class="card"><h2>ম্যাচ ও স্কোর</h2>' + sheetBanner() +

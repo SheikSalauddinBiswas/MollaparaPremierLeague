@@ -254,7 +254,7 @@ function renderHero(){
   nx.forEach(function(x){ if(x.live && !liveM) liveM=x; });
   if(liveM){
     el.innerHTML =
-      '<div class="nextcard__top"><span class="nextcard__lbl">● '+i18n('live')+'</span><span class="nextcard__rd">'+i18n('round')+' '+bn(PLAYED+1)+'</span></div>'+
+      '<div class="nextcard__top"><span class="nextcard__lbl">● '+i18n('live')+'</span><span class="nextcard__rd">'+roundLabel(PLAYED)+'</span></div>'+
       '<div class="matchup">'+
         '<div>'+crest(liveM.h,"md")+'<div class="nm">'+esc(teamName(liveM.h))+'</div></div>'+
         '<div class="vs" style="background:#ffe9ee;color:var(--red);font-size:16px">'+bn(liveM.hg)+' – '+bn(liveM.ag)+'</div>'+
@@ -267,7 +267,7 @@ function renderHero(){
   nx.forEach(function(x){ if(!m && !x.played && !x.live) m=x; });
   if(!m){ el.innerHTML=""; return; }
   el.innerHTML =
-    '<div class="nextcard__top"><span class="nextcard__lbl">● '+i18n('nextMatch')+'</span><span class="nextcard__rd">'+i18n('round')+' '+bn(PLAYED+1)+'</span></div>'+
+    '<div class="nextcard__top"><span class="nextcard__lbl">● '+i18n('nextMatch')+'</span><span class="nextcard__rd">'+roundLabel(PLAYED)+'</span></div>'+
     '<div class="matchup">'+
       '<div>'+crest(m.h,"md")+'<div class="nm">'+esc(teamName(m.h))+'</div></div>'+
       '<div class="vs">VS</div>'+
@@ -278,7 +278,7 @@ function renderHero(){
 /* ---------------- standings ---------------- */
 function renderStandings(){
   var sub=document.getElementById("standSub");
-  if(sub) sub.textContent=(LANG==='bn'?'আপডেট · ':'Updated · ')+i18n('round')+' '+bn(PLAYED+1);
+  if(sub) sub.textContent=(LANG==='bn'?'আপডেট · ':'Updated · ')+roundLabel(PLAYED);
   var tb=document.querySelector("#standTable tbody");
   tb.innerHTML = table.map(function(r){
     var t=T[r.code];
@@ -320,7 +320,7 @@ function renderMotm(){
   var rating=(7.4 + (seed%16)/10).toFixed(1);
   var shots=(3 + seed%7), passes=(48 + seed%38), acc=(72 + seed%22);
   el.innerHTML =
-    '<div style="font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:var(--red);margin-bottom:14px">'+i18n('motm')+' · '+i18n('round')+' '+bn(m.round)+'</div>'+
+    '<div style="font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;color:var(--red);margin-bottom:14px">'+i18n('motm')+' · '+roundLabel(m.round-1)+'</div>'+
     '<div class="motm__top">'+
       '<span class="motm__av" style="background:'+grad(t)+'">'+esc(p.name.slice(0,1))+'</span>'+
       '<span><span class="motm__name">'+esc(p.name)+'</span><br><span class="motm__role">'+esc(t.name)+' · '+esc(p.pos)+'</span>'+
@@ -339,6 +339,13 @@ function renderMotm(){
   }
 }
 /* ---------------- fixtures / results ---------------- */
+/* round-er label: Sheet-e round column-e text thakle (jemon "Semi Final") setai dekhabe,
+   number thakle ager moto "রাউন্ড ১" / "Round 1" */
+function roundLabel(idx){
+  var mt = (typeof ROUND_META !== "undefined" && ROUND_META[idx]) || {};
+  if (mt.label) return mt.label;
+  return i18n('round') + ' ' + bn(idx + 1);
+}
 var curTab="upcoming", curRound=PLAYED+1;
 function renderChips(){
   var box=document.getElementById("roundChips");
@@ -359,7 +366,7 @@ function renderChips(){
     var rd=(DATA.rounds||[])[i-1]||[];
     var allP = rd.length && rd.every(function(m){ return m.played; });
     var hasLive = rd.some(function(m){ return m.live; });
-    return '<button class="chip'+(i===curRound?" on":"")+'" data-round="'+i+'">'+i18n('round')+' '+bn(i)+'<small>'+(hasLive?i18n('live'):(allP?i18n('played'):i18n('upcoming')))+'</small></button>';
+    return '<button class="chip'+(i===curRound?" on":"")+'" data-round="'+i+'">'+roundLabel(i-1)+'<small>'+(hasLive?i18n('live'):(allP?i18n('played'):i18n('upcoming')))+'</small></button>';
   }).join("");
   box.querySelectorAll(".chip").forEach(function(b){
     b.addEventListener("click",function(){ curRound=parseInt(b.getAttribute("data-round"),10); renderChips(); renderFixtures(); });
@@ -381,7 +388,7 @@ function renderFixtures(){
     } else {
       liveRounds.forEach(function(g){
         var mt=ROUND_META[g.idx]||{d:""};
-        html+='<div style="padding:14px 18px 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink-mute)">'+i18n('round')+' '+bn(g.idx+1)+' · '+esc(fmtDate(mt))+'</div>';
+        html+='<div style="padding:14px 18px 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink-mute)">'+roundLabel(g.idx)+' · '+esc(fmtDate(mt))+'</div>';
         html+=g.ms.map(function(m){ return fxRow(m,g.idx); }).join("");
       });
     }
@@ -390,11 +397,11 @@ function renderFixtures(){
   }
   var rd=(DATA.rounds||[])[curRound-1]||[];
   var meta=ROUND_META[curRound-1]||{d:"",e:""};
-  var html='<div class="card__head"><h3>'+i18n('round')+' '+bn(curRound)+' · '+esc(fmtDate(meta))+'</h3><span class="sub">'+bn(rd.length)+' '+i18n('matches')+' · '+esc(groundFull())+'</span></div>';
+  var html='<div class="card__head"><h3>'+roundLabel(curRound-1)+' · '+esc(fmtDate(meta))+'</h3><span class="sub">'+bn(rd.length)+' '+i18n('matches')+' · '+esc(groundFull())+'</span></div>';
   if(curTab==="all"){
     (DATA.rounds||[]).forEach(function(r,idx){
       var mt=ROUND_META[idx]||{d:""};
-      html+='<div style="padding:14px 18px 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink-mute)">'+i18n('round')+' '+bn(idx+1)+' · '+esc(fmtDate(mt))+'</div>';
+      html+='<div style="padding:14px 18px 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink-mute)">'+roundLabel(idx)+' · '+esc(fmtDate(mt))+'</div>';
       html+=r.map(function(m){ return fxRow(m,idx); }).join("");
     });
   } else {
@@ -449,6 +456,12 @@ document.addEventListener("click",function(e){
   var tab=document.querySelector('#mainTabs button[data-tab="results"]');
   if(tab) tab.click();
 });
+/* navbar-er Live button — fixtures-e giye Live tab khulbe (shudhu scroll na) */
+window.goLive=function(){
+  var t=document.querySelector('#mainTabs button[data-tab="live"]');
+  if(t) t.click();
+  document.getElementById('fixtures').scrollIntoView();
+};
 
 /* ---------------- goal celebration ---------------- */
 /* Live match-e goal hole (Sheet-e goal barle) celebration overlay dekhabe.
@@ -495,7 +508,7 @@ function celebrateGoal(m, ri, scorer){
       '<div class="goal-big">GOAL!</div>' +
       '<div class="goal-team">' + crest(scorer, "lg") + '<div style="margin-top:10px">' + esc(teamName(scorer)) + '</div></div>' +
       '<div class="goal-score"><span class="' + (scorer === m.h ? "scored" : "") + '">' + esc(shortName(m.h)) + '</span><b>' + bn(m.hg) + ' – ' + bn(m.ag) + '</b><span class="' + (scorer === m.a ? "scored" : "") + '">' + esc(shortName(m.a)) + '</span></div>' +
-      '<div class="goal-sub">' + esc(fmtDate(ROUND_META[ri]) || "") + ' · ' + i18n('round') + ' ' + bn(ri + 1) + '</div>' +
+      '<div class="goal-sub">' + esc(fmtDate(ROUND_META[ri]) || "") + ' · ' + roundLabel(ri) + '</div>' +
     '</div>';
   ov.classList.add("show");
   if (__goalTimer) clearTimeout(__goalTimer);
@@ -848,7 +861,7 @@ function initCharts(){
   var goalsPerRound=[], labels=[];
   for(var i=0;i<PLAYED;i++){
     var g=0; (DATA.rounds[i]||[]).forEach(function(m){ if(m.played) g+=m.hg+m.ag; });
-    goalsPerRound.push(g); labels.push("R"+bn(i+1));
+    goalsPerRound.push(g); labels.push((ROUND_META[i] && ROUND_META[i].label) ? ROUND_META[i].label : "R"+bn(i+1));
   }
   var g1=document.getElementById("goalsChart");
   if(g1) new Chart(g1,{type:"bar",data:{labels:labels,datasets:[{
@@ -1103,12 +1116,17 @@ function findSheetPlayer(squads, codes, name){
 }
 function buildSheetMatches(rows, squads){
   var rounds = [], meta = [], motm = [];
+  var keys = {}; /* round-er cell-er value (number ba text) -> round index; Sheet-er order-ei round sajbe */
   rows.forEach(function(r){
-    var ri = sheetNum(r.round, 0) - 1;
-    if (ri < 0 || !r.home || !r.away) return;
-    while (rounds.length <= ri){ rounds.push([]); meta.push({ d: "", e: "" }); }
+    if (!r.home || !r.away) return;
+    var key = String(r.round == null ? "" : r.round).trim();
+    if (!key) return;
+    var ri;
+    if (Object.prototype.hasOwnProperty.call(keys, key)) ri = keys[key];
+    else { ri = rounds.length; keys[key] = ri; rounds.push([]); meta.push({ d: "", e: "", label: "" }); }
     if (r.date_bn) meta[ri].d = r.date_bn;
     if (r.date_en) meta[ri].e = r.date_en;
+    if (!/^\d+$/.test(key)) meta[ri].label = key; /* text round — jemon "Semi Final" — label hisebe dekhabe */
     var played = sheetBool(r.played);
     var live = sheetRunning(r.played);
     var m = { h: r.home, a: r.away, hg: (played || live) ? sheetNum(r.home_goals, 0) : null, ag: (played || live) ? sheetNum(r.away_goals, 0) : null, played: played, live: live, time: r.time || "" };
