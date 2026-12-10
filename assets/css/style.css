@@ -146,6 +146,7 @@ button{font-family:inherit}
   margin-left:10px; display:inline-flex; align-items:center; gap:7px; background:var(--red); color:#fff;
   padding:9px 16px; border-radius:999px; font-size:13.5px; font-weight:700; letter-spacing:.01em;
   box-shadow:0 6px 18px rgba(228,0,59,.3); transition:.18s; border:none; cursor:pointer;
+  white-space:nowrap; flex:none; /* EN-e "Live Score" kokhono 2 line-e bhangbe na, header chapa holeo button choto hobe na */
 }
 .btn-live:hover{transform:translateY(-1px); box-shadow:0 10px 24px rgba(228,0,59,.38)}
 .btn-live .dot{width:8px;height:8px;border-radius:50%;background:#fff}
@@ -467,6 +468,14 @@ table.lg td.gd.neg{color:var(--red)}
 .footer__admin:hover{background:var(--red); border-color:var(--red); transform:translateY(-1px)}
 
 /* ============ RESPONSIVE ============ */
+@media (max-width:1180px){
+  /* Majhari desktop-e (861–1180px) header-e jaiga kom — nav scroll korbe, Live button ar lang/theme chapa khabe na */
+  .header__inner{gap:12px}
+  .nav{min-width:0; overflow-x:auto; scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:9px 10px; font-size:13.5px}
+  .brand__name{font-size:15px}
+}
 @media (max-width:1020px){
   .g-stand{grid-template-columns:minmax(0,1fr)}
   .g-4{grid-template-columns:repeat(2,minmax(0,1fr))}
